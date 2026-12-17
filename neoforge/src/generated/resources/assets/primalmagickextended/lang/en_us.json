@@ -70,6 +70,7 @@
   "message.primalmagickextended.command.familiar.summon.none": "%s has no familiar to summon.",
   "message.primalmagickextended.command.familiar.summon.ok": "Summoned %s's familiar.",
   "message.primalmagickextended.command.familiar.summon.present": "%s's familiar is already in play.",
+  "message.primalmagickextended.dungeons.discovered": "Exploring this place has taught you something about magick.",
   "message.primalmagickextended.familiar.already": "%s is already your familiar.",
   "message.primalmagickextended.familiar.bound": "%s is now your familiar.",
   "message.primalmagickextended.familiar.lost": "The bond to your familiar has faded; it could not be restored.",

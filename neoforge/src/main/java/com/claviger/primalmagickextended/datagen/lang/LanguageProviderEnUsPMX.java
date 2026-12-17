@@ -165,6 +165,7 @@ public class LanguageProviderEnUsPMX extends LanguageProvider {
         this.config("dungeons.mobMagic", "Magical Dungeon Mobs");
         this.config("dungeons.spellDamageScale", "Dungeon Spell Damage Multiplier");
         this.config("dungeons.explorationRewards", "Knowledge For Finding Dungeons");
+        this.message("dungeons.discovered", "Exploring this place has taught you something about magick.");
         this.add(DungeonAffixesPMX.prefixKey("rending"), "Rending");
         this.add(DungeonAffixesPMX.prefixKey("leeching"), "Leeching");
         this.add(DungeonAffixesPMX.prefixKey("earthcaller"), "Earthcaller");

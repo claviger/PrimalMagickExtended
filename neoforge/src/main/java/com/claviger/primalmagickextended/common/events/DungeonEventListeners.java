@@ -4,6 +4,7 @@ import com.claviger.primalmagickextended.ConstantsPMX;
 import com.claviger.primalmagickextended.common.dungeons.DungeonDamage;
 import com.claviger.primalmagickextended.common.dungeons.DungeonMobs;
 import com.claviger.primalmagickextended.common.dungeons.DungeonWorld;
+import com.claviger.primalmagickextended.common.dungeons.ExplorationRewards;
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -13,6 +14,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -79,5 +81,11 @@ public class DungeonEventListeners {
         if (!event.getEntity().level().isClientSide() && DungeonDamage.hitLanded(event.getBlockedDamage(), event.getInflictedDamage())) {
             DungeonDamage.onDamageDealt(event.getSource(), event.getEntity());
         }
+    }
+
+    /** Knowledge rewards for WDA's {@code find_<structure>} advancements. Fires once, when an advancement is completed. */
+    @SubscribeEvent
+    public static void onAdvancementEarned(AdvancementEvent.AdvancementEarnEvent event) {
+        ExplorationRewards.onAdvancementEarned(event.getEntity(), event.getAdvancement().id());
     }
 }

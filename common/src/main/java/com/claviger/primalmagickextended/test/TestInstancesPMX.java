@@ -202,6 +202,9 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> DUNGEON_SPELLS_HURT_PLAYER_PETS_AND_COMPANIONS = createInstanceKey("dungeon_spells_hurt_player_pets_and_companions");
     public static final ResourceKey<GameTestInstance> ON_HIT_EFFECTS_APPLY_THROUGH_THE_DAMAGE_EVENT = createInstanceKey("on_hit_effects_apply_through_the_damage_event");
     public static final ResourceKey<GameTestInstance> ONLY_A_FULL_SHIELD_BLOCK_STOPS_ON_HIT_EFFECTS = createInstanceKey("only_a_full_shield_block_stops_on_hit_effects");
+    public static final ResourceKey<GameTestInstance> EXPLORATION_REWARDS_NEED_FIRST_STEPS = createInstanceKey("exploration_rewards_need_first_steps");
+    public static final ResourceKey<GameTestInstance> EXPLORATION_REWARDS_SCALE_WITH_TIER = createInstanceKey("exploration_rewards_scale_with_tier");
+    public static final ResourceKey<GameTestInstance> WDA_ADVANCEMENT_FIXES_SHIP_WITH_MOD_LOADED_ONLY = createInstanceKey("wda_advancement_fixes_ship_with_mod_loaded_only");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -401,6 +404,9 @@ public class TestInstancesPMX {
         registerFunction(context, DUNGEON_SPELLS_HURT_PLAYER_PETS_AND_COMPANIONS, TestFunctionsPMX.DUNGEON_SPELLS_HURT_PLAYER_PETS_AND_COMPANIONS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, ON_HIT_EFFECTS_APPLY_THROUGH_THE_DAMAGE_EVENT, TestFunctionsPMX.ON_HIT_EFFECTS_APPLY_THROUGH_THE_DAMAGE_EVENT.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, ONLY_A_FULL_SHIELD_BLOCK_STOPS_ON_HIT_EFFECTS, TestFunctionsPMX.ONLY_A_FULL_SHIELD_BLOCK_STOPS_ON_HIT_EFFECTS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, EXPLORATION_REWARDS_NEED_FIRST_STEPS, TestFunctionsPMX.EXPLORATION_REWARDS_NEED_FIRST_STEPS.getKey());
+        registerFunction(context, EXPLORATION_REWARDS_SCALE_WITH_TIER, TestFunctionsPMX.EXPLORATION_REWARDS_SCALE_WITH_TIER.getKey());
+        registerFunction(context, WDA_ADVANCEMENT_FIXES_SHIP_WITH_MOD_LOADED_ONLY, TestFunctionsPMX.WDA_ADVANCEMENT_FIXES_SHIP_WITH_MOD_LOADED_ONLY.getKey());
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

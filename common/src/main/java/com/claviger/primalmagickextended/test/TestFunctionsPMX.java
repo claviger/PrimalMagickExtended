@@ -9,6 +9,7 @@ import com.claviger.primalmagickextended.test.dungeons.DungeonDamageTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonLootTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonMobAttachmentTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonMobTests;
+import com.claviger.primalmagickextended.test.dungeons.ExplorationRewardTests;
 import com.claviger.primalmagickextended.test.dungeons.LootConditionTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementFilterTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementMixinTests;
@@ -235,6 +236,9 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_SPELLS_HURT_PLAYER_PETS_AND_COMPANIONS = register("dungeon_spells_hurt_player_pets_and_companions", DungeonDamageTests::dungeon_spells_hurt_player_pets_and_companions);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ON_HIT_EFFECTS_APPLY_THROUGH_THE_DAMAGE_EVENT = register("on_hit_effects_apply_through_the_damage_event", DungeonDamageTests::on_hit_effects_apply_through_the_damage_event);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ONLY_A_FULL_SHIELD_BLOCK_STOPS_ON_HIT_EFFECTS = register("only_a_full_shield_block_stops_on_hit_effects", DungeonDamageTests::only_a_full_shield_block_stops_on_hit_effects);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> EXPLORATION_REWARDS_NEED_FIRST_STEPS = register("exploration_rewards_need_first_steps", ExplorationRewardTests::exploration_rewards_need_first_steps);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> EXPLORATION_REWARDS_SCALE_WITH_TIER = register("exploration_rewards_scale_with_tier", ExplorationRewardTests::exploration_rewards_scale_with_tier);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WDA_ADVANCEMENT_FIXES_SHIP_WITH_MOD_LOADED_ONLY = register("wda_advancement_fixes_ship_with_mod_loaded_only", ExplorationRewardTests::wda_advancement_fixes_ship_with_mod_loaded_only);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);
