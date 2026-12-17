@@ -192,6 +192,13 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> MISSING_AFFIX_IDS_ARE_SKIPPED = createInstanceKey("missing_affix_ids_are_skipped");
     public static final ResourceKey<GameTestInstance> SPELL_GOAL_IS_ADDED_ONCE = createInstanceKey("spell_goal_is_added_once");
     public static final ResourceKey<GameTestInstance> AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS = createInstanceKey("affixes_enchant_name_and_lock_drops");
+    public static final ResourceKey<GameTestInstance> DIFFICULTY_SCALING_MATCHES_VANILLA = createInstanceKey("difficulty_scaling_matches_vanilla");
+    public static final ResourceKey<GameTestInstance> DUNGEON_SPELLS_USE_AFFIX_DAMAGE_AGAINST_PLAYERS = createInstanceKey("dungeon_spells_use_affix_damage_against_players");
+    public static final ResourceKey<GameTestInstance> DUNGEON_SPELLS_DO_NOT_HURT_OTHER_MOBS = createInstanceKey("dungeon_spells_do_not_hurt_other_mobs");
+    public static final ResourceKey<GameTestInstance> OTHER_DAMAGE_IS_LEFT_ALONE = createInstanceKey("other_damage_is_left_alone");
+    public static final ResourceKey<GameTestInstance> DUNGEON_SPELLS_HIT_PLAYERS_THROUGH_THE_DAMAGE_EVENT = createInstanceKey("dungeon_spells_hit_players_through_the_damage_event");
+    public static final ResourceKey<GameTestInstance> ON_HIT_EFFECTS_APPLY_TO_DIRECT_MELEE_ONLY = createInstanceKey("on_hit_effects_apply_to_direct_melee_only");
+    public static final ResourceKey<GameTestInstance> DUNGEON_DAMAGE_IS_INERT_WHEN_MOB_MAGIC_IS_OFF = createInstanceKey("dungeon_damage_is_inert_when_mob_magic_is_off");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -381,6 +388,13 @@ public class TestInstancesPMX {
         registerFunction(context, MISSING_AFFIX_IDS_ARE_SKIPPED, TestFunctionsPMX.MISSING_AFFIX_IDS_ARE_SKIPPED.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, SPELL_GOAL_IS_ADDED_ONCE, TestFunctionsPMX.SPELL_GOAL_IS_ADDED_ONCE.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS, TestFunctionsPMX.AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, DIFFICULTY_SCALING_MATCHES_VANILLA, TestFunctionsPMX.DIFFICULTY_SCALING_MATCHES_VANILLA.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, DUNGEON_SPELLS_USE_AFFIX_DAMAGE_AGAINST_PLAYERS, TestFunctionsPMX.DUNGEON_SPELLS_USE_AFFIX_DAMAGE_AGAINST_PLAYERS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, DUNGEON_SPELLS_DO_NOT_HURT_OTHER_MOBS, TestFunctionsPMX.DUNGEON_SPELLS_DO_NOT_HURT_OTHER_MOBS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, OTHER_DAMAGE_IS_LEFT_ALONE, TestFunctionsPMX.OTHER_DAMAGE_IS_LEFT_ALONE.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, DUNGEON_SPELLS_HIT_PLAYERS_THROUGH_THE_DAMAGE_EVENT, TestFunctionsPMX.DUNGEON_SPELLS_HIT_PLAYERS_THROUGH_THE_DAMAGE_EVENT.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, ON_HIT_EFFECTS_APPLY_TO_DIRECT_MELEE_ONLY, TestFunctionsPMX.ON_HIT_EFFECTS_APPLY_TO_DIRECT_MELEE_ONLY.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, DUNGEON_DAMAGE_IS_INERT_WHEN_MOB_MAGIC_IS_OFF, TestFunctionsPMX.DUNGEON_DAMAGE_IS_INERT_WHEN_MOB_MAGIC_IS_OFF.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

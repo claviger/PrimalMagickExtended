@@ -1,12 +1,18 @@
 package com.claviger.primalmagickextended.common.events;
 
 import com.claviger.primalmagickextended.ConstantsPMX;
+import com.claviger.primalmagickextended.common.dungeons.DungeonDamage;
 import com.claviger.primalmagickextended.common.dungeons.DungeonMobs;
 import com.claviger.primalmagickextended.common.dungeons.DungeonWorld;
+import com.claviger.primalmagickextended.platform.ServicesPMX;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -44,5 +50,34 @@ public class DungeonEventListeners {
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         DungeonMobs.resolvePending();
+    }
+
+    /**
+     * Dungeon spell damage. Vanilla's difficulty scaling and Primal Magick's half damage against players have both
+     * run by now; setting the amount replaces them, and {@link DungeonDamage} re-applies the difficulty scaling.
+     */
+    @SubscribeEvent
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        LivingEntity target = event.getEntity();
+        DungeonDamage.Result result = DungeonDamage.evaluate(event.getSource(), target, event.getAmount(), target.level().getDifficulty(),
+                ServicesPMX.CONFIG.dungeonsSpellDamageScale());
+        switch (result.outcome()) {
+            case CANCEL -> event.setCanceled(true);
+            case PLAYER -> {
+                event.setAmount(result.amount());
+                if (result.pierceArmor()) {
+                    event.addReductionModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> 0F);
+                }
+            }
+            case UNCHANGED -> {}
+        }
+    }
+
+    /** On-hit affix effects. A hit a shield fully blocked inflicts nothing and doesn't count. */
+    @SubscribeEvent
+    public static void onDamageDealt(LivingDamageEvent.Post event) {
+        if (!event.getEntity().level().isClientSide() && event.getInflictedDamage() > 0F) {
+            DungeonDamage.onDamageDealt(event.getSource(), event.getEntity());
+        }
     }
 }

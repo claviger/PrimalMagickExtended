@@ -5,6 +5,7 @@ import com.claviger.primalmagickextended.test.affinities.GeneratedAffinityTests;
 import com.claviger.primalmagickextended.test.dungeons.CastDungeonSpellGoalTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonAffixTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonConfigTests;
+import com.claviger.primalmagickextended.test.dungeons.DungeonDamageTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonLootTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonMobAttachmentTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonMobTests;
@@ -224,6 +225,13 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MISSING_AFFIX_IDS_ARE_SKIPPED = register("missing_affix_ids_are_skipped", DungeonMobTests::missing_affix_ids_are_skipped);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_IS_ADDED_ONCE = register("spell_goal_is_added_once", DungeonMobTests::spell_goal_is_added_once);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS = register("affixes_enchant_name_and_lock_drops", DungeonMobTests::affixes_enchant_name_and_lock_drops);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DIFFICULTY_SCALING_MATCHES_VANILLA = register("difficulty_scaling_matches_vanilla", DungeonDamageTests::difficulty_scaling_matches_vanilla);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_SPELLS_USE_AFFIX_DAMAGE_AGAINST_PLAYERS = register("dungeon_spells_use_affix_damage_against_players", DungeonDamageTests::dungeon_spells_use_affix_damage_against_players);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_SPELLS_DO_NOT_HURT_OTHER_MOBS = register("dungeon_spells_do_not_hurt_other_mobs", DungeonDamageTests::dungeon_spells_do_not_hurt_other_mobs);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> OTHER_DAMAGE_IS_LEFT_ALONE = register("other_damage_is_left_alone", DungeonDamageTests::other_damage_is_left_alone);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_SPELLS_HIT_PLAYERS_THROUGH_THE_DAMAGE_EVENT = register("dungeon_spells_hit_players_through_the_damage_event", DungeonDamageTests::dungeon_spells_hit_players_through_the_damage_event);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ON_HIT_EFFECTS_APPLY_TO_DIRECT_MELEE_ONLY = register("on_hit_effects_apply_to_direct_melee_only", DungeonDamageTests::on_hit_effects_apply_to_direct_melee_only);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_DAMAGE_IS_INERT_WHEN_MOB_MAGIC_IS_OFF = register("dungeon_damage_is_inert_when_mob_magic_is_off", DungeonDamageTests::dungeon_damage_is_inert_when_mob_magic_is_off);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);
