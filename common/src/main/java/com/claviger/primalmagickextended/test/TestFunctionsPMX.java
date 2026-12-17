@@ -199,6 +199,7 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_FALLS_BACK_FOR_NOVICES = register("gated_loot_falls_back_for_novices", DungeonLootTests::gated_loot_falls_back_for_novices);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER = register("gated_loot_falls_back_without_a_player", DungeonLootTests::gated_loot_falls_back_without_a_player);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_REWARDS_EXPERTS = register("gated_loot_rewards_experts", DungeonLootTests::gated_loot_rewards_experts);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_SKIPS_ITEMS_THE_PLAYER_CANNOT_USE = register("gated_loot_skips_items_the_player_cannot_use", DungeonLootTests::gated_loot_skips_items_the_player_cannot_use);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

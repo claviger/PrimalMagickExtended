@@ -27,11 +27,23 @@
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:hallowsteel"
+            }
+          ],
           "name": "primalmagick:hallowsteel_ingot",
           "weight": 4
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:supreme_runeworking"
+            }
+          ],
           "name": "primalmagick:rune_grace"
         }
       ],

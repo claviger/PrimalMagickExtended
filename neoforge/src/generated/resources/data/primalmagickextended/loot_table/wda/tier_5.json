@@ -509,15 +509,45 @@
               "type": "minecraft:loot_table",
               "conditions": [
                 {
-                  "complete": false,
-                  "condition": "primalmagickextended:player_knows",
-                  "research": "primalmagick:discover_forbidden"
+                  "condition": "minecraft:all_of",
+                  "terms": [
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:expert_runeworking"
+                    },
+                    {
+                      "condition": "minecraft:any_of",
+                      "terms": [
+                        {
+                          "complete": false,
+                          "condition": "primalmagickextended:player_knows",
+                          "research": "primalmagick:discover_blood"
+                        },
+                        {
+                          "complete": false,
+                          "condition": "primalmagickextended:player_knows",
+                          "research": "primalmagick:discover_infernal"
+                        },
+                        {
+                          "complete": false,
+                          "condition": "primalmagickextended:player_knows",
+                          "research": "primalmagick:discover_void"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "value": "primalmagickextended:wda/parts/forbidden_runes_known"
             },
             {
               "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "primalmagickextended:player_knows",
+                  "research": "primalmagick:basic_runeworking"
+                }
+              ],
               "functions": [
                 {
                   "add": false,
@@ -526,6 +556,17 @@
                 }
               ],
               "name": "primalmagick:rune_unattuned"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "functions": [
+                {
+                  "add": false,
+                  "count": 3.0,
+                  "function": "minecraft:set_count"
+                }
+              ],
+              "value": "primalmagickextended:wda/parts/terrestrial_shard"
             }
           ]
         }

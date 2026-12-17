@@ -59,7 +59,33 @@ public class DungeonLootTests extends AbstractBaseTest {
         List<ItemStack> loot = roll(helper, DungeonLootKeys.treasure(5), makeMockServerPlayer(helper), 300);
         loot.stream().filter(GATED_T5).findFirst().ifPresent(stack ->
                 helper.fail("a novice found gated " + BuiltInRegistries.ITEM.getKey(stack.getItem())));
-        assertTrue(helper, loot.stream().anyMatch(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals("theory_notes")), "fallbacks appear");
+        // Tier 5 only gives a hexium wand cap as the fallback for a player without hexium research
+        assertTrue(helper, loot.stream().anyMatch(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals("hexium_wand_cap_item")), "fallbacks appear");
+        helper.succeed();
+    }
+
+    public static void gated_loot_skips_items_the_player_cannot_use(GameTestHelper helper) {
+        // Discoveries alone, with no runeworking, hallowsteel or supreme runeworking research
+        Player novice = makeMockServerPlayer(helper);
+        ResearchManager.forceGrantWithAllParents(novice, ResearchEntries.DISCOVER_BLOOD);
+        ResearchManager.forceGrantWithAllParents(novice, ResearchEntries.DISCOVER_HALLOWED);
+        Set<String> unusable = Set.of("primalmagick:rune_unattuned", "primalmagick:rune_blood", "primalmagick:rune_infernal",
+                "primalmagick:rune_void", "primalmagick:rune_grace", "primalmagick:hallowsteel_ingot");
+        List<ItemStack> all = new ArrayList<>();
+        for (int tier = 2; tier <= 5; tier++) {
+            List<ItemStack> loot = roll(helper, DungeonLootKeys.treasure(tier), novice, 300);
+            for (ItemStack stack : loot) {
+                String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+                assertFalse(helper, unusable.contains(id), "tier " + tier + " gave a novice " + id);
+            }
+            all.addAll(loot);
+        }
+        for (ItemStack stack : roll(helper, DungeonLootKeys.HALLOWED_KNOWN, novice, 300)) {
+            String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            assertFalse(helper, unusable.contains(id), "hallowed finds gave a novice " + id);
+        }
+        // Discovering one Forbidden source is enough for its dust, without the discover_forbidden flag
+        assertTrue(helper, all.stream().anyMatch(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().equals("essence_dust_blood")), "blood dust for a blood discoverer");
         helper.succeed();
     }
 

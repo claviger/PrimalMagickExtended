@@ -41,6 +41,8 @@ import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -129,7 +131,9 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
         // "Known" parts list only the Forbidden sources the player has discovered
         output.accept(DungeonLootKeys.FORBIDDEN_DUST_KNOWN, oneOf(FORBIDDEN.stream().map(f -> item("essence_dust_" + f.source()).when(PlayerKnowsCondition.started(f.discovery())))));
         output.accept(DungeonLootKeys.FORBIDDEN_SHARD_KNOWN, oneOf(FORBIDDEN.stream().map(f -> item("essence_shard_" + f.source()).when(PlayerKnowsCondition.started(f.discovery())))));
-        output.accept(DungeonLootKeys.FORBIDDEN_RUNES_KNOWN, oneOf(FORBIDDEN.stream().map(f -> item("rune_" + f.source()).when(PlayerKnowsCondition.started(f.discovery())))));
+        // A Forbidden source rune is only usable with expert runeworking as well as the discovery
+        output.accept(DungeonLootKeys.FORBIDDEN_RUNES_KNOWN, oneOf(FORBIDDEN.stream().map(f -> item("rune_" + f.source()).when(AllOfCondition.allOf(
+                PlayerKnowsCondition.knows(ResearchEntries.EXPERT_RUNEWORKING), PlayerKnowsCondition.started(f.discovery()))))));
         output.accept(DungeonLootKeys.CRYSTALS_KNOWN, oneOf(Stream.concat(
                 TERRESTRIAL.stream().map(s -> item("essence_crystal_" + s)),
                 FORBIDDEN.stream().map(f -> item("essence_crystal_" + f.source()).when(PlayerKnowsCondition.started(f.discovery()))))));
@@ -143,12 +147,13 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
         output.accept(DungeonLootKeys.HALLOWED_BOOK, oneOf(Stream.of(
                 book("static_book_rare", BooksPM.FIVE_CULTURES_HEAVENLY_MAGICK, BookLanguagesPM.HALLOWED),
                 book("static_book_rare", BooksPM.FIVE_CULTURES_HEAVENLY_INNOVATIONS, BookLanguagesPM.HALLOWED))));
-        // Hallowed finds for a player who has discovered Hallowed. Never an orb or a sapling.
+        // Hallowed finds for a player who has discovered Hallowed. Never an orb or a sapling. The ingot and the rune also
+        // need the research that makes them usable; the shards are unconditional so the pool never rolls empty.
         output.accept(DungeonLootKeys.HALLOWED_KNOWN, oneOf(Stream.of(
                 count(item("essence_shard_hallowed"), 1, 2).setWeight(10),
                 item("essence_crystal_hallowed").setWeight(4),
-                item("hallowsteel_ingot").setWeight(4),
-                item("rune_grace").setWeight(1))));
+                item("hallowsteel_ingot").setWeight(4).when(PlayerKnowsCondition.knows(ResearchEntries.HALLOWSTEEL)),
+                item("rune_grace").setWeight(1).when(PlayerKnowsCondition.knows(ResearchEntries.SUPREME_RUNEWORKING)))));
         // Hallowed hints: usable, and scanning them never discovers Hallowed
         output.accept(DungeonLootKeys.HALLOWED_HINT_ANY, oneOf(Stream.of(
                 item("hallowsteel_sword"), item("hallowsteel_head"), item("hallowsteel_chest"), item("hallowsteel_legs"), item("hallowsteel_feet"),
@@ -185,10 +190,10 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
                 .withPool(chance(0.04F, item("apprentice_wand_gem_item")))
                 .withPool(chance(0.10F, scrolls(2)))
                 .withPool(chance(0.10F, table(DungeonLootKeys.FORBIDDEN_BOOK)))
-                .withPool(chance(0.20F, gated(PlayerKnowsCondition.started(ResearchEntries.DISCOVER_FORBIDDEN),
+                .withPool(chance(0.20F, gated(anyForbiddenDiscovered(),
                         table(DungeonLootKeys.FORBIDDEN_DUST_KNOWN, 2, 4), table(DungeonLootKeys.TERRESTRIAL_DUST, 4, 4))))
                 .withPool(chance(0.15F, gated(PlayerKnowsCondition.knows(ResearchEntries.BASIC_RUNEWORKING),
-                        table(DungeonLootKeys.BASIC_RUNES), count(item("rune_unattuned"), 2, 2))))
+                        table(DungeonLootKeys.BASIC_RUNES), table(DungeonLootKeys.TERRESTRIAL_SHARD, 2, 2))))
                 .withPool(chance(0.12F, gated(PlayerKnowsCondition.knows(ResearchEntries.PRIMALITE),
                         count(item("primalite_ingot"), 1, 2), table(DungeonLootKeys.TERRESTRIAL_SHARD, 2, 2))));
     }
@@ -203,16 +208,18 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
                 .withPool(chance(0.05F, item("adept_wand_gem_item")))
                 .withPool(chance(0.06F, this.gear("primalite")))
                 .withPool(chance(0.10F, scrolls(3)))
-                .withPool(chance(0.20F, gated(PlayerKnowsCondition.started(ResearchEntries.DISCOVER_FORBIDDEN),
+                .withPool(chance(0.20F, gated(anyForbiddenDiscovered(),
                         table(DungeonLootKeys.FORBIDDEN_SHARD_KNOWN, 1, 3), table(DungeonLootKeys.TERRESTRIAL_SHARD, 3, 3))))
                 .withPool(chance(0.10F, gated(PlayerKnowsCondition.knows(ResearchEntries.CRYSTAL_SYNTHESIS),
                         table(DungeonLootKeys.TERRESTRIAL_CRYSTAL), item("theory_notes"))))
-                .withPool(chance(0.12F, gated(PlayerKnowsCondition.knows(ResearchEntries.HEXIUM),
-                        table(DungeonLootKeys.HEXIUM_FIND), count(item("primalite_ingot"), 2, 2))))
+                .withPool(chance(0.12F, AlternativesEntry.alternatives(
+                        table(DungeonLootKeys.HEXIUM_FIND).when(PlayerKnowsCondition.knows(ResearchEntries.HEXIUM)),
+                        count(item("primalite_ingot"), 2, 2).when(PlayerKnowsCondition.knows(ResearchEntries.PRIMALITE)),
+                        table(DungeonLootKeys.TERRESTRIAL_SHARD, 3, 3))))
                 .withPool(chance(0.15F, AlternativesEntry.alternatives(
                         table(DungeonLootKeys.EXPERT_RUNES).when(PlayerKnowsCondition.knows(ResearchEntries.EXPERT_RUNEWORKING)),
                         table(DungeonLootKeys.TERRESTRIAL_SOURCE_RUNES).when(PlayerKnowsCondition.knows(ResearchEntries.BASIC_RUNEWORKING)),
-                        item("rune_unattuned"))));
+                        table(DungeonLootKeys.TERRESTRIAL_SHARD, 2, 2))));
     }
 
     private LootTable.Builder tier5() {
@@ -234,8 +241,10 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
                         count(item("hexium_ingot"), 1, 3), item("hexium_wand_cap_item"))))
                 .withPool(chance(0.03F, AlternativesEntry.alternatives(
                         item("rune_power").when(PlayerKnowsCondition.knows(ResearchEntries.MASTER_RUNEWORKING)),
-                        table(DungeonLootKeys.FORBIDDEN_RUNES_KNOWN).when(PlayerKnowsCondition.started(ResearchEntries.DISCOVER_FORBIDDEN)),
-                        count(item("rune_unattuned"), 3, 3))))
+                        table(DungeonLootKeys.FORBIDDEN_RUNES_KNOWN).when(AllOfCondition.allOf(
+                                PlayerKnowsCondition.knows(ResearchEntries.EXPERT_RUNEWORKING), anyForbiddenDiscovered())),
+                        count(item("rune_unattuned"), 3, 3).when(PlayerKnowsCondition.knows(ResearchEntries.BASIC_RUNEWORKING)),
+                        table(DungeonLootKeys.TERRESTRIAL_SHARD, 3, 3))))
                 .withPool(always(table(DungeonLootKeys.HALLOWED_HINTS)));
     }
 
@@ -261,7 +270,7 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
         return LootTable.lootTable()
                 .withPool(chance(0.35F, count(item("mystical_relic_fragment"), 1, 2)))
                 .withPool(chance(0.40F, table(DungeonLootKeys.TERRESTRIAL_SHARD)))
-                .withPool(chance(0.10F, gated(PlayerKnowsCondition.started(ResearchEntries.DISCOVER_FORBIDDEN),
+                .withPool(chance(0.10F, gated(anyForbiddenDiscovered(),
                         table(DungeonLootKeys.FORBIDDEN_SHARD_KNOWN), table(DungeonLootKeys.TERRESTRIAL_SHARD))));
     }
 
@@ -338,6 +347,14 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
 
     private static LootPoolSingletonContainer.Builder<?> book(String bookItem, ResourceKey<BookDefinition> contents, ResourceKey<BookLanguage> language) {
         return item(bookItem).apply(SetStaticBookContentsFunction.setContents(contents)).apply(SetStaticBookLanguageFunction.setLanguage(language));
+    }
+
+    /**
+     * Holds if the player has discovered at least one Forbidden source. Checks the per-source flags rather than
+     * {@code discover_forbidden}, so a "known" part never rolls with all its entries conditioned out.
+     */
+    private static LootItemCondition.Builder anyForbiddenDiscovered() {
+        return AnyOfCondition.anyOf(FORBIDDEN.stream().map(f -> PlayerKnowsCondition.started(f.discovery())).toArray(LootItemCondition.Builder[]::new));
     }
 
     /** The known item if the condition holds, otherwise the fallback. */
