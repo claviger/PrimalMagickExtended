@@ -167,6 +167,10 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> PLAYER_KNOWS_STARTED_ACCEPTS_PARTIAL_RESEARCH = createInstanceKey("player_knows_started_accepts_partial_research");
     public static final ResourceKey<GameTestInstance> PLAYER_KNOWS_USES_THE_KILLER_FOR_MOB_LOOT = createInstanceKey("player_knows_uses_the_killer_for_mob_loot");
     public static final ResourceKey<GameTestInstance> DUNGEON_MOB_CONDITION_CHECKS_TIER = createInstanceKey("dungeon_mob_condition_checks_tier");
+    public static final ResourceKey<GameTestInstance> DUNGEON_LOOT_NEVER_INCLUDES_HALLOWED_UNLOCKS = createInstanceKey("dungeon_loot_never_includes_hallowed_unlocks");
+    public static final ResourceKey<GameTestInstance> GATED_LOOT_FALLS_BACK_FOR_NOVICES = createInstanceKey("gated_loot_falls_back_for_novices");
+    public static final ResourceKey<GameTestInstance> GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER = createInstanceKey("gated_loot_falls_back_without_a_player");
+    public static final ResourceKey<GameTestInstance> GATED_LOOT_REWARDS_EXPERTS = createInstanceKey("gated_loot_rewards_experts");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -329,6 +333,10 @@ public class TestInstancesPMX {
         registerFunction(context, PLAYER_KNOWS_STARTED_ACCEPTS_PARTIAL_RESEARCH, TestFunctionsPMX.PLAYER_KNOWS_STARTED_ACCEPTS_PARTIAL_RESEARCH.getKey());
         registerFunction(context, PLAYER_KNOWS_USES_THE_KILLER_FOR_MOB_LOOT, TestFunctionsPMX.PLAYER_KNOWS_USES_THE_KILLER_FOR_MOB_LOOT.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, DUNGEON_MOB_CONDITION_CHECKS_TIER, TestFunctionsPMX.DUNGEON_MOB_CONDITION_CHECKS_TIER.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, DUNGEON_LOOT_NEVER_INCLUDES_HALLOWED_UNLOCKS, TestFunctionsPMX.DUNGEON_LOOT_NEVER_INCLUDES_HALLOWED_UNLOCKS.getKey());
+        registerFunction(context, GATED_LOOT_FALLS_BACK_FOR_NOVICES, TestFunctionsPMX.GATED_LOOT_FALLS_BACK_FOR_NOVICES.getKey());
+        registerFunction(context, GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER, TestFunctionsPMX.GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER.getKey());
+        registerFunction(context, GATED_LOOT_REWARDS_EXPERTS, TestFunctionsPMX.GATED_LOOT_REWARDS_EXPERTS.getKey());
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

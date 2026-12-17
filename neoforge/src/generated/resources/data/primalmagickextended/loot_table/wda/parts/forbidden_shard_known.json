@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "complete": false,
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:discover_blood"
+            }
+          ],
+          "name": "primalmagick:essence_shard_blood"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "complete": false,
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:discover_infernal"
+            }
+          ],
+          "name": "primalmagick:essence_shard_infernal"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "complete": false,
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:discover_void"
+            }
+          ],
+          "name": "primalmagick:essence_shard_void"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/parts/forbidden_shard_known"
+}

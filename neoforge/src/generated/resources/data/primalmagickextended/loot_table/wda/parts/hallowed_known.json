@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "primalmagick:essence_shard_hallowed",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_crystal_hallowed",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:hallowsteel_ingot",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_grace"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/parts/hallowed_known"
+}

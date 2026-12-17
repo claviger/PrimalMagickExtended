@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_dust_earth"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_dust_sea"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_dust_sky"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_dust_sun"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_dust_moon"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/parts/terrestrial_dust"
+}

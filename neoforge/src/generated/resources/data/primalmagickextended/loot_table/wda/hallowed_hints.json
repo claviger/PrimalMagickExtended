@@ -1,0 +1,184 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.03,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:hallowsteel_sword"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:hallowsteel_head"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:hallowsteel_chest"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:hallowsteel_legs"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:hallowsteel_feet"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.03,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:saintswool_head"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:saintswool_chest"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:saintswool_legs"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:saintswool_feet"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.1,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 4.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "primalmagick:hallowood_log"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.06,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "primalmagick:essence_dust_hallowed"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.08,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "primalmagickextended:wda/parts/hallowed_book"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.01,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:sacred_shield"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.1,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "complete": false,
+                  "condition": "primalmagickextended:player_knows",
+                  "research": "primalmagick:discover_hallowed"
+                }
+              ],
+              "value": "primalmagickextended:wda/parts/hallowed_known"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "primalmagickextended:wda/parts/hallowed_hint_any"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/hallowed_hints"
+}

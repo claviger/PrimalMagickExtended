@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "primalmagick:rending",
+      "required": false
+    },
+    {
+      "id": "primalmagick:lifesteal",
+      "required": false
+    },
+    {
+      "id": "primalmagick:judgment",
+      "required": false
+    }
+  ]
+}

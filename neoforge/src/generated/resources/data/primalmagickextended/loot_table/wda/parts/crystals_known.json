@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_crystal_earth"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_crystal_sea"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_crystal_sky"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_crystal_sun"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:essence_crystal_moon"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "complete": false,
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:discover_blood"
+            }
+          ],
+          "name": "primalmagick:essence_crystal_blood"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "complete": false,
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:discover_infernal"
+            }
+          ],
+          "name": "primalmagick:essence_crystal_infernal"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "complete": false,
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:discover_void"
+            }
+          ],
+          "name": "primalmagick:essence_crystal_void"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/parts/crystals_known"
+}

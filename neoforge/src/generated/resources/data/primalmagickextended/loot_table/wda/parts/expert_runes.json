@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_absorb"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_dispel"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_summon"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_area"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_creature"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/parts/expert_runes"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "primalmagickextended:wda/tier_5"
+        }
+      ],
+      "rolls": 2.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/tier_5_treasure"
+}

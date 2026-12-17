@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "contents": "primalmagick:five_cultures/heavenly_magick",
+              "function": "primalmagick:set_static_book_contents"
+            },
+            {
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:hallowed"
+            }
+          ],
+          "name": "primalmagick:static_book_rare"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "contents": "primalmagick:five_cultures/heavenly_innovations",
+              "function": "primalmagick:set_static_book_contents"
+            },
+            {
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:hallowed"
+            }
+          ],
+          "name": "primalmagick:static_book_rare"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/parts/hallowed_book"
+}

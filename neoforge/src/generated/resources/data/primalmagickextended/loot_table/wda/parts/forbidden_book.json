@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "contents": "primalmagick:five_cultures/forbidden_magick",
+              "function": "primalmagick:set_static_book_contents"
+            },
+            {
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:forbidden"
+            }
+          ],
+          "name": "primalmagick:static_book_uncommon"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "contents": "primalmagick:five_cultures/forbidden_innovations",
+              "function": "primalmagick:set_static_book_contents"
+            },
+            {
+              "function": "primalmagick:set_static_book_language",
+              "language": "primalmagick:forbidden"
+            }
+          ],
+          "name": "primalmagick:static_book_uncommon"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/parts/forbidden_book"
+}

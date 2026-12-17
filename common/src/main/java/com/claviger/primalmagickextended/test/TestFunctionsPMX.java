@@ -3,6 +3,7 @@ package com.claviger.primalmagickextended.test;
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.claviger.primalmagickextended.test.affinities.GeneratedAffinityTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonConfigTests;
+import com.claviger.primalmagickextended.test.dungeons.DungeonLootTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonMobAttachmentTests;
 import com.claviger.primalmagickextended.test.dungeons.LootConditionTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementFilterTests;
@@ -194,6 +195,10 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLAYER_KNOWS_STARTED_ACCEPTS_PARTIAL_RESEARCH = register("player_knows_started_accepts_partial_research", LootConditionTests::player_knows_started_accepts_partial_research);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLAYER_KNOWS_USES_THE_KILLER_FOR_MOB_LOOT = register("player_knows_uses_the_killer_for_mob_loot", LootConditionTests::player_knows_uses_the_killer_for_mob_loot);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_MOB_CONDITION_CHECKS_TIER = register("dungeon_mob_condition_checks_tier", LootConditionTests::dungeon_mob_condition_checks_tier);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_LOOT_NEVER_INCLUDES_HALLOWED_UNLOCKS = register("dungeon_loot_never_includes_hallowed_unlocks", DungeonLootTests::dungeon_loot_never_includes_hallowed_unlocks);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_FALLS_BACK_FOR_NOVICES = register("gated_loot_falls_back_for_novices", DungeonLootTests::gated_loot_falls_back_for_novices);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER = register("gated_loot_falls_back_without_a_player", DungeonLootTests::gated_loot_falls_back_without_a_player);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_REWARDS_EXPERTS = register("gated_loot_rewards_experts", DungeonLootTests::gated_loot_rewards_experts);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

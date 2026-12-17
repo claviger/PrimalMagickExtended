@@ -1,0 +1,488 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.4,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "value": "primalmagickextended:wda/parts/terrestrial_shard"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.25,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:observation_notes"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.08,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:theory_notes"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.08,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:humming_artifact_unattuned"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.08,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:heartwood_wand_core_item"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:obsidian_wand_core_item"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:coral_wand_core_item"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:bamboo_wand_core_item"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:sunwood_wand_core_item"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:moonwood_wand_core_item"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.04,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:apprentice_wand_gem_item"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.1,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "primalmagick:spell_package": {
+                  "name": "Earth Missile",
+                  "payload": {
+                    "payload": {
+                      "mod_type": "primalmagick:earth_damage"
+                    },
+                    "properties": {
+                      "spellProperties": {
+                        "primalmagick:power": 2
+                      }
+                    }
+                  },
+                  "vehicle": {
+                    "properties": {
+                      "spellProperties": {}
+                    },
+                    "vehicle": {
+                      "mod_type": "primalmagick:projectile"
+                    }
+                  }
+                }
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:rarity": "uncommon"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "primalmagick:spell_scroll_filled"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "primalmagick:spell_package": {
+                  "name": "Sea Missile",
+                  "payload": {
+                    "payload": {
+                      "mod_type": "primalmagick:frost_damage"
+                    },
+                    "properties": {
+                      "spellProperties": {
+                        "primalmagick:power": 2
+                      }
+                    }
+                  },
+                  "vehicle": {
+                    "properties": {
+                      "spellProperties": {}
+                    },
+                    "vehicle": {
+                      "mod_type": "primalmagick:projectile"
+                    }
+                  }
+                }
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:rarity": "uncommon"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "primalmagick:spell_scroll_filled"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "primalmagick:spell_package": {
+                  "name": "Sky Missile",
+                  "payload": {
+                    "payload": {
+                      "mod_type": "primalmagick:lightning_damage"
+                    },
+                    "properties": {
+                      "spellProperties": {
+                        "primalmagick:power": 2
+                      }
+                    }
+                  },
+                  "vehicle": {
+                    "properties": {
+                      "spellProperties": {}
+                    },
+                    "vehicle": {
+                      "mod_type": "primalmagick:projectile"
+                    }
+                  }
+                }
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:rarity": "uncommon"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "primalmagick:spell_scroll_filled"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "primalmagick:spell_package": {
+                  "name": "Sun Missile",
+                  "payload": {
+                    "payload": {
+                      "mod_type": "primalmagick:solar_damage"
+                    },
+                    "properties": {
+                      "spellProperties": {
+                        "primalmagick:power": 2
+                      }
+                    }
+                  },
+                  "vehicle": {
+                    "properties": {
+                      "spellProperties": {}
+                    },
+                    "vehicle": {
+                      "mod_type": "primalmagick:projectile"
+                    }
+                  }
+                }
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:rarity": "uncommon"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "primalmagick:spell_scroll_filled"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "primalmagick:spell_package": {
+                  "name": "Moon Missile",
+                  "payload": {
+                    "payload": {
+                      "mod_type": "primalmagick:lunar_damage"
+                    },
+                    "properties": {
+                      "spellProperties": {
+                        "primalmagick:power": 2
+                      }
+                    }
+                  },
+                  "vehicle": {
+                    "properties": {
+                      "spellProperties": {}
+                    },
+                    "vehicle": {
+                      "mod_type": "primalmagick:projectile"
+                    }
+                  }
+                }
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:rarity": "uncommon"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "primalmagick:spell_scroll_filled"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.1,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "primalmagickextended:wda/parts/forbidden_book"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.2,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "complete": false,
+                  "condition": "primalmagickextended:player_knows",
+                  "research": "primalmagick:discover_forbidden"
+                }
+              ],
+              "functions": [
+                {
+                  "add": false,
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "max": 4.0,
+                    "min": 2.0
+                  },
+                  "function": "minecraft:set_count"
+                }
+              ],
+              "value": "primalmagickextended:wda/parts/forbidden_dust_known"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "functions": [
+                {
+                  "add": false,
+                  "count": 4.0,
+                  "function": "minecraft:set_count"
+                }
+              ],
+              "value": "primalmagickextended:wda/parts/terrestrial_dust"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.15,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "primalmagickextended:player_knows",
+                  "research": "primalmagick:basic_runeworking"
+                }
+              ],
+              "value": "primalmagickextended:wda/parts/basic_runes"
+            },
+            {
+              "type": "minecraft:item",
+              "functions": [
+                {
+                  "add": false,
+                  "count": 2.0,
+                  "function": "minecraft:set_count"
+                }
+              ],
+              "name": "primalmagick:rune_unattuned"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.12,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "primalmagickextended:player_knows",
+                  "research": "primalmagick:primalite"
+                }
+              ],
+              "functions": [
+                {
+                  "add": false,
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "max": 2.0,
+                    "min": 1.0
+                  },
+                  "function": "minecraft:set_count"
+                }
+              ],
+              "name": "primalmagick:primalite_ingot"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "functions": [
+                {
+                  "add": false,
+                  "count": 2.0,
+                  "function": "minecraft:set_count"
+                }
+              ],
+              "value": "primalmagickextended:wda/parts/terrestrial_shard"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/tier_3"
+}

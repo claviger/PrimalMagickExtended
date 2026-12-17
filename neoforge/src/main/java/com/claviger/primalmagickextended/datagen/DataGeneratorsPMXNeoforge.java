@@ -4,9 +4,11 @@ import com.claviger.primalmagickextended.ConstantsPMX;
 import com.claviger.primalmagickextended.datagen.affinities.AffinityProviderPMX;
 import com.claviger.primalmagickextended.datagen.lang.LanguageProviderEnUsPMX;
 import com.claviger.primalmagickextended.datagen.loot_tables.BlockLootTablesPMX;
+import com.claviger.primalmagickextended.datagen.loot_tables.DungeonLootTablesPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.models.ModelProviderPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.particles.ParticleDescriptionProviderPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.recipes.RecipesPMXNeoforge;
+import com.claviger.primalmagickextended.datagen.tags.EnchantmentTagsProviderPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.tags.EntityTypeTagsProviderPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.tags.ResearchEntryTagsProviderPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.tags.StructureTagsProviderPMXNeoforge;
@@ -58,7 +60,10 @@ public class DataGeneratorsPMXNeoforge {
         event.addProvider(new EntityTypeTagsProviderPMXNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new ResearchEntryTagsProviderPMXNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new StructureTagsProviderPMXNeoforge(generator.getPackOutput(), registryLookupFuture));
+        event.addProvider(new EnchantmentTagsProviderPMXNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new LootTableProvider(generator.getPackOutput(), Collections.emptySet(), List.of(
-                BlockLootTablesPMX.getSubProviderEntry()), registryLookupFuture));
+                BlockLootTablesPMX.getSubProviderEntry(),
+                DungeonLootTablesPMXNeoforge.chestEntry(),
+                DungeonLootTablesPMXNeoforge.mobDropEntry()), registryLookupFuture));
     }
 }

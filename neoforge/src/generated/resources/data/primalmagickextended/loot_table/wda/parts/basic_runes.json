@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_earth",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_sea",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_sky",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_sun",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_moon",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_project"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primalmagick:rune_item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primalmagickextended:wda/parts/basic_runes"
+}
