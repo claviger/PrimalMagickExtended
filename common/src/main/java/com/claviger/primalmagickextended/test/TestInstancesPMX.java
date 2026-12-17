@@ -175,6 +175,7 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS = createInstanceKey("wda_loot_lists_are_disjoint_and_skip_containers");
     public static final ResourceKey<GameTestInstance> DUNGEON_AFFIXES_LOAD_AND_RESOLVE = createInstanceKey("dungeon_affixes_load_and_resolve");
     public static final ResourceKey<GameTestInstance> AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS = createInstanceKey("affix_rolls_respect_budget_and_groups");
+    public static final ResourceKey<GameTestInstance> BOLT_AFFIX_LIMITS_ARE_ENFORCED = createInstanceKey("bolt_affix_limits_are_enforced");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -345,6 +346,7 @@ public class TestInstancesPMX {
         registerFunction(context, WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS, TestFunctionsPMX.WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS.getKey());
         registerFunction(context, DUNGEON_AFFIXES_LOAD_AND_RESOLVE, TestFunctionsPMX.DUNGEON_AFFIXES_LOAD_AND_RESOLVE.getKey());
         registerFunction(context, AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS, TestFunctionsPMX.AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS.getKey());
+        registerFunction(context, BOLT_AFFIX_LIMITS_ARE_ENFORCED, TestFunctionsPMX.BOLT_AFFIX_LIMITS_ARE_ENFORCED.getKey());
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

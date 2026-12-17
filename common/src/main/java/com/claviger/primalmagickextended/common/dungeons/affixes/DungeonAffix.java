@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -36,6 +37,8 @@ public record DungeonAffix(TagKey<EntityType<?>> entities, Optional<TagKey<Struc
                            Optional<AffixSpell> spell, String namePrefix) {
     public static final String BOSS_GROUP = "boss";
 
+    private static final Identifier BLOOD = Identifier.fromNamespaceAndPath("primalmagick", "blood");
+
     private static final Codec<Map<ResourceKey<Enchantment>, Integer>> ENCHANTMENTS =
             Codec.unboundedMap(ResourceKey.codec(Registries.ENCHANTMENT), Codec.intRange(1, 10));
 
@@ -57,10 +60,30 @@ public record DungeonAffix(TagKey<EntityType<?>> entities, Optional<TagKey<Struc
         return this.exclusiveGroup.filter(BOSS_GROUP::equals).isPresent();
     }
 
-    /** Hitscan bolts are too strong below tier 5, so a bolt affix must start at tier 5. */
+    /** Primal Magick bolts reach at most 16 blocks. */
+    public static final int MAX_BOLT_RANGE = 16;
+
+    /**
+     * Hitscan bolts can't be dodged once cast, so they are limited: tier 5 only, at most {@link #MAX_BOLT_RANGE}
+     * blocks of range, never armour piercing and never Blood (which bypasses armour by its own damage type).
+     */
     private static DataResult<DungeonAffix> validate(DungeonAffix affix) {
-        if (affix.spell().filter(spell -> spell.vehicle() == SpellVehicleKind.BOLT).isPresent() && affix.tiers().min() < 5) {
-            return DataResult.error(() -> "bolt spells are allowed only at tier 5");
+        Optional<AffixSpell> bolt = affix.spell().filter(spell -> spell.vehicle() == SpellVehicleKind.BOLT);
+        if (bolt.isEmpty()) {
+            return DataResult.success(affix);
+        }
+        AffixSpell spell = bolt.get();
+        if (affix.tiers().min() < 5) {
+            return DataResult.error(() -> "bolt spells are allowed only at tier 5, got tiers " + affix.tiers().min() + "-" + affix.tiers().max());
+        }
+        if (spell.range() > MAX_BOLT_RANGE) {
+            return DataResult.error(() -> "bolt spells reach at most " + MAX_BOLT_RANGE + " blocks, got range " + spell.range());
+        }
+        if (spell.pierceArmor()) {
+            return DataResult.error(() -> "bolt spells must not pierce armor");
+        }
+        if (spell.source().equals(BLOOD)) {
+            return DataResult.error(() -> "bolt spells must not use the blood source");
         }
         return DataResult.success(affix);
     }

@@ -205,6 +205,7 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS = register("wda_loot_lists_are_disjoint_and_skip_containers", WdaLootTableListTests::wda_loot_lists_are_disjoint_and_skip_containers);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_AFFIXES_LOAD_AND_RESOLVE = register("dungeon_affixes_load_and_resolve", DungeonAffixTests::dungeon_affixes_load_and_resolve);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS = register("affix_rolls_respect_budget_and_groups", DungeonAffixTests::affix_rolls_respect_budget_and_groups);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> BOLT_AFFIX_LIMITS_ARE_ENFORCED = register("bolt_affix_limits_are_enforced", DungeonAffixTests::bolt_affix_limits_are_enforced);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

@@ -7,6 +7,9 @@ import com.claviger.primalmagickextended.common.dungeons.affixes.TierRange;
 import com.claviger.primalmagickextended.common.registries.RegistryKeysPMX;
 import com.claviger.primalmagickextended.common.tags.EntityTypeTagsPMX;
 import com.claviger.primalmagickextended.common.util.ResourceUtilsPMX;
+import com.google.gson.JsonParser;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.JsonOps;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.core.registries.Registries;
@@ -70,6 +73,22 @@ public class DungeonAffixTests extends AbstractBaseTest {
         assertTrue(helper, bossSeen, "named mobs can roll the boss group");
         assertTrue(helper, tier3Hits > 300 && tier3Hits < 500, "tier 3 rolls one affix about 40% of the time, got " + tier3Hits);
         helper.succeed();
+    }
+
+    public static void bolt_affix_limits_are_enforced(GameTestHelper helper) {
+        assertTrue(helper, decodeBolt("[5, 5]", 16, false, "sky").isSuccess(), "a valid bolt affix decodes");
+        assertTrue(helper, decodeBolt("[4, 5]", 16, false, "sky").isError(), "bolt below tier 5");
+        assertTrue(helper, decodeBolt("[5, 5]", 24, false, "sky").isError(), "bolt range over 16");
+        assertTrue(helper, decodeBolt("[5, 5]", 16, true, "sky").isError(), "armor piercing bolt");
+        assertTrue(helper, decodeBolt("[5, 5]", 16, false, "blood").isError(), "blood bolt");
+        helper.succeed();
+    }
+
+    private static DataResult<DungeonAffix> decodeBolt(String tiers, int range, boolean pierce, String source) {
+        String json = "{\"entities\": \"#primalmagickextended:dungeon_casters\", \"tiers\": " + tiers + ", \"weight\": 6, "
+                + "\"spell\": {\"source\": \"primalmagick:" + source + "\", \"vehicle\": \"bolt\", \"power\": 4, \"player_damage\": 12.0, "
+                + "\"pierce_armor\": " + pierce + ", \"range\": " + range + "}}";
+        return DungeonAffix.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(json));
     }
 
     private static DungeonAffixes.Candidate candidate(String name, int weight, Optional<String> group) {
