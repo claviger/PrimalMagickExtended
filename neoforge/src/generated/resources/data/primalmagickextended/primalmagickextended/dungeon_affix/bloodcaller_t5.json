@@ -10,6 +10,7 @@
   "name_prefix": "affix.primalmagickextended.bloodcaller",
   "spell": {
     "cooldown_ticks": 60,
+    "pierce_armor": true,
     "player_damage": 13.0,
     "power": 4,
     "range": 28,

@@ -70,8 +70,8 @@ public class DungeonAffixesPMX {
         context.register(STORMCALLER_T3, caster(3, "sky", 7F, false, "stormcaller", 6));
         context.register(STORMCALLER_T4, caster(4, "sky", 11F, false, "stormcaller", 6));
         context.register(STORMLORD_T5, bolt());
-        context.register(BLOODCALLER_T4, caster(4, "blood", 9F, false, "bloodcaller", 8));
-        context.register(BLOODCALLER_T5, caster(5, "blood", 13F, false, "bloodcaller", 8));
+        context.register(BLOODCALLER_T4, caster(4, "blood", 9F, true, "bloodcaller", 8));
+        context.register(BLOODCALLER_T5, caster(5, "blood", 13F, true, "bloodcaller", 8));
         context.register(VOIDCALLER_T5, caster(5, "void", 13F, true, "voidcaller", 8));
         context.register(SUNFIRE_T4, sunfire(4, 11F));
         context.register(SUNFIRE_T5, sunfire(5, 16F));

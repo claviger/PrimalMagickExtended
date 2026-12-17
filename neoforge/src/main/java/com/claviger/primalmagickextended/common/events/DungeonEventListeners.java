@@ -73,10 +73,10 @@ public class DungeonEventListeners {
         }
     }
 
-    /** On-hit affix effects. A hit a shield fully blocked inflicts nothing and doesn't count. */
+    /** On-hit affix effects, for hits that landed (see {@link DungeonDamage#hitLanded}). */
     @SubscribeEvent
     public static void onDamageDealt(LivingDamageEvent.Post event) {
-        if (!event.getEntity().level().isClientSide() && event.getInflictedDamage() > 0F) {
+        if (!event.getEntity().level().isClientSide() && DungeonDamage.hitLanded(event.getBlockedDamage(), event.getInflictedDamage())) {
             DungeonDamage.onDamageDealt(event.getSource(), event.getEntity());
         }
     }

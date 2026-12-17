@@ -9,6 +9,7 @@
   "exclusive_group": "spell",
   "name_prefix": "affix.primalmagickextended.bloodcaller",
   "spell": {
+    "pierce_armor": true,
     "player_damage": 9.0,
     "power": 3,
     "range": 24,

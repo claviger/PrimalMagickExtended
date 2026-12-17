@@ -2,10 +2,12 @@ package com.claviger.primalmagickextended.common.dungeons;
 
 import com.claviger.primalmagickextended.common.dungeons.affixes.AffixSpell;
 import com.claviger.primalmagickextended.common.dungeons.affixes.OnHitEffect;
+import com.verdantartifice.primalmagick.common.entities.companions.AbstractCompanionEntity;
 import com.verdantartifice.primalmagick.common.tags.DamageTypeTagsPM;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,10 +63,21 @@ public final class DungeonDamage {
             float damage = scaleForDifficulty((float) (spell.get().playerDamage() * scale), difficulty);
             return new Result(Outcome.PLAYER, damage, spell.get().pierceArmor());
         }
-        if (target instanceof OwnableEntity ownable && ownable.getOwner() instanceof Player) {
+        if (isPlayerOwned(target)) {
             return Result.UNCHANGED;
         }
         return Result.CANCEL;
+    }
+
+    /**
+     * Whether a target is a player's pet or companion, which takes Primal Magick's own spell damage. Primal Magick's
+     * companions (pixies, enchanted golems) aren't {@link OwnableEntity}, so they're checked separately.
+     */
+    private static boolean isPlayerOwned(LivingEntity target) {
+        if (target instanceof OwnableEntity ownable && ownable.getOwner() instanceof Player) {
+            return true;
+        }
+        return target instanceof AbstractCompanionEntity companion && companion.getCompanionOwner() != null;
     }
 
     /**
@@ -80,7 +93,11 @@ public final class DungeonDamage {
         };
     }
 
-    /** Applies a dungeon mob's on-hit effects after a direct melee hit lands. */
+    /**
+     * Applies a dungeon mob's on-hit effects after a direct melee hit lands. Only mob melee damage counts (the
+     * {@code mob_attack} types, which mob melee and spear stabs use), so spells, projectiles, explosions, thorns and
+     * weapon-specific types such as a mace smash don't.
+     */
     public static void onDamageDealt(DamageSource source, LivingEntity target) {
         onDamageDealt(source, target, DungeonMobs.isActive());
     }
@@ -93,7 +110,7 @@ public final class DungeonDamage {
      */
     public static void onDamageDealt(DamageSource source, LivingEntity target, boolean active) {
         Entity attacker = source.getEntity();
-        if (!active || attacker == null || source.getDirectEntity() != attacker) {
+        if (!active || attacker == null || source.getDirectEntity() != attacker || !isMelee(source)) {
             return;
         }
         var effects = target.level().registryAccess().lookupOrThrow(Registries.MOB_EFFECT);
@@ -105,5 +122,20 @@ public final class DungeonDamage {
                 }
             }
         }
+    }
+
+    private static boolean isMelee(DamageSource source) {
+        return source.is(DamageTypes.MOB_ATTACK) || source.is(DamageTypes.MOB_ATTACK_NO_AGGRO);
+    }
+
+    /**
+     * Whether a hit counts as landing for on-hit effects. Like vanilla, only a hit a shield fully blocked doesn't; a hit
+     * that armour, a ward or Resistance soaks up entirely still lands.
+     *
+     * @param blocked   damage a shield blocked
+     * @param inflicted damage inflicted after every reduction
+     */
+    public static boolean hitLanded(float blocked, float inflicted) {
+        return blocked <= 0F || inflicted > 0F;
     }
 }

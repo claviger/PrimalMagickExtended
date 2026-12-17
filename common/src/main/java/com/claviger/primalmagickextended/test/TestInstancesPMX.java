@@ -199,6 +199,9 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> DUNGEON_SPELLS_HIT_PLAYERS_THROUGH_THE_DAMAGE_EVENT = createInstanceKey("dungeon_spells_hit_players_through_the_damage_event");
     public static final ResourceKey<GameTestInstance> ON_HIT_EFFECTS_APPLY_TO_DIRECT_MELEE_ONLY = createInstanceKey("on_hit_effects_apply_to_direct_melee_only");
     public static final ResourceKey<GameTestInstance> DUNGEON_DAMAGE_IS_INERT_WHEN_MOB_MAGIC_IS_OFF = createInstanceKey("dungeon_damage_is_inert_when_mob_magic_is_off");
+    public static final ResourceKey<GameTestInstance> DUNGEON_SPELLS_HURT_PLAYER_PETS_AND_COMPANIONS = createInstanceKey("dungeon_spells_hurt_player_pets_and_companions");
+    public static final ResourceKey<GameTestInstance> ON_HIT_EFFECTS_APPLY_THROUGH_THE_DAMAGE_EVENT = createInstanceKey("on_hit_effects_apply_through_the_damage_event");
+    public static final ResourceKey<GameTestInstance> ONLY_A_FULL_SHIELD_BLOCK_STOPS_ON_HIT_EFFECTS = createInstanceKey("only_a_full_shield_block_stops_on_hit_effects");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -395,6 +398,9 @@ public class TestInstancesPMX {
         registerFunction(context, DUNGEON_SPELLS_HIT_PLAYERS_THROUGH_THE_DAMAGE_EVENT, TestFunctionsPMX.DUNGEON_SPELLS_HIT_PLAYERS_THROUGH_THE_DAMAGE_EVENT.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, ON_HIT_EFFECTS_APPLY_TO_DIRECT_MELEE_ONLY, TestFunctionsPMX.ON_HIT_EFFECTS_APPLY_TO_DIRECT_MELEE_ONLY.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, DUNGEON_DAMAGE_IS_INERT_WHEN_MOB_MAGIC_IS_OFF, TestFunctionsPMX.DUNGEON_DAMAGE_IS_INERT_WHEN_MOB_MAGIC_IS_OFF.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, DUNGEON_SPELLS_HURT_PLAYER_PETS_AND_COMPANIONS, TestFunctionsPMX.DUNGEON_SPELLS_HURT_PLAYER_PETS_AND_COMPANIONS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, ON_HIT_EFFECTS_APPLY_THROUGH_THE_DAMAGE_EVENT, TestFunctionsPMX.ON_HIT_EFFECTS_APPLY_THROUGH_THE_DAMAGE_EVENT.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, ONLY_A_FULL_SHIELD_BLOCK_STOPS_ON_HIT_EFFECTS, TestFunctionsPMX.ONLY_A_FULL_SHIELD_BLOCK_STOPS_ON_HIT_EFFECTS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

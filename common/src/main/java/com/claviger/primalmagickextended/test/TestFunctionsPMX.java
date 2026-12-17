@@ -232,6 +232,9 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_SPELLS_HIT_PLAYERS_THROUGH_THE_DAMAGE_EVENT = register("dungeon_spells_hit_players_through_the_damage_event", DungeonDamageTests::dungeon_spells_hit_players_through_the_damage_event);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ON_HIT_EFFECTS_APPLY_TO_DIRECT_MELEE_ONLY = register("on_hit_effects_apply_to_direct_melee_only", DungeonDamageTests::on_hit_effects_apply_to_direct_melee_only);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_DAMAGE_IS_INERT_WHEN_MOB_MAGIC_IS_OFF = register("dungeon_damage_is_inert_when_mob_magic_is_off", DungeonDamageTests::dungeon_damage_is_inert_when_mob_magic_is_off);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_SPELLS_HURT_PLAYER_PETS_AND_COMPANIONS = register("dungeon_spells_hurt_player_pets_and_companions", DungeonDamageTests::dungeon_spells_hurt_player_pets_and_companions);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ON_HIT_EFFECTS_APPLY_THROUGH_THE_DAMAGE_EVENT = register("on_hit_effects_apply_through_the_damage_event", DungeonDamageTests::on_hit_effects_apply_through_the_damage_event);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ONLY_A_FULL_SHIELD_BLOCK_STOPS_ON_HIT_EFFECTS = register("only_a_full_shield_block_stops_on_hit_effects", DungeonDamageTests::only_a_full_shield_block_stops_on_hit_effects);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

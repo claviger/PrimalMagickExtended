@@ -5,6 +5,8 @@ import com.claviger.primalmagickextended.common.dungeons.DungeonMob;
 import com.claviger.primalmagickextended.common.dungeons.affixes.DungeonAffixesPMX;
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.claviger.primalmagickextended.common.util.ResourceUtilsPMX;
+import com.claviger.primalmagickextended.test.familiars.FamiliarTestUtils;
+import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.damagesource.DamageSourcesPM;
 import com.verdantartifice.primalmagick.common.effects.EffectsPM;
 import com.verdantartifice.primalmagick.common.sources.Sources;
@@ -14,9 +16,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -155,6 +160,77 @@ public class DungeonDamageTests extends AbstractBaseTest {
             DungeonDamage.onDamageDealt(melee, target, false);
         }
         assertFalse(helper, target.hasEffect(EffectsPM.ENDERLOCK.getHolder()), "no on-hit effect");
+        helper.succeed();
+    }
+
+    /** Player pets and Primal Magick companions take Primal Magick's own spell damage instead of being spared. */
+    public static void dungeon_spells_hurt_player_pets_and_companions(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var caster = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 2, 1));
+        ServicesPMX.CAPABILITIES.setDungeonMob(caster, new DungeonMob(5, false, List.of(DungeonAffixesPMX.VOIDCALLER_T5.identifier())));
+        var source = DamageSourcesPM.sorcery(level.registryAccess(), Sources.VOID, null, caster);
+        ServerPlayer owner = FamiliarTestUtils.placePlayer(helper, makeMockServerPlayer(helper, true), new Vec3(2.5D, 2.0D, 2.5D));
+
+        var wolf = FamiliarTestUtils.tamedWolf(helper, owner, new Vec3(3.5D, 2.0D, 1.5D));
+        assertValueEqual(helper, DungeonDamage.Outcome.UNCHANGED, DungeonDamage.evaluate(source, wolf, 4F, Difficulty.NORMAL, 1.0D).outcome(), "pet outcome");
+        float before = wolf.getHealth();
+        wolf.hurtServer(level, source, 4F);
+        assertTrue(helper, wolf.getHealth() < before, "pet takes Primal Magick's damage");
+
+        var golem = helper.spawnWithNoFreeWill(EntityTypesPM.PRIMALITE_GOLEM.get(), new BlockPos(1, 2, 3));
+        golem.setCompanionOwner(owner);
+        assertValueEqual(helper, DungeonDamage.Outcome.UNCHANGED, DungeonDamage.evaluate(source, golem, 4F, Difficulty.NORMAL, 1.0D).outcome(), "companion outcome");
+        before = golem.getHealth();
+        golem.hurtServer(level, source, 4F);
+        assertTrue(helper, golem.getHealth() < before, "companion takes Primal Magick's damage");
+
+        var wildGolem = helper.spawnWithNoFreeWill(EntityTypesPM.PRIMALITE_GOLEM.get(), new BlockPos(3, 2, 3));
+        assertValueEqual(helper, DungeonDamage.Outcome.CANCEL, DungeonDamage.evaluate(source, wildGolem, 4F, Difficulty.NORMAL, 1.0D).outcome(), "ownerless golem");
+        helper.succeed();
+    }
+
+    /**
+     * Through the real damage path: a dungeon mob's melee hits apply its on-hit effect, even when Resistance soaks up
+     * the whole hit. Other damage types from the same mob, like thorns, don't.
+     */
+    public static void on_hit_effects_apply_through_the_damage_event(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var attacker = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        ServicesPMX.CAPABILITIES.setDungeonMob(attacker, new DungeonMob(5, false, List.of(DungeonAffixesPMX.ENDERLOCKED_T5.identifier())));
+        var enderlock = EffectsPM.ENDERLOCK.getHolder();
+
+        var thornsTarget = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(3, 2, 1));
+        for (int i = 0; i < 16; i++) {
+            thornsTarget.invulnerableTime = 0;
+            thornsTarget.hurtServer(level, level.damageSources().thorns(attacker), 0.5F);
+        }
+        assertFalse(helper, thornsTarget.hasEffect(enderlock), "thorns applies no on-hit effect");
+
+        var target = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(1, 2, 3));
+        for (int i = 0; i < 16 && !target.hasEffect(enderlock); i++) {
+            target.invulnerableTime = 0;
+            target.hurtServer(level, level.damageSources().mobAttack(attacker), 1F);
+        }
+        assertTrue(helper, target.hasEffect(enderlock), "melee hit applies the on-hit effect");
+
+        var resistant = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(3, 2, 3));
+        resistant.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, MobEffectInstance.INFINITE_DURATION, 4));
+        float before = resistant.getHealth();
+        for (int i = 0; i < 16 && !resistant.hasEffect(enderlock); i++) {
+            resistant.invulnerableTime = 0;
+            resistant.hurtServer(level, level.damageSources().mobAttack(attacker), 1F);
+        }
+        assertValueEqual(helper, before, resistant.getHealth(), "Resistance V soaks up the hits");
+        assertTrue(helper, resistant.hasEffect(enderlock), "a fully soaked hit still lands");
+        helper.succeed();
+    }
+
+    /** Only a hit a shield fully blocked fails to land; full absorption by armour, wards or Resistance still lands. */
+    public static void only_a_full_shield_block_stops_on_hit_effects(GameTestHelper helper) {
+        assertTrue(helper, DungeonDamage.hitLanded(0F, 3F), "ordinary hit");
+        assertTrue(helper, DungeonDamage.hitLanded(0F, 0F), "hit soaked up by a ward or Resistance");
+        assertTrue(helper, DungeonDamage.hitLanded(2F, 1F), "hit a shield partly blocked");
+        assertFalse(helper, DungeonDamage.hitLanded(3F, 0F), "hit a shield fully blocked");
         helper.succeed();
     }
 

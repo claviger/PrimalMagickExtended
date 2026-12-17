@@ -10,7 +10,10 @@ import net.minecraft.resources.Identifier;
  * @param source         Primal Magick source id; picks the damage payload
  * @param power          Primal Magick spell power, 1-5; sets damage against non-players
  * @param playerDamage   damage to players before armour, replacing Primal Magick's own (halved) player damage
- * @param pierceArmor    whether armour points are ignored (Protection and Magick Protection still apply)
+ * @param pierceArmor    whether armour points are ignored against players: PMX zeroes the armour step of the damage for this
+ *                       spell (Protection and Magick Protection still apply). Blood spells ignore armour regardless,
+ *                       because Primal Magick tags {@code sorcery_blood} as {@code minecraft:bypasses_armor}, so Blood
+ *                       affixes set this to say so
  * @param range          casting range in blocks
  * @param cooldownTicks  ticks between casts
  * @param telegraphTicks ticks of warning particles and sound before each cast
