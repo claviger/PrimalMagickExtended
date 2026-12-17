@@ -1,6 +1,7 @@
 package com.claviger.primalmagickextended.platform.services;
 
 import com.claviger.primalmagickextended.common.capabilities.IPlayerFamiliar;
+import com.claviger.primalmagickextended.common.dungeons.DungeonMob;
 import com.claviger.primalmagickextended.common.familiars.FamiliarBinding;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -32,4 +33,13 @@ public interface ICapabilityServicePMX {
      * Server side; the binding is persisted with the entity but not synced to clients.
      */
     void clearBinding(Entity entity);
+
+    /** The dungeon mark on an entity, or empty if it has none. */
+    Optional<DungeonMob> dungeonMob(@Nullable Entity entity);
+
+    /** Marks the entity as a dungeon mob, replacing any existing mark. Server side; persisted, not synced. */
+    void setDungeonMob(Entity entity, DungeonMob mark);
+
+    /** Removes the dungeon mark from the entity. */
+    void clearDungeonMob(Entity entity);
 }

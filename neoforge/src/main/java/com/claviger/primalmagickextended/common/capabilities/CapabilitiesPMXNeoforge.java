@@ -2,6 +2,7 @@ package com.claviger.primalmagickextended.common.capabilities;
 
 import com.claviger.primalmagickextended.ConstantsPMX;
 import com.claviger.primalmagickextended.PrimalMagickExtended;
+import com.claviger.primalmagickextended.common.dungeons.DungeonMob;
 import com.claviger.primalmagickextended.common.familiars.FamiliarBinding;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -34,5 +35,11 @@ public class CapabilitiesPMXNeoforge {
     public static final Supplier<AttachmentType<FamiliarBinding>> FAMILIAR_BINDING = ATTACHMENTS.register("familiar_binding",
             () -> AttachmentType.builder(() -> FamiliarBinding.NONE)
                     .serialize(FamiliarBinding.MAP_CODEC, FamiliarBinding::isPresent)
+                    .build());
+
+    /** Dungeon mob marker; persisted only when present. */
+    public static final Supplier<AttachmentType<DungeonMob>> DUNGEON_MOB = ATTACHMENTS.register("dungeon_mob",
+            () -> AttachmentType.builder(() -> DungeonMob.NONE)
+                    .serialize(DungeonMob.MAP_CODEC, DungeonMob::isPresent)
                     .build());
 }
