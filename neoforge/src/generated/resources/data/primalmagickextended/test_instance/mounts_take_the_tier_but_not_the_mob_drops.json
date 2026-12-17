@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "primalmagickextended:mounts_take_the_tier_but_not_the_mob_drops",
+  "max_attempts": 3,
+  "max_ticks": 400,
+  "padding": 1,
+  "setup_ticks": 50,
+  "structure": "primalmagick:test/floor5x5x5"
+}

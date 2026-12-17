@@ -183,6 +183,12 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT = createInstanceKey("spell_goal_fizzles_without_line_of_sight");
     public static final ResourceKey<GameTestInstance> SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED = createInstanceKey("spell_goal_holds_fire_when_arc_is_blocked");
     public static final ResourceKey<GameTestInstance> SPELL_GOAL_RUNS_ALONGSIDE_A_WITCHS_OWN_ATTACK = createInstanceKey("spell_goal_runs_alongside_a_witchs_own_attack");
+    public static final ResourceKey<GameTestInstance> SPAWNER_MOBS_AND_THEIR_MOUNTS_ARE_MARKED_PENDING = createInstanceKey("spawner_mobs_and_their_mounts_are_marked_pending");
+    public static final ResourceKey<GameTestInstance> PENDING_MOBS_OUTSIDE_DUNGEONS_LOSE_THE_MARK = createInstanceKey("pending_mobs_outside_dungeons_lose_the_mark");
+    public static final ResourceKey<GameTestInstance> MOUNTS_TAKE_THE_TIER_BUT_NOT_THE_MOB_DROPS = createInstanceKey("mounts_take_the_tier_but_not_the_mob_drops");
+    public static final ResourceKey<GameTestInstance> MISSING_AFFIX_IDS_ARE_SKIPPED = createInstanceKey("missing_affix_ids_are_skipped");
+    public static final ResourceKey<GameTestInstance> SPELL_GOAL_IS_ADDED_ONCE = createInstanceKey("spell_goal_is_added_once");
+    public static final ResourceKey<GameTestInstance> AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS = createInstanceKey("affixes_enchant_name_and_lock_drops");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -363,6 +369,12 @@ public class TestInstancesPMX {
         registerFunction(context, SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT, TestFunctionsPMX.SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT.getKey(), TestUtilsPMX.LANE_TEMPLATE);
         registerFunction(context, SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED, TestFunctionsPMX.SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED.getKey(), TestUtilsPMX.LANE_TEMPLATE);
         registerFunction(context, SPELL_GOAL_RUNS_ALONGSIDE_A_WITCHS_OWN_ATTACK, TestFunctionsPMX.SPELL_GOAL_RUNS_ALONGSIDE_A_WITCHS_OWN_ATTACK.getKey(), TestUtilsPMX.LANE_TEMPLATE);
+        registerFunction(context, SPAWNER_MOBS_AND_THEIR_MOUNTS_ARE_MARKED_PENDING, TestFunctionsPMX.SPAWNER_MOBS_AND_THEIR_MOUNTS_ARE_MARKED_PENDING.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, PENDING_MOBS_OUTSIDE_DUNGEONS_LOSE_THE_MARK, TestFunctionsPMX.PENDING_MOBS_OUTSIDE_DUNGEONS_LOSE_THE_MARK.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, MOUNTS_TAKE_THE_TIER_BUT_NOT_THE_MOB_DROPS, TestFunctionsPMX.MOUNTS_TAKE_THE_TIER_BUT_NOT_THE_MOB_DROPS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, MISSING_AFFIX_IDS_ARE_SKIPPED, TestFunctionsPMX.MISSING_AFFIX_IDS_ARE_SKIPPED.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, SPELL_GOAL_IS_ADDED_ONCE, TestFunctionsPMX.SPELL_GOAL_IS_ADDED_ONCE.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS, TestFunctionsPMX.AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

@@ -1,0 +1,199 @@
+package com.claviger.primalmagickextended.common.dungeons;
+
+import com.claviger.primalmagickextended.common.dungeons.affixes.AffixSpell;
+import com.claviger.primalmagickextended.common.dungeons.affixes.DungeonAffix;
+import com.claviger.primalmagickextended.common.dungeons.affixes.DungeonAffixes;
+import com.claviger.primalmagickextended.common.features.FeaturePMX;
+import com.claviger.primalmagickextended.common.registries.RegistryKeysPMX;
+import com.claviger.primalmagickextended.platform.ServicesPMX;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
+/**
+ * Marks mobs from When Dungeons Arise spawners and templates, works out their dungeon tier, and gives them affixes.
+ * All methods run on the server thread.
+ * <p>
+ * Everything read back from a mob's saved mark is looked up leniently: a datapack can remove an affix, and turning the
+ * feature off empties the affix registry, but the mob keeps its stored ids. Missing entries are skipped.
+ */
+public final class DungeonMobs {
+    private static final Set<EntitySpawnReason> DUNGEON_REASONS = EnumSet.of(EntitySpawnReason.SPAWNER, EntitySpawnReason.TRIAL_SPAWNER,
+            EntitySpawnReason.STRUCTURE);
+    private static final Deque<Entity> PENDING = new ArrayDeque<>();
+
+    private DungeonMobs() {}
+
+    public static boolean isActive() {
+        return ServicesPMX.CONFIG.isFeatureEnabled(FeaturePMX.DUNGEONS) && ServicesPMX.CONFIG.dungeonsMobMagic();
+    }
+
+    /** Marks a mob from a spawner or structure, with every mob in its vehicle stack, as pending. */
+    public static void onFinalizeSpawn(Mob mob, EntitySpawnReason reason) {
+        if (!isActive() || !DUNGEON_REASONS.contains(reason)) {
+            return;
+        }
+        mob.getRootVehicle().getSelfAndPassengers().forEach(entity -> {
+            if (entity instanceof Mob && ServicesPMX.CAPABILITIES.dungeonMob(entity).isEmpty()) {
+                ServicesPMX.CAPABILITIES.setDungeonMob(entity, DungeonMob.PENDING);
+            }
+        });
+    }
+
+    /**
+     * Queues pending mobs for resolution and gives resolved casters their spell goal. Goals aren't saved, so a mob
+     * loaded from a chunk needs it again; {@link #ensureSpellGoal} adds it at most once.
+     */
+    public static void onJoin(Entity entity) {
+        if (!isActive()) {
+            return;
+        }
+        ServicesPMX.CAPABILITIES.dungeonMob(entity).ifPresent(mark -> {
+            if (mark.pending()) {
+                PENDING.add(entity);
+            } else if (entity instanceof Mob mob) {
+                ensureSpellGoal(mob);
+            }
+        });
+    }
+
+    /** Resolves every queued mob. Called at the end of each server tick, outside chunk loading. */
+    public static void resolvePending() {
+        Entity entity;
+        while ((entity = PENDING.poll()) != null) {
+            if (!entity.isRemoved() && entity.level() instanceof ServerLevel level) {
+                resolve(entity, level);
+            }
+        }
+    }
+
+    public static void clearPending() {
+        PENDING.clear();
+    }
+
+    /** Finds the dungeon a pending mob is in; records its tier and affixes, or clears the mark if it isn't in one. */
+    public static void resolve(Entity entity, ServerLevel level) {
+        if (!ServicesPMX.CAPABILITIES.dungeonMob(entity).map(DungeonMob::pending).orElse(false)) {
+            return;
+        }
+        StructureStart start = level.structureManager().getStructureWithPieceAt(entity.blockPosition(),
+                holder -> DungeonTiers.isTier(StructurePlacementFilter.tierOf(holder)));
+        if (!start.isValid()) {
+            ServicesPMX.CAPABILITIES.clearDungeonMob(entity);
+            return;
+        }
+        Holder<Structure> structure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).wrapAsHolder(start.getStructure());
+        settle(entity, StructurePlacementFilter.tierOf(structure), structure);
+    }
+
+    /**
+     * Records a mob's tier in a dungeon. A mob carrying a passenger is a mount: it gets the tier and the mount flag, but
+     * no affixes. Any other mob rolls its affixes and, if one is a spell, gets the casting goal.
+     */
+    public static void settle(Entity entity, int tier, Holder<Structure> structure) {
+        boolean mount = entity.isVehicle();
+        List<Identifier> affixIds = List.of();
+        if (entity instanceof Mob mob && !mount) {
+            Optional<Registry<DungeonAffix>> registry = affixRegistry(mob);
+            if (registry.isPresent()) {
+                List<DungeonAffixes.Candidate> chosen = DungeonAffixes.roll(DungeonAffixes.eligible(registry.get(), mob, tier, structure), tier,
+                        mob.hasCustomName(), mob.getRandom());
+                applyAffixes(mob, chosen);
+                affixIds = chosen.stream().map(DungeonAffixes.Candidate::id).toList();
+            }
+        }
+        ServicesPMX.CAPABILITIES.setDungeonMob(entity, new DungeonMob(tier, false, affixIds, mount));
+        if (entity instanceof Mob mob) {
+            ensureSpellGoal(mob);
+        }
+    }
+
+    /** Applies the affixes' enchantments, effects and name. Doesn't touch the attachment. */
+    public static void applyAffixes(Mob mob, List<DungeonAffixes.Candidate> affixes) {
+        RegistryAccess access = mob.level().registryAccess();
+        Component prefix = null;
+        for (DungeonAffixes.Candidate candidate : affixes) {
+            DungeonAffix affix = candidate.affix();
+            affix.weaponEnchantments().forEach((key, level) -> enchant(access, mob, EquipmentSlot.MAINHAND, key, level));
+            affix.armorEnchantments().forEach((key, level) -> DungeonAffixes.ARMOR_SLOTS.forEach(slot -> enchant(access, mob, slot, key, level)));
+            affix.effects().forEach(effect -> access.lookupOrThrow(Registries.MOB_EFFECT).get(effect.id())
+                    .ifPresent(holder -> mob.addEffect(new MobEffectInstance(holder, effect.duration(), effect.amplifier()))));
+            if (prefix == null && !affix.namePrefix().isEmpty()) {
+                prefix = Component.translatable(affix.namePrefix());
+            }
+        }
+        if (prefix != null) {
+            Component existing = mob.getCustomName();
+            MutableComponent name = existing != null
+                    ? existing.copy().append(" (").append(prefix).append(")")
+                    : prefix.copy().append(" ").append(mob.getType().getDescription());
+            mob.setCustomName(name);
+        }
+    }
+
+    private static void enchant(RegistryAccess access, Mob mob, EquipmentSlot slot, ResourceKey<Enchantment> key, int level) {
+        ItemStack stack = mob.getItemBySlot(slot);
+        if (stack.isEmpty()) {
+            return;
+        }
+        access.lookupOrThrow(Registries.ENCHANTMENT).get(key).ifPresent(holder -> {
+            stack.enchant(holder, level);
+            mob.setDropChance(slot, 0.0F);
+        });
+    }
+
+    /** The affix registry. It's server-only, so it's missing on a client level. */
+    private static Optional<Registry<DungeonAffix>> affixRegistry(Entity entity) {
+        return entity.level().registryAccess().lookup(RegistryKeysPMX.DUNGEON_AFFIXES);
+    }
+
+    /** The resolved affixes of a dungeon mob that are still in the registry; empty for anything else. */
+    public static List<DungeonAffix> affixesOf(Entity entity) {
+        Optional<DungeonMob> mark = ServicesPMX.CAPABILITIES.dungeonMob(entity).filter(DungeonMob::isResolved);
+        if (mark.isEmpty() || mark.get().affixes().isEmpty()) {
+            return List.of();
+        }
+        Optional<Registry<DungeonAffix>> registry = affixRegistry(entity);
+        if (registry.isEmpty()) {
+            return List.of();
+        }
+        return mark.get().affixes().stream().flatMap(id -> registry.get().getOptional(id).stream()).toList();
+    }
+
+    /** The spell of a dungeon mob's first spell affix. */
+    public static Optional<AffixSpell> spellOf(Entity entity) {
+        return affixesOf(entity).stream().flatMap(affix -> affix.spell().stream()).findFirst();
+    }
+
+    /** Adds the casting goal to a mob with a spell affix, once. */
+    public static void ensureSpellGoal(Mob mob) {
+        spellOf(mob).ifPresent(spell -> {
+            boolean present = mob.goalSelector.getAvailableGoals().stream().anyMatch(wrapped -> wrapped.getGoal() instanceof CastDungeonSpellGoal);
+            if (!present) {
+                mob.goalSelector.addGoal(CastDungeonSpellGoal.PRIORITY, new CastDungeonSpellGoal(mob, spell));
+            }
+        });
+    }
+}

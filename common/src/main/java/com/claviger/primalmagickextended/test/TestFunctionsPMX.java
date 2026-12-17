@@ -7,6 +7,7 @@ import com.claviger.primalmagickextended.test.dungeons.DungeonAffixTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonConfigTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonLootTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonMobAttachmentTests;
+import com.claviger.primalmagickextended.test.dungeons.DungeonMobTests;
 import com.claviger.primalmagickextended.test.dungeons.LootConditionTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementFilterTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementMixinTests;
@@ -214,6 +215,12 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT = register("spell_goal_fizzles_without_line_of_sight", CastDungeonSpellGoalTests::spell_goal_fizzles_without_line_of_sight);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED = register("spell_goal_holds_fire_when_arc_is_blocked", CastDungeonSpellGoalTests::spell_goal_holds_fire_when_arc_is_blocked);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_RUNS_ALONGSIDE_A_WITCHS_OWN_ATTACK = register("spell_goal_runs_alongside_a_witchs_own_attack", CastDungeonSpellGoalTests::spell_goal_runs_alongside_a_witchs_own_attack);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPAWNER_MOBS_AND_THEIR_MOUNTS_ARE_MARKED_PENDING = register("spawner_mobs_and_their_mounts_are_marked_pending", DungeonMobTests::spawner_mobs_and_their_mounts_are_marked_pending);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PENDING_MOBS_OUTSIDE_DUNGEONS_LOSE_THE_MARK = register("pending_mobs_outside_dungeons_lose_the_mark", DungeonMobTests::pending_mobs_outside_dungeons_lose_the_mark);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOUNTS_TAKE_THE_TIER_BUT_NOT_THE_MOB_DROPS = register("mounts_take_the_tier_but_not_the_mob_drops", DungeonMobTests::mounts_take_the_tier_but_not_the_mob_drops);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MISSING_AFFIX_IDS_ARE_SKIPPED = register("missing_affix_ids_are_skipped", DungeonMobTests::missing_affix_ids_are_skipped);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_IS_ADDED_ONCE = register("spell_goal_is_added_once", DungeonMobTests::spell_goal_is_added_once);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS = register("affixes_enchant_name_and_lock_drops", DungeonMobTests::affixes_enchant_name_and_lock_drops);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);
