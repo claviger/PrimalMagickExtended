@@ -176,6 +176,9 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> DUNGEON_AFFIXES_LOAD_AND_RESOLVE = createInstanceKey("dungeon_affixes_load_and_resolve");
     public static final ResourceKey<GameTestInstance> AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS = createInstanceKey("affix_rolls_respect_budget_and_groups");
     public static final ResourceKey<GameTestInstance> BOLT_AFFIX_LIMITS_ARE_ENFORCED = createInstanceKey("bolt_affix_limits_are_enforced");
+    public static final ResourceKey<GameTestInstance> SPELL_GOAL_AIMS_AT_THE_TARGET = createInstanceKey("spell_goal_aims_at_the_target");
+    public static final ResourceKey<GameTestInstance> PROJECTILE_AIM_COMPENSATES_FOR_DROP = createInstanceKey("projectile_aim_compensates_for_drop");
+    public static final ResourceKey<GameTestInstance> PROJECTILE_MODEL_MATCHES_REAL_FLIGHT = createInstanceKey("projectile_model_matches_real_flight");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -347,6 +350,11 @@ public class TestInstancesPMX {
         registerFunction(context, DUNGEON_AFFIXES_LOAD_AND_RESOLVE, TestFunctionsPMX.DUNGEON_AFFIXES_LOAD_AND_RESOLVE.getKey());
         registerFunction(context, AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS, TestFunctionsPMX.AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS.getKey());
         registerFunction(context, BOLT_AFFIX_LIMITS_ARE_ENFORCED, TestFunctionsPMX.BOLT_AFFIX_LIMITS_ARE_ENFORCED.getKey());
+        registerFunction(context, SPELL_GOAL_AIMS_AT_THE_TARGET, TestFunctionsPMX.SPELL_GOAL_AIMS_AT_THE_TARGET.getKey());
+        registerFunction(context, PROJECTILE_AIM_COMPENSATES_FOR_DROP, TestFunctionsPMX.PROJECTILE_AIM_COMPENSATES_FOR_DROP.getKey());
+        // Sky access drops the barrier ceiling the test framework puts over the structure, so the projectile fired straight up flies freely
+        registerFunction(context, PROJECTILE_MODEL_MATCHES_REAL_FLIGHT, TestFunctionsPMX.PROJECTILE_MODEL_MATCHES_REAL_FLIGHT.getKey(),
+                TestDataBuilder.withEnvironment(TestEnvironmentsPM.DEFAULT, context.lookup(Registries.TEST_ENVIRONMENT)).template(TestUtilsPMX.FLOOR_TEMPLATE).skyAccess(true).build());
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

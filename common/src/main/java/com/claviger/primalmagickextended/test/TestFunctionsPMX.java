@@ -2,6 +2,7 @@ package com.claviger.primalmagickextended.test;
 
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.claviger.primalmagickextended.test.affinities.GeneratedAffinityTests;
+import com.claviger.primalmagickextended.test.dungeons.CastDungeonSpellGoalTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonAffixTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonConfigTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonLootTests;
@@ -206,6 +207,9 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_AFFIXES_LOAD_AND_RESOLVE = register("dungeon_affixes_load_and_resolve", DungeonAffixTests::dungeon_affixes_load_and_resolve);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS = register("affix_rolls_respect_budget_and_groups", DungeonAffixTests::affix_rolls_respect_budget_and_groups);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> BOLT_AFFIX_LIMITS_ARE_ENFORCED = register("bolt_affix_limits_are_enforced", DungeonAffixTests::bolt_affix_limits_are_enforced);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_AIMS_AT_THE_TARGET = register("spell_goal_aims_at_the_target", CastDungeonSpellGoalTests::spell_goal_aims_at_the_target);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PROJECTILE_AIM_COMPENSATES_FOR_DROP = register("projectile_aim_compensates_for_drop", CastDungeonSpellGoalTests::projectile_aim_compensates_for_drop);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PROJECTILE_MODEL_MATCHES_REAL_FLIGHT = register("projectile_model_matches_real_flight", CastDungeonSpellGoalTests::projectile_model_matches_real_flight);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

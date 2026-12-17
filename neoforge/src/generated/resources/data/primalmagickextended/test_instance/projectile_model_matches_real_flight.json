@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "primalmagickextended:projectile_model_matches_real_flight",
+  "max_attempts": 3,
+  "max_ticks": 400,
+  "padding": 1,
+  "setup_ticks": 50,
+  "sky_access": true,
+  "structure": "primalmagick:test/floor5x5x5"
+}
