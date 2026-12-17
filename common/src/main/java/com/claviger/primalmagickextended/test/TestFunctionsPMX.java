@@ -213,6 +213,7 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_CASTS_ONCE_PER_TELEGRAPH = register("spell_goal_casts_once_per_telegraph", CastDungeonSpellGoalTests::spell_goal_casts_once_per_telegraph);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT = register("spell_goal_fizzles_without_line_of_sight", CastDungeonSpellGoalTests::spell_goal_fizzles_without_line_of_sight);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED = register("spell_goal_holds_fire_when_arc_is_blocked", CastDungeonSpellGoalTests::spell_goal_holds_fire_when_arc_is_blocked);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_RUNS_ALONGSIDE_A_WITCHS_OWN_ATTACK = register("spell_goal_runs_alongside_a_witchs_own_attack", CastDungeonSpellGoalTests::spell_goal_runs_alongside_a_witchs_own_attack);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

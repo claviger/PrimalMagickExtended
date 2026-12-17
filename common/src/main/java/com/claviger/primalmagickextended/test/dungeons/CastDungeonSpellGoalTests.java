@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Witch;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -166,6 +167,25 @@ public class CastDungeonSpellGoalTests extends AbstractBaseTest {
             assertValueEqual(helper, 0, coveredSeen.size(), "projectiles cast under the ceiling");
             long now = helper.getLevel().getGameTime();
             assertTrue(helper, coveredGoal.getNextCastTime() <= now + 10, "the covered caster only backs off briefly, it didn't fizzle a cast");
+            helper.succeed();
+        });
+    }
+
+    /**
+     * The goal claims no control flags, so it runs beside the mob's own attack. A witch's {@code RangedAttackGoal} is
+     * priority 2 with MOVE and LOOK, the same priority as this goal, so a goal that claimed LOOK could never start.
+     * The witch keeps all its own goals here; only its target goals are cleared, so the target stays fixed.
+     */
+    public static void spell_goal_runs_alongside_a_witchs_own_attack(GameTestHelper helper) {
+        LivingEntity target = target(helper, new BlockPos(19, 1, 2));
+        Witch witch = helper.spawn(EntityType.WITCH, new BlockPos(1, 1, 2));
+        witch.targetSelector.removeAllGoals(goal -> true);
+        witch.goalSelector.addGoal(CastDungeonSpellGoal.PRIORITY, new CastDungeonSpellGoal(witch, spell(30, 15)));
+        helper.runAtTickTime(5, () -> witch.setTarget(target));
+        // Only spell projectiles count; the witch's own potions are a different entity
+        Set<UUID> seen = trackProjectiles(helper, witch);
+        helper.runAtTickTime(50, () -> {
+            assertValueEqual(helper, 1, seen.size(), "spell projectiles cast by the witch");
             helper.succeed();
         });
     }

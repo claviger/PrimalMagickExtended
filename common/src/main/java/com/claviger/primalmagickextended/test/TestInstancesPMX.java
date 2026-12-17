@@ -182,6 +182,7 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> SPELL_GOAL_CASTS_ONCE_PER_TELEGRAPH = createInstanceKey("spell_goal_casts_once_per_telegraph");
     public static final ResourceKey<GameTestInstance> SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT = createInstanceKey("spell_goal_fizzles_without_line_of_sight");
     public static final ResourceKey<GameTestInstance> SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED = createInstanceKey("spell_goal_holds_fire_when_arc_is_blocked");
+    public static final ResourceKey<GameTestInstance> SPELL_GOAL_RUNS_ALONGSIDE_A_WITCHS_OWN_ATTACK = createInstanceKey("spell_goal_runs_alongside_a_witchs_own_attack");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -361,6 +362,7 @@ public class TestInstancesPMX {
         registerFunction(context, SPELL_GOAL_CASTS_ONCE_PER_TELEGRAPH, TestFunctionsPMX.SPELL_GOAL_CASTS_ONCE_PER_TELEGRAPH.getKey(), TestUtilsPMX.LANE_TEMPLATE);
         registerFunction(context, SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT, TestFunctionsPMX.SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT.getKey(), TestUtilsPMX.LANE_TEMPLATE);
         registerFunction(context, SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED, TestFunctionsPMX.SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED.getKey(), TestUtilsPMX.LANE_TEMPLATE);
+        registerFunction(context, SPELL_GOAL_RUNS_ALONGSIDE_A_WITCHS_OWN_ATTACK, TestFunctionsPMX.SPELL_GOAL_RUNS_ALONGSIDE_A_WITCHS_OWN_ATTACK.getKey(), TestUtilsPMX.LANE_TEMPLATE);
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

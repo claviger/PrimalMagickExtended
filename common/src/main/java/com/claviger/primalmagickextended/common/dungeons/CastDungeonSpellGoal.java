@@ -147,14 +147,19 @@ public class CastDungeonSpellGoal extends Goal {
     }
 
     /**
-     * {yaw, pitch} that sends this mob's spell into the target's centre, or empty if a projectile can't reach it or its
-     * arc would hit a block on the way. Bolts are a raycast, so the caller's straight line-of-sight check covers them.
+     * {yaw, pitch} that sends this mob's spell into the target's centre, or empty if a block is in the way.
+     * <p>
+     * A bolt is Primal Magick's raycast, which stops at block outlines ({@code AbstractRaycastSpellVehicle} clips with
+     * {@code Block.OUTLINE}), so cobwebs, torches, lanterns and chains stop it even where the mob can see through them.
+     * A projectile is empty if it can't reach the target or its arc would hit a block on the way.
      */
     private Optional<float[]> aimAt(LivingEntity target) {
         Vec3 eyes = this.mob.getEyePosition();
         Vec3 centre = target.getBoundingBox().getCenter();
         if (this.isBolt()) {
-            return Optional.of(aimAngles(eyes, centre));
+            boolean blocked = this.mob.level().clip(new ClipContext(eyes, centre, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, this.mob))
+                    .getType() != HitResult.Type.MISS;
+            return blocked ? Optional.empty() : Optional.of(aimAngles(eyes, centre));
         }
         Vec3 launch = eyes.subtract(0D, LAUNCH_DROP, 0D);
         return projectileAim(launch, centre).filter(aim -> trajectoryClear(this.mob.level(), this.mob, launch, aim, centre));
