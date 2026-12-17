@@ -73,6 +73,10 @@ public class CastDungeonSpellGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        // Mob magic can be turned off while the mob is loaded; the goal stays, but it never casts
+        if (!DungeonMobs.isActive()) {
+            return false;
+        }
         LivingEntity candidate = this.mob.getTarget();
         if (this.spellPackage == null || candidate == null || !candidate.isAlive()) {
             return false;
@@ -94,7 +98,7 @@ public class CastDungeonSpellGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return this.telegraphLeft >= 0 && this.target != null && this.target.isAlive() && this.mob.getTarget() == this.target;
+        return DungeonMobs.isActive() && this.telegraphLeft >= 0 && this.target != null && this.target.isAlive() && this.mob.getTarget() == this.target;
     }
 
     @Override
@@ -124,7 +128,8 @@ public class CastDungeonSpellGoal extends Goal {
     public void tick() {
         // Mob.serverAiStep ticks running goals on alternate ticks without checking canContinueToUse, so a goal that
         // has already cast (telegraphLeft -1) can be ticked once more before it's stopped. Without this, it casts twice.
-        if (this.telegraphLeft < 0 || this.target == null || this.spellPackage == null) {
+        // The same gap means a goal can tick once after mob magic is turned off, before canContinueToUse stops it.
+        if (!DungeonMobs.isActive() || this.telegraphLeft < 0 || this.target == null || this.spellPackage == null) {
             return;
         }
         this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);

@@ -179,9 +179,8 @@ The dungeons feature has per-world settings in the `[dungeons]` section of the s
 radii in blocks), `centerOnWorldSpawn`, `mobMagic`, `spellDamageScale` and `explorationRewards`. Radius and centre
 changes apply to newly generated chunks at once, but `/locate` and explorer maps only see them after a restart.
 `spellDamageScale` multiplies spell damage to players before the difficulty scaling. Turning `mobMagic` off stops
-new mobs from being marked, and stops the on-hit effects and spell damage rules of mobs that already have affixes
-(their names, enchanted gear and fire resistance stay). Casters that are loaded at the time keep casting, with Primal
-Magick's normal damage and able to hit other mobs, until their chunk unloads or the world restarts.
+new mobs from being marked, and at once stops the casting, on-hit effects and spell damage rules of mobs that already
+have affixes, a cast that is winding up included. Their names, enchanted gear and fire resistance stay.
 
 ## Credits
 

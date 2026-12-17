@@ -153,7 +153,7 @@ public final class ConfigPMXNeoforge {
                 .define("centerOnWorldSpawn", true);
         DUNGEON_MOB_MAGIC = builder
                 .comment("Mark mobs from dungeon spawners, trial spawners and structure templates, and give them magical affixes by dungeon tier.",
-                        "Turning this off also stops the on-hit effects and spell damage rules of mobs that already have affixes. Casters that are loaded right now keep casting until their chunk unloads or the world restarts.")
+                        "Turning this off also stops casting, on-hit effects and the spell damage rules of mobs that already have affixes, at once.")
                 .translation(LANG + "dungeons.mobMagic")
                 .define("mobMagic", true);
         DUNGEON_SPELL_DAMAGE_SCALE = builder
