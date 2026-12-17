@@ -1,10 +1,12 @@
 package com.claviger.primalmagickextended.common.config;
 
+import com.claviger.primalmagickextended.common.dungeons.DungeonTiers;
 import com.claviger.primalmagickextended.common.features.FeaturePMX;
 import com.claviger.primalmagickextended.common.portals.PortalHasteMode;
 import com.claviger.primalmagickextended.common.portals.PortalRedstoneMode;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +22,7 @@ import java.util.Map;
 public final class ConfigPMXNeoforge {
     private static final String CATEGORY_FEATURES = "features";
     private static final String CATEGORY_PORTALS = "portals";
+    private static final String CATEGORY_DUNGEONS = "dungeons";
     private static final String LANG = "primalmagickextended.configuration.";
 
     public static ModConfigSpec COMMON_SPEC;
@@ -39,6 +42,13 @@ public final class ConfigPMXNeoforge {
     public static ModConfigSpec.IntValue RANGE_WITH_STRONG_ENHANCER;
     public static ModConfigSpec.BooleanValue IS_WHITELIST;
     public static ModConfigSpec.ConfigValue<List<? extends String>> FILTERED_BLOCKS;
+
+    /** Safe-zone radius per dungeon tier; index 0 is tier 1. */
+    public static final List<ModConfigSpec.IntValue> DUNGEON_RADII = new ArrayList<>();
+    public static ModConfigSpec.BooleanValue DUNGEON_CENTER_ON_WORLD_SPAWN;
+    public static ModConfigSpec.BooleanValue DUNGEON_MOB_MAGIC;
+    public static ModConfigSpec.DoubleValue DUNGEON_SPELL_DAMAGE_SCALE;
+    public static ModConfigSpec.BooleanValue DUNGEON_EXPLORATION_REWARDS;
 
     public static ModConfigSpec.BooleanValue MUTE_AMBIENT_SOUNDS;
     public static ModConfigSpec.BooleanValue MUTE_TELEPORT_SOUNDS;
@@ -62,6 +72,7 @@ public final class ConfigPMXNeoforge {
         defineFeature(builder, FeaturePMX.FAMILIARS, "Familiar Collar ritual and Find Familiar spell.");
         defineFeature(builder, FeaturePMX.PORTALS, "Portal catalysts and portal runes.");
         defineFeature(builder, FeaturePMX.GENERATED_AFFINITIES, "Affinities worked out for natural blocks (such as those of biome mods) that have none.");
+        defineFeature(builder, FeaturePMX.DUNGEONS, "When Dungeons Arise integration: a spawn safe zone, no blimps, research-aware dungeon loot and magical dungeon mobs. Does nothing unless When Dungeons Arise is installed.");
         builder.pop();
 
         COMMON_SPEC = builder.build();
@@ -123,6 +134,32 @@ public final class ConfigPMXNeoforge {
                 .comment("Allows customizing which blocks may be used as portal frames. Takes the block's id, e.g. \"minecraft:stone\" for stone block.")
                 .translation(LANG + "filteredBlocks")
                 .defineListAllowEmpty("filteredBlocks", List.of(), () -> "", obj -> obj instanceof String);
+        builder.pop();
+
+        builder.comment("When Dungeons Arise settings. Used only when When Dungeons Arise is installed and the dungeons feature is on.",
+                        "Safe-zone radii apply to newly generated chunks only.").push(CATEGORY_DUNGEONS);
+        for (int tier = DungeonTiers.MIN; tier <= DungeonTiers.MAX; tier++) {
+            DUNGEON_RADII.add(builder
+                    .comment("Minimum distance in blocks from the protection centre to the start of a tier " + tier + " dungeon.")
+                    .translation(LANG + "dungeons.radiusTier" + tier)
+                    .defineInRange("radiusTier" + tier, DungeonTiers.defaultRadius(tier), 0, 1_000_000));
+        }
+        DUNGEON_CENTER_ON_WORLD_SPAWN = builder
+                .comment("Measure overworld radii from the world spawn. When false they're measured from (0,0). Other dimensions always use (0,0).")
+                .translation(LANG + "dungeons.centerOnWorldSpawn")
+                .define("centerOnWorldSpawn", true);
+        DUNGEON_MOB_MAGIC = builder
+                .comment("Mark mobs from dungeon spawners and give them magical affixes by dungeon tier.")
+                .translation(LANG + "dungeons.mobMagic")
+                .define("mobMagic", true);
+        DUNGEON_SPELL_DAMAGE_SCALE = builder
+                .comment("Multiplier for the damage dungeon spells do to players.")
+                .translation(LANG + "dungeons.spellDamageScale")
+                .defineInRange("spellDamageScale", 1.0D, 0.0D, 10.0D);
+        DUNGEON_EXPLORATION_REWARDS = builder
+                .comment("Grant Primal Magick knowledge the first time a player finds a tier 3-5 dungeon.")
+                .translation(LANG + "dungeons.explorationRewards")
+                .define("explorationRewards", true);
         builder.pop();
 
         SERVER_SPEC = builder.build();

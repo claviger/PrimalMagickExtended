@@ -53,4 +53,22 @@ public interface IConfigServicePMX {
 
     /** Whether player teleport sounds are muted. Per-client setting. */
     boolean portalsMuteTeleportSounds();
+
+    /**
+     * Minimum distance in blocks from the protection centre to the start of a When Dungeons Arise dungeon of the
+     * given tier (1-5); 0 for any other tier. Per-world server setting.
+     */
+    int dungeonsRadius(int tier);
+
+    /** Whether the overworld protection centre is the world spawn rather than (0,0). Per-world server setting. */
+    boolean dungeonsCenterOnWorldSpawn();
+
+    /** Whether dungeon mobs are marked and given magical affixes. Per-world server setting. */
+    boolean dungeonsMobMagic();
+
+    /** Multiplier for every dungeon affix's player damage. Per-world server setting. */
+    double dungeonsSpellDamageScale();
+
+    /** Whether finding a tier 3-5 dungeon grants Primal Magick knowledge. Per-world server setting. */
+    boolean dungeonsExplorationRewards();
 }

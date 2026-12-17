@@ -2,6 +2,7 @@ package com.claviger.primalmagickextended.datagen.lang;
 
 import com.claviger.primalmagickextended.ConstantsPMX;
 import com.claviger.primalmagickextended.common.blocks.BlocksPMX;
+import com.claviger.primalmagickextended.common.dungeons.DungeonTiers;
 import com.claviger.primalmagickextended.common.items.ItemsPMX;
 import com.claviger.primalmagickextended.common.items.familiars.FamiliarCollarItem;
 import com.claviger.primalmagickextended.common.portals.PortalColor;
@@ -32,6 +33,7 @@ public class LanguageProviderEnUsPMX extends LanguageProvider {
         this.addSpells();
         this.addMessages();
         this.addConfig();
+        this.addDungeons();
     }
 
     private void addItems() {
@@ -194,6 +196,19 @@ public class LanguageProviderEnUsPMX extends LanguageProvider {
      * match the {@code .translation(...)} keys in {@code ConfigPMXNeoforge}; NeoForge's configuration screen also
      * reads {@code <key>.tooltip} for an option's tooltip and uses the bare key of a config section as its label.
      */
+    private void addDungeons() {
+        this.config("features.dungeons", "Dungeons");
+        this.config("features.dungeons.tooltip", "When Dungeons Arise integration: a spawn safe zone, no blimps, research-aware loot and magical dungeon mobs.");
+        this.config("dungeons", "Dungeons");
+        for (int tier = DungeonTiers.MIN; tier <= DungeonTiers.MAX; tier++) {
+            this.config("dungeons.radiusTier" + tier, "Tier " + tier + " Safe Radius (In Blocks)");
+        }
+        this.config("dungeons.centerOnWorldSpawn", "Measure From World Spawn");
+        this.config("dungeons.mobMagic", "Magical Dungeon Mobs");
+        this.config("dungeons.spellDamageScale", "Dungeon Spell Damage Multiplier");
+        this.config("dungeons.explorationRewards", "Knowledge For Finding Dungeons");
+    }
+
     protected void config(String path, String text) {
         this.add(String.join(".", ConstantsPMX.MOD_ID, "configuration", path), text);
     }

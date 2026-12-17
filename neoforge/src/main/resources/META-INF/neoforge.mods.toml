@@ -46,5 +46,12 @@ versionRange = "${primalmagick_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
+[[dependencies.${mod_id}]]
+modId = "dungeons_arise"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 [[accessTransformers]]
 file="META-INF/accesstransformer.common.cfg"

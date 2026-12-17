@@ -1,5 +1,6 @@
 package com.claviger.primalmagickextended.platform;
 
+import com.claviger.primalmagickextended.common.dungeons.DungeonTiers;
 import com.claviger.primalmagickextended.common.features.FeaturePMX;
 import com.claviger.primalmagickextended.common.portals.PortalHasteMode;
 import com.claviger.primalmagickextended.common.portals.PortalRedstoneMode;
@@ -78,6 +79,34 @@ public class ConfigServicePMXNeoforge implements IConfigServicePMX {
     @Override
     public boolean portalsMuteTeleportSounds() {
         return read(ConfigPMXNeoforge.CLIENT_SPEC, ConfigPMXNeoforge.MUTE_TELEPORT_SOUNDS);
+    }
+
+    @Override
+    public int dungeonsRadius(int tier) {
+        if (!DungeonTiers.isTier(tier)) {
+            return 0;
+        }
+        return read(ConfigPMXNeoforge.SERVER_SPEC, ConfigPMXNeoforge.DUNGEON_RADII.get(tier - 1));
+    }
+
+    @Override
+    public boolean dungeonsCenterOnWorldSpawn() {
+        return read(ConfigPMXNeoforge.SERVER_SPEC, ConfigPMXNeoforge.DUNGEON_CENTER_ON_WORLD_SPAWN);
+    }
+
+    @Override
+    public boolean dungeonsMobMagic() {
+        return read(ConfigPMXNeoforge.SERVER_SPEC, ConfigPMXNeoforge.DUNGEON_MOB_MAGIC);
+    }
+
+    @Override
+    public double dungeonsSpellDamageScale() {
+        return read(ConfigPMXNeoforge.SERVER_SPEC, ConfigPMXNeoforge.DUNGEON_SPELL_DAMAGE_SCALE);
+    }
+
+    @Override
+    public boolean dungeonsExplorationRewards() {
+        return read(ConfigPMXNeoforge.SERVER_SPEC, ConfigPMXNeoforge.DUNGEON_EXPLORATION_REWARDS);
     }
 
     /**

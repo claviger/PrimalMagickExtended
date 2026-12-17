@@ -12,7 +12,8 @@ import org.jetbrains.annotations.NotNull;
 public enum FeaturePMX implements StringRepresentable {
     FAMILIARS("familiars"),
     PORTALS("portals"),
-    GENERATED_AFFINITIES("generated_affinities");
+    GENERATED_AFFINITIES("generated_affinities"),
+    DUNGEONS("dungeons");
 
     public static final Codec<FeaturePMX> CODEC = StringRepresentable.fromEnum(FeaturePMX::values);
 
