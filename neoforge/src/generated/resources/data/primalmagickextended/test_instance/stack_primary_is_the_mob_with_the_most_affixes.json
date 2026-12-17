@@ -1,7 +1,7 @@
 {
   "type": "minecraft:function",
   "environment": "minecraft:default",
-  "function": "primalmagickextended:mounts_take_the_tier_but_not_the_mob_drops",
+  "function": "primalmagickextended:stack_primary_is_the_mob_with_the_most_affixes",
   "max_attempts": 3,
   "max_ticks": 400,
   "padding": 1,

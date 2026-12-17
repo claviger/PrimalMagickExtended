@@ -14,6 +14,7 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
@@ -21,10 +22,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
+import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.List;
 
@@ -54,34 +57,77 @@ public class DungeonMobTests extends AbstractBaseTest {
         helper.succeed();
     }
 
-    public static void mounts_take_the_tier_but_not_the_mob_drops(GameTestHelper helper) {
+    public static void stack_primary_ignores_non_mob_passengers(GameTestHelper helper) {
+        var skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 2, 1));
+        var stand = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(1, 2, 1));
+        assertTrue(helper, stand.startRiding(skeleton, true, false), "armor stand rides the skeleton");
+        ServicesPMX.CAPABILITIES.setDungeonMob(skeleton, DungeonMob.PENDING);
+        DungeonMobs.settle(skeleton, 4, structure(helper));
+        assertPrimary(helper, skeleton, "skeleton carrying a non-mob");
+        assertTrue(helper, ServicesPMX.CAPABILITIES.dungeonMob(stand).isEmpty(), "the armor stand isn't marked");
+        helper.succeed();
+    }
+
+    public static void stack_primary_is_the_mob_with_the_most_affixes(GameTestHelper helper) {
+        var skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 2, 1));
+        skeleton.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+        var parrot = helper.spawnWithNoFreeWill(EntityType.PARROT, new BlockPos(1, 2, 1));
+        assertTrue(helper, parrot.startRiding(skeleton, true, false), "parrot rides the skeleton");
+        ServicesPMX.CAPABILITIES.setDungeonMob(skeleton, DungeonMob.PENDING);
+        ServicesPMX.CAPABILITIES.setDungeonMob(parrot, DungeonMob.PENDING);
+        // Resolving from the rider settles the whole stack; the later call for the skeleton is a no-op
+        DungeonMobs.settle(parrot, 4, structure(helper));
+        DungeonMobs.settle(skeleton, 4, structure(helper));
+        assertPrimary(helper, skeleton, "skeleton carrying a parrot");
+        assertCompanion(helper, parrot, "parrot on a skeleton");
+        helper.succeed();
+    }
+
+    public static void jockey_rider_is_the_stack_primary(GameTestHelper helper) {
         var spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(1, 2, 1));
         var skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 2, 1));
-        skeleton.startRiding(spider);
+        assertTrue(helper, skeleton.startRiding(spider), "skeleton rides the spider");
         ServicesPMX.CAPABILITIES.setDungeonMob(spider, DungeonMob.PENDING);
         ServicesPMX.CAPABILITIES.setDungeonMob(skeleton, DungeonMob.PENDING);
-        var structure = helper.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(BuiltinStructures.STRONGHOLD);
-        DungeonMobs.settle(spider, 4, structure);
-        DungeonMobs.settle(skeleton, 4, structure);
-
-        DungeonMob mountMark = ServicesPMX.CAPABILITIES.dungeonMob(spider).orElseThrow();
-        assertTrue(helper, mountMark.mount(), "spider marked as a mount");
-        assertValueEqual(helper, 4, mountMark.tier(), "mount keeps the tier");
-        assertTrue(helper, mountMark.affixes().isEmpty(), "mount has no affixes");
-        DungeonMob riderMark = ServicesPMX.CAPABILITIES.dungeonMob(skeleton).orElseThrow();
-        assertFalse(helper, riderMark.mount(), "rider is not a mount");
-        assertValueEqual(helper, 4, riderMark.tier(), "rider tier");
-
-        var tier4 = new DungeonMobCondition(4, 4);
-        assertFalse(helper, tier4.test(LootConditionTests.mobKill(helper, spider, null)), "the mount rolls no mob drops");
-        assertTrue(helper, tier4.test(LootConditionTests.mobKill(helper, skeleton, null)), "the rider rolls mob drops");
-
-        // Marks saved before the mount flag existed load as non-mounts
-        JsonObject old = new JsonObject();
-        old.addProperty("tier", 4);
-        old.add("affixes", new JsonArray());
-        assertFalse(helper, DungeonMob.MAP_CODEC.codec().parse(JsonOps.INSTANCE, old).getOrThrow().mount(), "old marks default to not a mount");
+        DungeonMobs.settle(spider, 4, structure(helper));
+        assertPrimary(helper, skeleton, "skeleton riding a spider");
+        assertCompanion(helper, spider, "spider under a skeleton");
         helper.succeed();
+    }
+
+    public static void lone_dungeon_mob_is_primary(GameTestHelper helper) {
+        var strider = helper.spawnWithNoFreeWill(EntityType.STRIDER, new BlockPos(1, 2, 1));
+        ServicesPMX.CAPABILITIES.setDungeonMob(strider, DungeonMob.PENDING);
+        DungeonMobs.settle(strider, 4, structure(helper));
+        assertPrimary(helper, strider, "lone strider");
+
+        JsonObject withoutFlag = new JsonObject();
+        withoutFlag.addProperty("tier", 4);
+        withoutFlag.add("affixes", new JsonArray());
+        assertFalse(helper, DungeonMob.MAP_CODEC.codec().parse(JsonOps.INSTANCE, withoutFlag).getOrThrow().companion(),
+                "a mark without the field isn't a companion");
+        helper.succeed();
+    }
+
+    private static Holder<Structure> structure(GameTestHelper helper) {
+        return helper.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(BuiltinStructures.STRONGHOLD);
+    }
+
+    private static void assertPrimary(GameTestHelper helper, Mob mob, String label) {
+        DungeonMob mark = ServicesPMX.CAPABILITIES.dungeonMob(mob).orElseThrow();
+        assertFalse(helper, mark.pending(), label + ": resolved");
+        assertValueEqual(helper, 4, mark.tier(), label + ": tier");
+        assertFalse(helper, mark.companion(), label + ": primary, not a companion");
+        assertTrue(helper, new DungeonMobCondition(4, 4).test(LootConditionTests.mobKill(helper, mob, null)), label + ": rolls mob drops");
+    }
+
+    private static void assertCompanion(GameTestHelper helper, Mob mob, String label) {
+        DungeonMob mark = ServicesPMX.CAPABILITIES.dungeonMob(mob).orElseThrow();
+        assertFalse(helper, mark.pending(), label + ": resolved");
+        assertValueEqual(helper, 4, mark.tier(), label + ": tier");
+        assertTrue(helper, mark.companion(), label + ": companion");
+        assertTrue(helper, mark.affixes().isEmpty(), label + ": no affixes");
+        assertFalse(helper, new DungeonMobCondition(4, 4).test(LootConditionTests.mobKill(helper, mob, null)), label + ": rolls no mob drops");
     }
 
     public static void missing_affix_ids_are_skipped(GameTestHelper helper) {

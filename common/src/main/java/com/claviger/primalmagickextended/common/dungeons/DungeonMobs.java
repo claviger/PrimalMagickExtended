@@ -93,15 +93,18 @@ public final class DungeonMobs {
         PENDING.clear();
     }
 
-    /** Finds the dungeon a pending mob is in; records its tier and affixes, or clears the mark if it isn't in one. */
+    /**
+     * Finds the dungeon a pending mob is in and resolves its whole vehicle stack: records tier and affixes, or clears
+     * the marks if the stack isn't in a tiered dungeon.
+     */
     public static void resolve(Entity entity, ServerLevel level) {
-        if (!ServicesPMX.CAPABILITIES.dungeonMob(entity).map(DungeonMob::pending).orElse(false)) {
+        if (!isPending(entity)) {
             return;
         }
         StructureStart start = level.structureManager().getStructureWithPieceAt(entity.blockPosition(),
                 holder -> DungeonTiers.isTier(StructurePlacementFilter.tierOf(holder)));
         if (!start.isValid()) {
-            ServicesPMX.CAPABILITIES.clearDungeonMob(entity);
+            pendingStack(entity).forEach(ServicesPMX.CAPABILITIES::clearDungeonMob);
             return;
         }
         Holder<Structure> structure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).wrapAsHolder(start.getStructure());
@@ -109,25 +112,62 @@ public final class DungeonMobs {
     }
 
     /**
-     * Records a mob's tier in a dungeon. A mob carrying a passenger is a mount: it gets the tier and the mount flag, but
-     * no affixes. Any other mob rolls its affixes and, if one is a spell, gets the casting goal.
+     * Records the tier of every pending mob in an entity's vehicle stack, treating the stack as one unit. One primary
+     * mob, the one with the most eligible affixes (ties go to the topmost rider), rolls affixes and keeps the dungeon
+     * mob drops. Every other pending mob in the stack becomes a companion: the tier, no affixes, no drops. Entities that
+     * aren't mobs (potions, fireworks, boats) don't count. Whichever stack member resolves first settles them all; the
+     * rest are no longer pending, so they're skipped.
      */
     public static void settle(Entity entity, int tier, Holder<Structure> structure) {
-        boolean mount = entity.isVehicle();
-        List<Identifier> affixIds = List.of();
-        if (entity instanceof Mob mob && !mount) {
-            Optional<Registry<DungeonAffix>> registry = affixRegistry(mob);
-            if (registry.isPresent()) {
-                List<DungeonAffixes.Candidate> chosen = DungeonAffixes.roll(DungeonAffixes.eligible(registry.get(), mob, tier, structure), tier,
-                        mob.hasCustomName(), mob.getRandom());
-                applyAffixes(mob, chosen);
-                affixIds = chosen.stream().map(DungeonAffixes.Candidate::id).toList();
+        List<Mob> members = pendingStack(entity);
+        if (members.isEmpty()) {
+            return;
+        }
+        Optional<Registry<DungeonAffix>> registry = affixRegistry(entity);
+        Mob primary = null;
+        List<DungeonAffixes.Candidate> primaryEligible = List.of();
+        int primaryDepth = -1;
+        for (Mob member : members) {
+            List<DungeonAffixes.Candidate> eligible = registry.map(r -> DungeonAffixes.eligible(r, member, tier, structure)).orElse(List.of());
+            int depth = depthOf(member);
+            if (primary == null || eligible.size() > primaryEligible.size() || (eligible.size() == primaryEligible.size() && depth > primaryDepth)) {
+                primary = member;
+                primaryEligible = eligible;
+                primaryDepth = depth;
             }
         }
-        ServicesPMX.CAPABILITIES.setDungeonMob(entity, new DungeonMob(tier, false, affixIds, mount));
-        if (entity instanceof Mob mob) {
-            ensureSpellGoal(mob);
+        for (Mob member : members) {
+            if (member == primary) {
+                List<DungeonAffixes.Candidate> chosen = DungeonAffixes.roll(primaryEligible, tier, member.hasCustomName(), member.getRandom());
+                applyAffixes(member, chosen);
+                List<Identifier> affixIds = chosen.stream().map(DungeonAffixes.Candidate::id).toList();
+                ServicesPMX.CAPABILITIES.setDungeonMob(member, new DungeonMob(tier, false, affixIds, false));
+                ensureSpellGoal(member);
+            } else {
+                ServicesPMX.CAPABILITIES.setDungeonMob(member, new DungeonMob(tier, false, List.of(), true));
+            }
         }
+    }
+
+    private static boolean isPending(Entity entity) {
+        return ServicesPMX.CAPABILITIES.dungeonMob(entity).map(DungeonMob::pending).orElse(false);
+    }
+
+    /** The pending mobs in an entity's vehicle stack, root first. */
+    private static List<Mob> pendingStack(Entity entity) {
+        return entity.getRootVehicle().getSelfAndPassengers()
+                .filter(member -> member instanceof Mob && isPending(member))
+                .map(member -> (Mob) member)
+                .toList();
+    }
+
+    /** How many vehicles are below this entity; the topmost rider is deepest. */
+    private static int depthOf(Entity entity) {
+        int depth = 0;
+        for (Entity vehicle = entity.getVehicle(); vehicle != null; vehicle = vehicle.getVehicle()) {
+            depth++;
+        }
+        return depth;
     }
 
     /** Applies the affixes' enchantments, effects and name. Doesn't touch the attachment. */

@@ -11,8 +11,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /**
- * True if the loot's entity (the killed mob) is a resolved dungeon mob with a tier in [min_tier, max_tier]. Mounts never
- * match: a mount and its rider count as one unit, so a jockey pair rolls dungeon mob drops once, from the rider.
+ * True if the loot's entity (the killed mob) is a resolved dungeon mob with a tier in [min_tier, max_tier]. Companions
+ * never match: a vehicle stack counts as one unit, so it rolls dungeon mob drops once, from its primary mob.
  */
 public record DungeonMobCondition(int minTier, int maxTier) implements LootItemCondition {
     public static final MapCodec<DungeonMobCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -29,7 +29,7 @@ public record DungeonMobCondition(int minTier, int maxTier) implements LootItemC
     public boolean test(LootContext context) {
         return ServicesPMX.CAPABILITIES.dungeonMob(context.getOptionalParameter(LootContextParams.THIS_ENTITY))
                 .filter(DungeonMob::isResolved)
-                .filter(mark -> !mark.mount())
+                .filter(mark -> !mark.companion())
                 .map(mark -> mark.tier() >= this.minTier && mark.tier() <= this.maxTier)
                 .orElse(false);
     }
