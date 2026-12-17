@@ -88,6 +88,10 @@
         },
         {
           "condition": "neoforge:loot_table_id",
+          "loot_table_id": "dungeons_arise:chests/kisegi_sanctuary/kisegi_sanctuary_top"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
           "loot_table_id": "dungeons_arise:chests/mechanical_nest/mechanical_nest_equipment"
         },
         {
@@ -97,10 +101,6 @@
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "dungeons_arise:chests/shiraz_palace/shiraz_palace_elite"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "dungeons_arise:chests/shiraz_palace/shiraz_palace_gardens"
         },
         {
           "condition": "neoforge:loot_table_id",

@@ -33,7 +33,7 @@ public class WdaLootTableListTests extends AbstractBaseTest {
                 total++;
             }
         }
-        assertValueEqual(helper, 98, total, "injected table count");
+        assertValueEqual(helper, 97, total, "injected table count");
         for (Identifier id : seen) {
             assertValueEqual(helper, "dungeons_arise", id.getNamespace(), id + " namespace");
             assertFalse(helper, id.getPath().contains("barrel") || id.getPath().contains("storage"), id + " is a container table");

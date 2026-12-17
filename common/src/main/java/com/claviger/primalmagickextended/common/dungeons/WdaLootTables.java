@@ -8,8 +8,10 @@ import java.util.Map;
 /**
  * The When Dungeons Arise loot tables the dungeon loot is injected into, by tier. Built from WDA 2.1.71's templates:
  * every chest and vault table of each tier's structures, minus barrel and storage tables (no injection, to keep barrel
- * spam down) and the archaeology table (brushable blocks keep only one item). mechanical_nest_normal is shared with two
- * mining_complex chests and counts as tier 4, where 36 of its 38 chests are.
+ * spam down) and the archaeology table (brushable blocks keep only one item). shiraz_palace_gardens is also left out,
+ * because it's mostly barrels. kisegi_sanctuary_top fills 43 chests, so it gets the chest table rather than the
+ * double-rolled treasure table. mechanical_nest_normal is shared with two mining_complex chests and counts as tier 4,
+ * where 36 of its 38 chests are.
  */
 public final class WdaLootTables {
     private static final Map<Integer, List<String>> CHESTS = Map.of(
@@ -32,10 +34,11 @@ public final class WdaLootTables {
                     "infested_temple/infested_temple_room_garden", "infested_temple/infested_temple_room_normal",
                     "infested_temple/infested_temple_room_supply", "infested_temple/infested_temple_room_table",
                     "keep_kayra/keep_kayra_garden_normal", "keep_kayra/keep_kayra_library_normal", "keep_kayra/keep_kayra_normal",
-                    "kisegi_sanctuary/kisegi_sanctuary_basement", "kisegi_sanctuary/kisegi_sanctuary_normal",
+                    "kisegi_sanctuary/kisegi_sanctuary_basement", "kisegi_sanctuary/kisegi_sanctuary_normal", "kisegi_sanctuary/kisegi_sanctuary_top",
                     "mechanical_nest/mechanical_nest_equipment", "mechanical_nest/mechanical_nest_normal", "shiraz_palace/shiraz_palace_elite",
-                    "shiraz_palace/shiraz_palace_gardens", "shiraz_palace/shiraz_palace_library", "shiraz_palace/shiraz_palace_normal",
-                    "shiraz_palace/shiraz_palace_rooms", "shiraz_palace/shiraz_palace_towers"),
+                    // shiraz_palace_gardens is left out: 46 of its 48 containers are barrels
+                    "shiraz_palace/shiraz_palace_library", "shiraz_palace/shiraz_palace_normal", "shiraz_palace/shiraz_palace_rooms",
+                    "shiraz_palace/shiraz_palace_towers"),
             5, List.of("aviary/aviary_normal", "heavenly_challenger/heavenly_challenger_normal", "heavenly_challenger/heavenly_challenger_supply",
                     "heavenly_challenger/heavenly_challenger_theater"));
 
@@ -50,8 +53,7 @@ public final class WdaLootTables {
             4, List.of("foundry/foundry_treasure", "heavenly_conqueror/heavenly_conqueror_treasure", "heavenly_rider/heavenly_rider_treasure",
                     "infested_temple/infested_temple_vault_normal", "infested_temple/infested_temple_vault_ominous",
                     "infested_temple/infested_temple_vault_treasure", "keep_kayra/keep_kayra_garden_treasure",
-                    "keep_kayra/keep_kayra_library_treasure", "keep_kayra/keep_kayra_treasure", "kisegi_sanctuary/kisegi_sanctuary_top",
-                    "kisegi_sanctuary/kisegi_sanctuary_treasure", "kisegi_sanctuary/kisegi_sanctuary_vault_normal",
+                    "keep_kayra/keep_kayra_library_treasure", "keep_kayra/keep_kayra_treasure", "kisegi_sanctuary/kisegi_sanctuary_treasure", "kisegi_sanctuary/kisegi_sanctuary_vault_normal",
                     "kisegi_sanctuary/kisegi_sanctuary_vault_normal_treasure", "kisegi_sanctuary/kisegi_sanctuary_vault_ominous",
                     "kisegi_sanctuary/kisegi_sanctuary_vault_ominous_treasure", "mechanical_nest/mechanical_nest_treasure",
                     "shiraz_palace/shiraz_palace_treasure"),
