@@ -427,11 +427,57 @@
               "type": "minecraft:loot_table",
               "conditions": [
                 {
+                  "condition": "minecraft:any_of",
+                  "terms": [
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_earth"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_sea"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_sky"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_sun"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_moon"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_project"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_item"
+                    }
+                  ]
+                }
+              ],
+              "value": "primalmagickextended:wda/parts/basic_runes"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
                   "condition": "primalmagickextended:player_knows",
                   "research": "primalmagick:basic_runeworking"
                 }
               ],
-              "value": "primalmagickextended:wda/parts/basic_runes"
+              "functions": [
+                {
+                  "add": false,
+                  "count": 2.0,
+                  "function": "minecraft:set_count"
+                }
+              ],
+              "name": "primalmagick:rune_unattuned"
             },
             {
               "type": "minecraft:loot_table",

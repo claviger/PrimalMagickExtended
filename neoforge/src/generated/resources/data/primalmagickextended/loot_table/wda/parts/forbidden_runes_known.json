@@ -8,18 +8,8 @@
           "type": "minecraft:item",
           "conditions": [
             {
-              "condition": "minecraft:all_of",
-              "terms": [
-                {
-                  "condition": "primalmagickextended:player_knows",
-                  "research": "primalmagick:expert_runeworking"
-                },
-                {
-                  "complete": false,
-                  "condition": "primalmagickextended:player_knows",
-                  "research": "primalmagick:discover_blood"
-                }
-              ]
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_blood"
             }
           ],
           "name": "primalmagick:rune_blood"
@@ -28,18 +18,8 @@
           "type": "minecraft:item",
           "conditions": [
             {
-              "condition": "minecraft:all_of",
-              "terms": [
-                {
-                  "condition": "primalmagickextended:player_knows",
-                  "research": "primalmagick:expert_runeworking"
-                },
-                {
-                  "complete": false,
-                  "condition": "primalmagickextended:player_knows",
-                  "research": "primalmagick:discover_infernal"
-                }
-              ]
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_infernal"
             }
           ],
           "name": "primalmagick:rune_infernal"
@@ -48,18 +28,8 @@
           "type": "minecraft:item",
           "conditions": [
             {
-              "condition": "minecraft:all_of",
-              "terms": [
-                {
-                  "condition": "primalmagickextended:player_knows",
-                  "research": "primalmagick:expert_runeworking"
-                },
-                {
-                  "complete": false,
-                  "condition": "primalmagickextended:player_knows",
-                  "research": "primalmagick:discover_void"
-                }
-              ]
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_void"
             }
           ],
           "name": "primalmagick:rune_void"

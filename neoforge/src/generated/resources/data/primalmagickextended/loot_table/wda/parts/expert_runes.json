@@ -6,22 +6,52 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_absorb"
+            }
+          ],
           "name": "primalmagick:rune_absorb"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_dispel"
+            }
+          ],
           "name": "primalmagick:rune_dispel"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_summon"
+            }
+          ],
           "name": "primalmagick:rune_summon"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_area"
+            }
+          ],
           "name": "primalmagick:rune_area"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_creature"
+            }
+          ],
           "name": "primalmagick:rune_creature"
         }
       ],

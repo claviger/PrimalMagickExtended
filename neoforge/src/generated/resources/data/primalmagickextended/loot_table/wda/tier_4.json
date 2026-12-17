@@ -565,8 +565,29 @@
               "type": "minecraft:loot_table",
               "conditions": [
                 {
-                  "condition": "primalmagickextended:player_knows",
-                  "research": "primalmagick:expert_runeworking"
+                  "condition": "minecraft:any_of",
+                  "terms": [
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_absorb"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_dispel"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_summon"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_area"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_creature"
+                    }
+                  ]
                 }
               ],
               "value": "primalmagickextended:wda/parts/expert_runes"
@@ -575,11 +596,42 @@
               "type": "minecraft:loot_table",
               "conditions": [
                 {
+                  "condition": "minecraft:any_of",
+                  "terms": [
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_earth"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_sea"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_sky"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_sun"
+                    },
+                    {
+                      "condition": "primalmagickextended:player_knows",
+                      "research": "primalmagick:rune_moon"
+                    }
+                  ]
+                }
+              ],
+              "value": "primalmagickextended:wda/parts/terrestrial_source_runes"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
                   "condition": "primalmagickextended:player_knows",
                   "research": "primalmagick:basic_runeworking"
                 }
               ],
-              "value": "primalmagickextended:wda/parts/terrestrial_source_runes"
+              "name": "primalmagick:rune_unattuned"
             },
             {
               "type": "minecraft:loot_table",

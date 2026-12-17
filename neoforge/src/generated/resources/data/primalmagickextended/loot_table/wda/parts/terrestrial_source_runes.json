@@ -6,22 +6,52 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_earth"
+            }
+          ],
           "name": "primalmagick:rune_earth"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_sea"
+            }
+          ],
           "name": "primalmagick:rune_sea"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_sky"
+            }
+          ],
           "name": "primalmagick:rune_sky"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_sun"
+            }
+          ],
           "name": "primalmagick:rune_sun"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_moon"
+            }
+          ],
           "name": "primalmagick:rune_moon"
         }
       ],

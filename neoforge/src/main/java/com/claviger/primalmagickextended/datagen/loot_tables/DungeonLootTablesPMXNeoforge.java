@@ -41,7 +41,6 @@ import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
@@ -70,6 +69,24 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
             new Forbidden("blood", ResearchEntries.DISCOVER_BLOOD),
             new Forbidden("infernal", ResearchEntries.DISCOVER_INFERNAL),
             new Forbidden("void", ResearchEntries.DISCOVER_VOID));
+
+    /**
+     * A rune item and the research entry that makes it usable. Primal Magick gates every rune on its own entry, a
+     * separate research step after the runeworking tier.
+     */
+    private record Rune(String name, ResourceKey<ResearchEntry> research) {}
+
+    private static final List<Rune> TERRESTRIAL_RUNES = List.of(
+            new Rune("earth", ResearchEntries.RUNE_EARTH), new Rune("sea", ResearchEntries.RUNE_SEA), new Rune("sky", ResearchEntries.RUNE_SKY),
+            new Rune("sun", ResearchEntries.RUNE_SUN), new Rune("moon", ResearchEntries.RUNE_MOON));
+    private static final List<Rune> BASIC_OTHER_RUNES = List.of(
+            new Rune("project", ResearchEntries.RUNE_PROJECT), new Rune("item", ResearchEntries.RUNE_ITEM));
+    private static final List<Rune> EXPERT_RUNES = List.of(
+            new Rune("absorb", ResearchEntries.RUNE_ABSORB), new Rune("dispel", ResearchEntries.RUNE_DISPEL), new Rune("summon", ResearchEntries.RUNE_SUMMON),
+            new Rune("area", ResearchEntries.RUNE_AREA), new Rune("creature", ResearchEntries.RUNE_CREATURE));
+    private static final List<Rune> FORBIDDEN_RUNES = List.of(
+            new Rune("blood", ResearchEntries.RUNE_BLOOD), new Rune("infernal", ResearchEntries.RUNE_INFERNAL), new Rune("void", ResearchEntries.RUNE_VOID));
+    private static final List<Rune> BASIC_RUNES = Stream.concat(TERRESTRIAL_RUNES.stream(), BASIC_OTHER_RUNES.stream()).toList();
 
     /** The empty-chest fixes only load with WDA installed and the feature on. */
     private static final List<ICondition> WDA_FIX_CONDITIONS = List.of(new ModLoadedCondition(WdaStructures.MOD_ID),
@@ -122,18 +139,18 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
         output.accept(DungeonLootKeys.TERRESTRIAL_SHARD, oneOf(TERRESTRIAL.stream().map(s -> item("essence_shard_" + s))));
         output.accept(DungeonLootKeys.TERRESTRIAL_CRYSTAL, oneOf(TERRESTRIAL.stream().map(s -> item("essence_crystal_" + s))));
         output.accept(DungeonLootKeys.TERRESTRIAL_CLUSTER, oneOf(TERRESTRIAL.stream().map(s -> item("essence_cluster_" + s))));
-        output.accept(DungeonLootKeys.TERRESTRIAL_SOURCE_RUNES, oneOf(TERRESTRIAL.stream().map(s -> item("rune_" + s))));
+        // Rune parts: each rune needs its own research entry. Callers pick a part only if knowsAnyRune() holds for it,
+        // so at least one entry can roll.
+        output.accept(DungeonLootKeys.TERRESTRIAL_SOURCE_RUNES, oneOf(TERRESTRIAL_RUNES.stream().map(DungeonLootTablesPMXNeoforge::rune)));
         // Runes whose research needs only basic runeworking
         output.accept(DungeonLootKeys.BASIC_RUNES, oneOf(Stream.concat(
-                TERRESTRIAL.stream().map(s -> item("rune_" + s).setWeight(2)),
-                Stream.of(item("rune_project"), item("rune_item")))));
-        output.accept(DungeonLootKeys.EXPERT_RUNES, oneOf(Stream.of("absorb", "dispel", "summon", "area", "creature").map(r -> item("rune_" + r))));
+                TERRESTRIAL_RUNES.stream().map(r -> rune(r).setWeight(2)),
+                BASIC_OTHER_RUNES.stream().map(DungeonLootTablesPMXNeoforge::rune))));
+        output.accept(DungeonLootKeys.EXPERT_RUNES, oneOf(EXPERT_RUNES.stream().map(DungeonLootTablesPMXNeoforge::rune)));
         // "Known" parts list only the Forbidden sources the player has discovered
         output.accept(DungeonLootKeys.FORBIDDEN_DUST_KNOWN, oneOf(FORBIDDEN.stream().map(f -> item("essence_dust_" + f.source()).when(PlayerKnowsCondition.started(f.discovery())))));
         output.accept(DungeonLootKeys.FORBIDDEN_SHARD_KNOWN, oneOf(FORBIDDEN.stream().map(f -> item("essence_shard_" + f.source()).when(PlayerKnowsCondition.started(f.discovery())))));
-        // A Forbidden source rune is only usable with expert runeworking as well as the discovery
-        output.accept(DungeonLootKeys.FORBIDDEN_RUNES_KNOWN, oneOf(FORBIDDEN.stream().map(f -> item("rune_" + f.source()).when(AllOfCondition.allOf(
-                PlayerKnowsCondition.knows(ResearchEntries.EXPERT_RUNEWORKING), PlayerKnowsCondition.started(f.discovery()))))));
+        output.accept(DungeonLootKeys.FORBIDDEN_RUNES_KNOWN, oneOf(FORBIDDEN_RUNES.stream().map(DungeonLootTablesPMXNeoforge::rune)));
         output.accept(DungeonLootKeys.CRYSTALS_KNOWN, oneOf(Stream.concat(
                 TERRESTRIAL.stream().map(s -> item("essence_crystal_" + s)),
                 FORBIDDEN.stream().map(f -> item("essence_crystal_" + f.source()).when(PlayerKnowsCondition.started(f.discovery()))))));
@@ -153,7 +170,7 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
                 count(item("essence_shard_hallowed"), 1, 2).setWeight(10),
                 item("essence_crystal_hallowed").setWeight(4),
                 item("hallowsteel_ingot").setWeight(4).when(PlayerKnowsCondition.knows(ResearchEntries.HALLOWSTEEL)),
-                item("rune_grace").setWeight(1).when(PlayerKnowsCondition.knows(ResearchEntries.SUPREME_RUNEWORKING)))));
+                item("rune_grace").setWeight(1).when(PlayerKnowsCondition.knows(ResearchEntries.RUNE_GRACE)))));
         // Hallowed hints: usable, and scanning them never discovers Hallowed
         output.accept(DungeonLootKeys.HALLOWED_HINT_ANY, oneOf(Stream.of(
                 item("hallowsteel_sword"), item("hallowsteel_head"), item("hallowsteel_chest"), item("hallowsteel_legs"), item("hallowsteel_feet"),
@@ -192,8 +209,10 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
                 .withPool(chance(0.10F, table(DungeonLootKeys.FORBIDDEN_BOOK)))
                 .withPool(chance(0.20F, gated(anyForbiddenDiscovered(),
                         table(DungeonLootKeys.FORBIDDEN_DUST_KNOWN, 2, 4), table(DungeonLootKeys.TERRESTRIAL_DUST, 4, 4))))
-                .withPool(chance(0.15F, gated(PlayerKnowsCondition.knows(ResearchEntries.BASIC_RUNEWORKING),
-                        table(DungeonLootKeys.BASIC_RUNES), table(DungeonLootKeys.TERRESTRIAL_SHARD, 2, 2))))
+                .withPool(chance(0.15F, AlternativesEntry.alternatives(
+                        table(DungeonLootKeys.BASIC_RUNES).when(knowsAnyRune(BASIC_RUNES)),
+                        count(item("rune_unattuned"), 2, 2).when(PlayerKnowsCondition.knows(ResearchEntries.BASIC_RUNEWORKING)),
+                        table(DungeonLootKeys.TERRESTRIAL_SHARD, 2, 2))))
                 .withPool(chance(0.12F, gated(PlayerKnowsCondition.knows(ResearchEntries.PRIMALITE),
                         count(item("primalite_ingot"), 1, 2), table(DungeonLootKeys.TERRESTRIAL_SHARD, 2, 2))));
     }
@@ -217,8 +236,9 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
                         count(item("primalite_ingot"), 2, 2).when(PlayerKnowsCondition.knows(ResearchEntries.PRIMALITE)),
                         table(DungeonLootKeys.TERRESTRIAL_SHARD, 3, 3))))
                 .withPool(chance(0.15F, AlternativesEntry.alternatives(
-                        table(DungeonLootKeys.EXPERT_RUNES).when(PlayerKnowsCondition.knows(ResearchEntries.EXPERT_RUNEWORKING)),
-                        table(DungeonLootKeys.TERRESTRIAL_SOURCE_RUNES).when(PlayerKnowsCondition.knows(ResearchEntries.BASIC_RUNEWORKING)),
+                        table(DungeonLootKeys.EXPERT_RUNES).when(knowsAnyRune(EXPERT_RUNES)),
+                        table(DungeonLootKeys.TERRESTRIAL_SOURCE_RUNES).when(knowsAnyRune(TERRESTRIAL_RUNES)),
+                        item("rune_unattuned").when(PlayerKnowsCondition.knows(ResearchEntries.BASIC_RUNEWORKING)),
                         table(DungeonLootKeys.TERRESTRIAL_SHARD, 2, 2))));
     }
 
@@ -240,9 +260,8 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
                 .withPool(chance(0.12F, gated(PlayerKnowsCondition.knows(ResearchEntries.HEXIUM),
                         count(item("hexium_ingot"), 1, 3), item("hexium_wand_cap_item"))))
                 .withPool(chance(0.03F, AlternativesEntry.alternatives(
-                        item("rune_power").when(PlayerKnowsCondition.knows(ResearchEntries.MASTER_RUNEWORKING)),
-                        table(DungeonLootKeys.FORBIDDEN_RUNES_KNOWN).when(AllOfCondition.allOf(
-                                PlayerKnowsCondition.knows(ResearchEntries.EXPERT_RUNEWORKING), anyForbiddenDiscovered())),
+                        item("rune_power").when(PlayerKnowsCondition.knows(ResearchEntries.RUNE_POWER)),
+                        table(DungeonLootKeys.FORBIDDEN_RUNES_KNOWN).when(knowsAnyRune(FORBIDDEN_RUNES)),
                         count(item("rune_unattuned"), 3, 3).when(PlayerKnowsCondition.knows(ResearchEntries.BASIC_RUNEWORKING)),
                         table(DungeonLootKeys.TERRESTRIAL_SHARD, 3, 3))))
                 .withPool(always(table(DungeonLootKeys.HALLOWED_HINTS)));
@@ -355,6 +374,16 @@ public class DungeonLootTablesPMXNeoforge implements LootTableSubProvider {
      */
     private static LootItemCondition.Builder anyForbiddenDiscovered() {
         return AnyOfCondition.anyOf(FORBIDDEN.stream().map(f -> PlayerKnowsCondition.started(f.discovery())).toArray(LootItemCondition.Builder[]::new));
+    }
+
+    /** A rune item that only rolls for a player who knows the rune's own research entry. */
+    private static LootPoolSingletonContainer.Builder<?> rune(Rune rune) {
+        return item("rune_" + rune.name()).when(PlayerKnowsCondition.knows(rune.research()));
+    }
+
+    /** Holds if the player knows at least one of the runes, so a part made of them can roll. */
+    private static LootItemCondition.Builder knowsAnyRune(List<Rune> runes) {
+        return AnyOfCondition.anyOf(runes.stream().map(r -> PlayerKnowsCondition.knows(r.research())).toArray(LootItemCondition.Builder[]::new));
     }
 
     /** The known item if the condition holds, otherwise the fallback. */

@@ -6,35 +6,77 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_earth"
+            }
+          ],
           "name": "primalmagick:rune_earth",
           "weight": 2
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_sea"
+            }
+          ],
           "name": "primalmagick:rune_sea",
           "weight": 2
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_sky"
+            }
+          ],
           "name": "primalmagick:rune_sky",
           "weight": 2
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_sun"
+            }
+          ],
           "name": "primalmagick:rune_sun",
           "weight": 2
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_moon"
+            }
+          ],
           "name": "primalmagick:rune_moon",
           "weight": 2
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_project"
+            }
+          ],
           "name": "primalmagick:rune_project"
         },
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "primalmagickextended:player_knows",
+              "research": "primalmagick:rune_item"
+            }
+          ],
           "name": "primalmagick:rune_item"
         }
       ],

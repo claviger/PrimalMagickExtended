@@ -41,7 +41,7 @@
           "conditions": [
             {
               "condition": "primalmagickextended:player_knows",
-              "research": "primalmagick:supreme_runeworking"
+              "research": "primalmagick:rune_grace"
             }
           ],
           "name": "primalmagick:rune_grace"

@@ -86,6 +86,15 @@ public class DungeonLootTests extends AbstractBaseTest {
         }
         // Discovering one Forbidden source is enough for its dust, without the discover_forbidden flag
         assertTrue(helper, all.stream().anyMatch(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().equals("essence_dust_blood")), "blood dust for a blood discoverer");
+
+        // Runes are gated on their own research, not the runeworking tier: a master runeworker hasn't learned the power rune
+        Player master = makeMockServerPlayer(helper);
+        ResearchManager.forceGrantWithAllParents(master, ResearchEntries.MASTER_RUNEWORKING);
+        assertFalse(helper, ResearchManager.isResearchComplete(master, ResearchEntries.RUNE_POWER), "master doesn't know the power rune");
+        List<ItemStack> masterLoot = roll(helper, DungeonLootKeys.treasure(5), master, 300);
+        assertFalse(helper, masterLoot.stream().anyMatch(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().equals("rune_power")), "no power rune for a master who hasn't learned it");
+        // The rune line was reached and fell through to unattuned runes
+        assertTrue(helper, masterLoot.stream().anyMatch(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().equals("rune_unattuned")), "unattuned runes for a runeworker");
         helper.succeed();
     }
 
