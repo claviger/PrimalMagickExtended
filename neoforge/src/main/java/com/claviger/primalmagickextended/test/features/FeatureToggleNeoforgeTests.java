@@ -14,6 +14,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 
+import java.util.Optional;
+
 /**
  * NeoForge-side tests for the feature switches: the defaults declared in the config spec, and the knowledge sync
  * packet carrying research keys left behind by a disabled feature.
@@ -33,7 +35,7 @@ public class FeatureToggleNeoforgeTests extends AbstractBaseTest {
         ResearchEntryKey staleKey = new ResearchEntryKey(ResourceKey.create(RegistryKeysPM.RESEARCH_ENTRIES, ResourceUtilsPMX.loc("no_such_entry")));
         PlayerKnowledge knowledge = new PlayerKnowledge();
         knowledge.addResearch(staleKey);
-        knowledge.setLastResearchTopic(new EntryResearchTopic(staleKey, 1));
+        knowledge.setLastResearchTopic(new EntryResearchTopic(staleKey, 1, Optional.empty()));
 
         RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess(), ConnectionType.NEOFORGE);
         PlayerKnowledge.STREAM_CODEC.encode(buf, knowledge);

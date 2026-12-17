@@ -20,6 +20,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
@@ -50,11 +51,11 @@ public class BlocksPMX {
     }
 
     // Runes
-    public static final IRegistryItem<Block, HasteRuneBlock> HASTE_RUNE_BLOCK = register("haste_rune_block", () -> new HasteRuneBlock(runeProperties()));
-    public static final IRegistryItem<Block, GateRuneBlock> GATE_RUNE_BLOCK = register("gate_rune_block", () -> new GateRuneBlock(runeProperties()));
-    public static final IRegistryItem<Block, EnhancerRuneBlock> WEAK_ENHANCER_RUNE_BLOCK = register("weak_enhancer_rune_block", () -> new EnhancerRuneBlock(runeProperties()));
-    public static final IRegistryItem<Block, StrongEnhancerRuneBlock> STRONG_ENHANCER_RUNE_BLOCK = register("strong_enhancer_rune_block", () -> new StrongEnhancerRuneBlock(runeProperties()));
-    public static final IRegistryItem<Block, InfinityRuneBlock> INFINITY_RUNE_BLOCK = register("infinity_rune_block", () -> new InfinityRuneBlock(runeProperties()));
+    public static final IRegistryItem<Block, HasteRuneBlock> HASTE_RUNE_BLOCK = register("haste_rune_block", HasteRuneBlock::new, BlocksPMX::runeProperties);
+    public static final IRegistryItem<Block, GateRuneBlock> GATE_RUNE_BLOCK = register("gate_rune_block", GateRuneBlock::new, BlocksPMX::runeProperties);
+    public static final IRegistryItem<Block, EnhancerRuneBlock> WEAK_ENHANCER_RUNE_BLOCK = register("weak_enhancer_rune_block", EnhancerRuneBlock::new, BlocksPMX::runeProperties);
+    public static final IRegistryItem<Block, StrongEnhancerRuneBlock> STRONG_ENHANCER_RUNE_BLOCK = register("strong_enhancer_rune_block", StrongEnhancerRuneBlock::new, BlocksPMX::runeProperties);
+    public static final IRegistryItem<Block, InfinityRuneBlock> INFINITY_RUNE_BLOCK = register("infinity_rune_block", InfinityRuneBlock::new, BlocksPMX::runeProperties);
 
     // Portal blocks, one per colour (black portals do not emit light, as in Custom Portals)
     private static final Map<PortalColor, IRegistryItem<Block, PortalBlock>> PORTALS = registerPortals();
@@ -63,7 +64,7 @@ public class BlocksPMX {
         Map<PortalColor, IRegistryItem<Block, PortalBlock>> portals = new EnumMap<>(PortalColor.class);
         for (PortalColor color : PortalColor.values()) {
             portals.put(color, register(color.getSerializedName() + "_portal",
-                    () -> new PortalBlock(portalProperties(color.mapColor(), color.emitsLight()))));
+                    PortalBlock::new, () -> portalProperties(color.mapColor(), color.emitsLight())));
         }
         return Collections.unmodifiableMap(portals);
     }
@@ -78,7 +79,8 @@ public class BlocksPMX {
         return PORTALS.values();
     }
 
-    private static <T extends Block> IRegistryItem<Block, T> register(String name, Supplier<T> blockSupplier) {
-        return ServicesPMX.BLOCKS_REGISTRY.register(name, blockSupplier);
+    private static <T extends Block> IRegistryItem<Block, T> register(String name, Function<BlockBehaviour.Properties, ? extends T> blockFactory,
+                                                                      Supplier<BlockBehaviour.Properties> propertiesSupplier) {
+        return ServicesPMX.BLOCKS_REGISTRY.registerBlock(name, blockFactory, propertiesSupplier);
     }
 }

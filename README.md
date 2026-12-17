@@ -3,8 +3,8 @@
 An add-on for [Primal Magick](https://github.com/daedalus4096/PrimalMagick) on Minecraft 26.1.2 / NeoForge.
 It requires Primal Magick and extends it; Primal Magick itself is never modified.
 
-This mod targets the Minecraft 26.1 port of Primal Magick at https://github.com/claviger/PrimalMagick
-(branch `port26integration`), since the upstream mod still targets Minecraft 1.21.1.
+This mod targets the official Minecraft 26.1 release of Primal Magick (7.0.0-beta or later, NeoForge 26.1.2.126 or
+later). It no longer works with the earlier private 26.1 port at https://github.com/claviger/PrimalMagick.
 
 ## Features
 

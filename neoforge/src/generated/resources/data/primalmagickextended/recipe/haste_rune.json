@@ -30,6 +30,7 @@
       "rootKey": "primalmagickextended:haste_rune"
     }
   },
+  "researchTier": "primalmagick:supreme",
   "result": {
     "id": "primalmagickextended:haste_rune"
   }

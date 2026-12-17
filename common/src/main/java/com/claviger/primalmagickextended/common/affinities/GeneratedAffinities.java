@@ -70,7 +70,7 @@ public final class GeneratedAffinities {
             "lime", "pink", "gray", "grey", "cyan", "purple", "brown", "green", "red", "black");
 
     /** One generated affinity, with how it was worked out. */
-    public record Generated(Identifier item, AbstractAffinity<?> affinity, NaturalRole role, @Nullable Identifier base, SourceList total,
+    public record Generated(Identifier item, AbstractAffinity<?, ?> affinity, NaturalRole role, @Nullable Identifier base, SourceList total,
                             String roleReason, List<String> modifiers, String evidence, boolean secondPass) {}
 
     /** A candidate that got no affinity, and why. */
@@ -114,7 +114,7 @@ public final class GeneratedAffinities {
         private final RegistryAccess registryAccess;
         private final AffinityManager manager;
         private final Collection<RecipeHolder<?>> recipes;
-        private final List<AbstractAffinity<?>> baseline;
+        private final List<AbstractAffinity<?, ?>> baseline;
         private final Set<Identifier> registered;
         private final Set<Item> crafted = new HashSet<>();
         /** The recipes that make each crafted item, the items each of their ingredients accepts, and how many they make. */
@@ -134,7 +134,7 @@ public final class GeneratedAffinities {
             this.manager = AffinityManager.getInstance();
             this.recipes = server.getRecipeManager().getRecipes();
             this.baseline = List.copyOf(this.manager.getAllAffinities());
-            this.registered = this.baseline.stream().filter(ItemAffinity.class::isInstance).map(AbstractAffinity::getTarget).collect(Collectors.toSet());
+            this.registered = this.baseline.stream().filter(ItemAffinity.class::isInstance).map(affinity -> affinity.getTarget().identifier()).collect(Collectors.toSet());
         }
 
         public Map<Identifier, Generated> generated() {
@@ -410,7 +410,7 @@ public final class GeneratedAffinities {
         }
 
         private void register() {
-            List<AbstractAffinity<?>> all = new ArrayList<>(this.baseline);
+            List<AbstractAffinity<?, ?>> all = new ArrayList<>(this.baseline);
             this.generated.values().forEach(generated -> all.add(generated.affinity()));
             this.manager.replaceAffinities(all);
         }
@@ -611,8 +611,8 @@ public final class GeneratedAffinities {
                 return generated.total();
             }
             try {
-                IAffinity affinity = this.manager.getOrGenerateItemAffinityAsync(id, this.recipes, this.registryAccess, new ArrayList<>()).join();
-                return affinity == null ? SourceList.EMPTY : affinity.getTotalAsync(this.recipes, this.registryAccess, new ArrayList<>()).join();
+                IAffinity<?> affinity = this.manager.getOrGenerateItemAffinityAsync(id, this.server.overworld(), new ArrayList<>()).join();
+                return affinity == null ? SourceList.EMPTY : affinity.getTotalAsync(this.server.overworld(), new ArrayList<>()).join();
             } catch (RuntimeException e) {
                 LOGGER.debug("Could not compute the affinity of {}", id, e);
                 return SourceList.EMPTY;
@@ -689,12 +689,12 @@ public final class GeneratedAffinities {
         return SourceList.CODEC.encodeStart(JsonOps.INSTANCE, sources).getOrThrow();
     }
 
-    private static AbstractAffinity<?> decode(JsonObject json) {
+    private static AbstractAffinity<?, ?> decode(JsonObject json) {
         return AbstractAffinity.dispatchCodec().parse(JsonOps.INSTANCE, json).getOrThrow();
     }
 
     /** An item affinity with a fixed set of values. */
-    private static AbstractAffinity<?> fixed(Identifier id, SourceList set) {
+    private static AbstractAffinity<?, ?> fixed(Identifier id, SourceList set) {
         JsonObject json = new JsonObject();
         json.addProperty("type", "primalmagick:item");
         json.addProperty("target", id.toString());

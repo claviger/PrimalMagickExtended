@@ -1,3 +1,8 @@
+Unreleased
+----------
+* Now targets the official Primal Magick for Minecraft 26.1 (7.0.0-beta or later) instead of the private 26.1 port, and requires NeoForge 26.1.2.126 or later
+* Recipes now carry the research tier that official Primal Magick requires, so the collar, catalyst and rune recipes load again
+
 v0.3.0
 ------
 * Added Generated Affinities: natural blocks without a Primal Magick affinity (such as those of biome mods) get one worked out from what they are and where world generation puts them, regenerated at start-up and on /reload

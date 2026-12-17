@@ -7,6 +7,8 @@ import com.claviger.primalmagickextended.common.research.ResearchEntriesPMX;
 import com.claviger.primalmagickextended.common.util.ResourceUtilsPMX;
 import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
+import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
+import com.verdantartifice.primalmagick.common.research.ResearchEntry;
 import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.tags.CommonTags;
@@ -36,11 +38,13 @@ public class RecipesPMX extends RecipeProvider {
     // Vanilla RecipeProvider.items is private outside Primal Magick's access transformer, so the common module keeps its own lookup
     protected final HolderGetter<Item> itemGetter;
     protected final HolderGetter<Block> blocks;
+    protected final HolderGetter<ResearchEntry> researchEntries;
 
     public RecipesPMX(HolderLookup.Provider registries, RecipeOutput output) {
         super(registries, output);
         this.itemGetter = registries.lookupOrThrow(Registries.ITEM);
         this.blocks = registries.lookupOrThrow(Registries.BLOCK);
+        this.researchEntries = registries.lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES);
     }
 
     /**
@@ -58,7 +62,7 @@ public class RecipesPMX extends RecipeProvider {
     }
 
     protected void registerFamiliarRecipes() {
-        RitualRecipeBuilder.ritualRecipe(this.itemGetter, this.blocks, ItemsPMX.FAMILIAR_COLLAR.get())
+        RitualRecipeBuilder.ritualRecipe(this.itemGetter, this.blocks, this.researchEntries, ItemsPMX.FAMILIAR_COLLAR.get())
                 .addIngredient(ItemsPM.RUNE_SUMMON.get())
                 .addIngredient(ItemsPM.RUNE_CREATURE.get())
                 .addIngredient(ItemsPM.RUNE_INFERNAL.get())
@@ -83,7 +87,7 @@ public class RecipesPMX extends RecipeProvider {
             Item catalyst = ItemsPMX.catalyst(color);
             Item dye = color.dyeItem();
             // One shared expertise group, so crafting all sixteen colours grants expertise once rather than sixteen times
-            ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, catalyst, 2)
+            ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, this.researchEntries, catalyst, 2)
                     .patternLine("#E#")
                     .patternLine("PBP")
                     .patternLine("#E#")
@@ -107,7 +111,7 @@ public class RecipesPMX extends RecipeProvider {
                     .save(output, ResourceKey.create(Registries.RECIPE, ResourceUtilsPMX.loc(color.getSerializedName() + "_portal_catalyst_2")));
         }
 
-        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, ItemsPMX.WEAK_ENHANCER_RUNE.get())
+        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, this.researchEntries, ItemsPMX.WEAK_ENHANCER_RUNE.get())
                 .patternLine("###")
                 .patternLine("#A ")
                 .key('#', Items.LAPIS_LAZULI)
@@ -115,7 +119,7 @@ public class RecipesPMX extends RecipeProvider {
                 .requiredResearch(ResearchEntriesPMX.WEAK_ENHANCER_RUNE)
                 .manaCost(SourceList.EMPTY.add(Sources.INFERNAL, 250))
                 .build(output);
-        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, ItemsPMX.STRONG_ENHANCER_RUNE.get())
+        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, this.researchEntries, ItemsPMX.STRONG_ENHANCER_RUNE.get())
                 .patternLine(" # ")
                 .patternLine("PW#")
                 .patternLine("#P ")
@@ -125,7 +129,7 @@ public class RecipesPMX extends RecipeProvider {
                 .requiredResearch(ResearchEntriesPMX.STRONG_ENHANCER_RUNE)
                 .manaCost(SourceList.EMPTY.add(Sources.INFERNAL, 750))
                 .build(output);
-        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, ItemsPMX.INFINITY_RUNE.get())
+        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, this.researchEntries, ItemsPMX.INFINITY_RUNE.get())
                 .patternLine("#PP")
                 .patternLine("PnP")
                 .patternLine("PP#")
@@ -135,7 +139,7 @@ public class RecipesPMX extends RecipeProvider {
                 .requiredResearch(ResearchEntriesPMX.INFINITY_RUNE)
                 .manaCost(SourceList.EMPTY.add(Sources.VOID, 750).add(Sources.INFERNAL, 750))
                 .build(output);
-        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, ItemsPMX.GATE_RUNE.get())
+        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, this.researchEntries, ItemsPMX.GATE_RUNE.get())
                 .patternLine("##T")
                 .patternLine("#A#")
                 .patternLine("T##")
@@ -145,7 +149,7 @@ public class RecipesPMX extends RecipeProvider {
                 .requiredResearch(ResearchEntriesPMX.GATE_RUNE)
                 .manaCost(SourceList.EMPTY.add(Sources.VOID, 750))
                 .build(output);
-        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, ItemsPMX.HASTE_RUNE.get())
+        ArcaneShapedRecipeBuilder.arcaneShapedRecipe(this.itemGetter, this.researchEntries, ItemsPMX.HASTE_RUNE.get())
                 .patternLine("#  ")
                 .patternLine("#R#")
                 .patternLine(" A#")

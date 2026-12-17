@@ -136,7 +136,7 @@ public class PortalResearchTests extends AbstractBaseTest {
             assertValueEqual(helper, expected.theories(), theories.getAmount(), name + " stage 1 theory count");
             Map<Item, Integer> requiredItems = new HashMap<>();
             for (AbstractRequirement<?> requirement : first.getRequirementsByCategory(RequirementCategory.MUST_OBTAIN)) {
-                ItemStack stack = assertInstanceOf(helper, requirement, ItemStackRequirement.class, name + " stage 1 item requirement type").getStack();
+                ItemStack stack = assertInstanceOf(helper, requirement, ItemStackRequirement.class, name + " stage 1 item requirement type").getStack().create();
                 requiredItems.merge(stack.getItem(), stack.getCount(), Integer::sum);
             }
             assertValueEqual(helper, expected.requiredItems(), requiredItems, name + " stage 1 required items");

@@ -1,14 +1,11 @@
 package com.claviger.primalmagickextended.test.familiars;
 
 import com.claviger.primalmagickextended.common.familiars.FamiliarManager;
+import com.claviger.primalmagickextended.test.TestUtilsPMX;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import com.verdantartifice.primalmagick.common.wands.IManaContainer;
-import com.verdantartifice.primalmagick.common.wands.WandCap;
-import com.verdantartifice.primalmagick.common.wands.WandCore;
-import com.verdantartifice.primalmagick.common.wands.WandGem;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
-import com.verdantartifice.primalmagick.test.TestUtils;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -31,8 +28,7 @@ public class FamiliarManaEfficiencyTests extends AbstractBaseTest {
     }
 
     private static int modifier(GameTestHelper helper, ItemStack wandStack, ServerPlayer player) {
-        IManaContainer wand = (IManaContainer)wandStack.getItem();
-        return wand.getTotalCostModifier(wandStack, player, Sources.EARTH, helper.getLevel().registryAccess());
+        return IManaContainer.getTotalCostModifier(wandStack, player, Sources.EARTH, helper.getLevel().registryAccess());
     }
 
     /** Runs the proximity update the server tick would run. */
@@ -43,7 +39,7 @@ public class FamiliarManaEfficiencyTests extends AbstractBaseTest {
     public static void familiar_nearby_adds_five_to_wand_cost_modifier(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         ItemStack mundane = new ItemStack(ItemsPM.MUNDANE_WAND.get());
-        ItemStack modular = TestUtils.makeModularCaster(ItemsPM.MODULAR_WAND.get(), WandCore.HEARTWOOD, WandCap.IRON, WandGem.APPRENTICE);
+        ItemStack modular = TestUtilsPMX.basicModularWand();
         int mundaneBefore = modifier(helper, mundane, player);
         int modularBefore = modifier(helper, modular, player);
 
@@ -92,14 +88,13 @@ public class FamiliarManaEfficiencyTests extends AbstractBaseTest {
 
     public static void familiar_bonus_reduces_spell_mana_consumed(GameTestHelper helper) {
         ServerPlayer player = player(helper);
-        ItemStack wandStack = TestUtils.makeModularCaster(ItemsPM.MODULAR_WAND.get(), WandCore.HEARTWOOD, WandCap.IRON, WandGem.APPRENTICE);
-        IManaContainer wand = (IManaContainer)wandStack.getItem();
+        ItemStack wandStack = TestUtilsPMX.basicModularWand();
         int baseCost = 1000;   // centimana
         int modifierWithout = modifier(helper, wandStack, player);
-        int without = wand.getModifiedCost(wandStack, player, Sources.EARTH, baseCost, helper.getLevel().registryAccess());
+        int without = IManaContainer.getModifiedCost(wandStack, player, Sources.EARTH, baseCost, helper.getLevel().registryAccess());
         FamiliarTestUtils.bindWolf(helper, player, PET_POS);
         tickProximity(player);
-        int with = wand.getModifiedCost(wandStack, player, Sources.EARTH, baseCost, helper.getLevel().registryAccess());
+        int with = IManaContainer.getModifiedCost(wandStack, player, Sources.EARTH, baseCost, helper.getLevel().registryAccess());
         int expected = (int)Math.floor(baseCost / (1 + (modifierWithout + FAMILIAR_BONUS) / 100.0D));
         assertTrue(helper, with < without, "Familiar did not reduce the modified cost (" + with + " vs " + without + ")");
         assertValueEqual(helper, expected, with, "Modified cost with familiar");

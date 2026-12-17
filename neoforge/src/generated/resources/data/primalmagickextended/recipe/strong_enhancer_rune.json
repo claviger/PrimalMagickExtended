@@ -29,6 +29,7 @@
       "rootKey": "primalmagickextended:strong_enhancer_rune"
     }
   },
+  "researchTier": "primalmagick:master",
   "result": {
     "id": "primalmagickextended:strong_enhancer_rune"
   }

@@ -5,8 +5,8 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(IManaContainer.class)
 public interface IManaContainerMixin {
     @ModifyReturnValue(method = "getTotalCostModifier", at = @At("RETURN"), remap = false)
-    private static int primalmagickextended$addFamiliarBonus(int original, ItemStack stack, Player player, Source source, HolderLookup.Provider registries) {
+    private static int primalmagickextended$addFamiliarBonus(int original, DataComponentGetter componentGetter, Player player, Source source, HolderLookup.Provider registries) {
         return (player != null && FamiliarManager.isFamiliarNearby(player)) ? original + FamiliarManager.MANA_EFFICIENCY_BONUS : original;
     }
 }

@@ -6,7 +6,7 @@ import com.claviger.primalmagickextended.common.familiars.FamiliarManager;
 import com.claviger.primalmagickextended.common.familiars.StoredFamiliar;
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
-import com.verdantartifice.primalmagick.test.util.RecordingServerPlayer;
+import com.claviger.primalmagickextended.test.RecordingServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;

@@ -41,6 +41,7 @@ import java.io.UncheckedIOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
@@ -171,7 +172,7 @@ public class FeatureToggleTests extends AbstractBaseTest {
         for (IPlayerKnowledge.ResearchFlag flag : IPlayerKnowledge.ResearchFlag.values()) {
             knowledge.addResearchFlag(staleKey, flag);
         }
-        AbstractResearchTopic<?> staleTopic = new EntryResearchTopic(staleKey, 1);
+        AbstractResearchTopic<?> staleTopic = new EntryResearchTopic(staleKey, 1, Optional.empty());
         knowledge.setLastResearchTopic(staleTopic);
         knowledge.setResearchTopicHistory(List.of(MainIndexResearchTopic.INSTANCE, staleTopic));
 

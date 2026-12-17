@@ -27,6 +27,8 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -94,8 +96,17 @@ public class FamiliarResearchTests extends AbstractBaseTest {
         BlockPos pos = BlockPos.ZERO;
         helper.setBlock(pos, BlocksPM.RITUAL_ALTAR.get());
         RitualAltarTileEntity tile = helper.getBlockEntity(pos, RitualAltarTileEntity.class);
-        tile.setActiveRecipeId(COLLAR_RECIPE);
-        tile.finishCraftForTesting();
+        // Official Primal Magick keeps the active recipe and finishCraft protected, with no test hooks
+        try {
+            Field activeRecipeId = RitualAltarTileEntity.class.getDeclaredField("activeRecipeId");
+            activeRecipeId.setAccessible(true);
+            activeRecipeId.set(tile, COLLAR_RECIPE);
+            Method finishCraft = RitualAltarTileEntity.class.getDeclaredMethod("finishCraft");
+            finishCraft.setAccessible(true);
+            finishCraft.invoke(tile);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Could not finish the ritual altar's craft", e);
+        }
         assertValueEqual(helper, ItemsPMX.FAMILIAR_COLLAR.get(), tile.getItem().getItem(), "Output slot item after finishing the ritual");
         helper.succeed();
     }

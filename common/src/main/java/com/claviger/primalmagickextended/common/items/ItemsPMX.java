@@ -20,6 +20,7 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
@@ -34,7 +35,7 @@ public class ItemsPMX {
     }
 
     public static final IRegistryItem<Item, FamiliarCollarItem> FAMILIAR_COLLAR = registerSupplier("familiar_collar",
-            () -> new FamiliarCollarItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+            FamiliarCollarItem::new, () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
     // Portal catalysts, registered in Custom Portals' creative tab order
     private static final Map<PortalColor, IRegistryItem<Item, PortalCatalystItem>> CATALYSTS = registerCatalysts();
@@ -47,7 +48,7 @@ public class ItemsPMX {
         Map<PortalColor, IRegistryItem<Item, PortalCatalystItem>> catalysts = new EnumMap<>(PortalColor.class);
         for (PortalColor color : creativeOrder) {
             catalysts.put(color, registerSupplier(color.getSerializedName() + "_portal_catalyst",
-                    () -> new PortalCatalystItem(new Item.Properties().stacksTo(16), () -> BlocksPMX.portal(color))));
+                    properties -> new PortalCatalystItem(properties, () -> BlocksPMX.portal(color)), () -> new Item.Properties().stacksTo(16)));
         }
         return Collections.unmodifiableMap(catalysts);
     }
@@ -77,11 +78,12 @@ public class ItemsPMX {
     private static IRegistryItem<Item, RuneBlockItem> registerRune(String name, IRegistryItem<Block, ? extends AbstractRuneBlock> block,
                                                                    @Nullable IntSupplier rangeArgument) {
         String tooltipKey = "item." + ConstantsPMX.MOD_ID + "." + name + ".tooltip";
-        return registerSupplier(name, () -> new RuneBlockItem(block.get(), new Item.Properties().stacksTo(1), tooltipKey, rangeArgument));
+        return registerSupplier(name, properties -> new RuneBlockItem(block.get(), properties, tooltipKey, rangeArgument), () -> new Item.Properties().stacksTo(1));
     }
 
-    protected static <I extends Item> IRegistryItem<Item, I> registerSupplier(String name, Supplier<I> itemSupplier) {
-        IRegistryItem<Item, I> obj = ServicesPMX.ITEMS_REGISTRY.register(name, itemSupplier);
+    protected static <I extends Item> IRegistryItem<Item, I> registerSupplier(String name, Function<Item.Properties, ? extends I> itemFactory,
+                                                                         Supplier<Item.Properties> propertiesSupplier) {
+        IRegistryItem<Item, I> obj = ServicesPMX.ITEMS_REGISTRY.registerItem(name, itemFactory, propertiesSupplier);
         CreativeModeTabsPM.registerSupplier(obj);
         return obj;
     }

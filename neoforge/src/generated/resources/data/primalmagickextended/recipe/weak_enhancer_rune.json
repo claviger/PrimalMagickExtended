@@ -27,6 +27,7 @@
       "rootKey": "primalmagickextended:weak_enhancer_rune"
     }
   },
+  "researchTier": "primalmagick:expert",
   "result": {
     "id": "primalmagickextended:weak_enhancer_rune"
   }

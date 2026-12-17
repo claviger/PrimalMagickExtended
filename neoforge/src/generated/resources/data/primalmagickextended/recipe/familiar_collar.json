@@ -32,6 +32,7 @@
       "rootKey": "primalmagickextended:familiar_collar"
     }
   },
+  "researchTier": "primalmagick:expert",
   "result": {
     "id": "primalmagickextended:familiar_collar"
   }

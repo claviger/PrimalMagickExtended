@@ -6,13 +6,11 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.verdantartifice.primalmagick.common.commands.PrimalMagickCommand;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.item.ItemInput;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.RecipeManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -35,8 +33,8 @@ public abstract class PrimalMagickCommandMixin {
     private static final String EXPLAIN_GENERATED = "message." + ConstantsPMX.MOD_ID + ".command.affinities.explain.generated";
 
     @ModifyReturnValue(method = "listSourcelessItems", at = @At("RETURN"), remap = false)
-    private static List<Item> primalmagickextended$listGeneratedAsSourceless(List<Item> original, RecipeManager recipeManager, RegistryAccess registryAccess,
-                                                                             ServerLevel level, Collection<String> excludeNamespaces) {
+    private static List<Item> primalmagickextended$listGeneratedAsSourceless(List<Item> original, ServerLevel level,
+                                                                             Collection<String> excludeNamespaces) {
         GeneratedAffinities.Run run = GeneratedAffinities.lastRun();
         if (run == null) {
             return original;

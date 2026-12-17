@@ -64,7 +64,7 @@ public class ResearchEntriesPMX {
                 .stage().recipe(ItemsPMX.FAMILIAR_COLLAR.get()).end()
                 .build());
         register(context, FIND_FAMILIAR, key -> new ResearchEntry.Builder(ConstantsPMX.MOD_ID, key)
-                .discipline(ResearchDisciplines.SORCERY).icon(Sources.BLOOD.getImageTexture())
+                .discipline(ResearchDisciplines.SORCERY).icon(Sources.BLOOD.getImage().withPrefix("textures/").withSuffix(".png"))
                 .parent(FAMILIAR_COLLAR)
                 .flags(ResearchEntry.Flags.builder().finaleExempt())
                 .stage().requiredTheories(2).end()

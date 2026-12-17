@@ -8,7 +8,7 @@ import com.claviger.primalmagickextended.common.items.ItemsPMX;
 import com.claviger.primalmagickextended.common.util.ResourceUtilsPMX;
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
-import com.verdantartifice.primalmagick.test.util.RecordingServerPlayer;
+import com.claviger.primalmagickextended.test.RecordingServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

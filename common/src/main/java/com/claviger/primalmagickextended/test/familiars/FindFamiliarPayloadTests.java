@@ -17,12 +17,11 @@ import com.verdantartifice.primalmagick.common.spells.SpellPropertiesPM;
 import com.verdantartifice.primalmagick.common.spells.mods.MineSpellMod;
 import com.verdantartifice.primalmagick.common.spells.vehicles.SelfSpellVehicle;
 import com.verdantartifice.primalmagick.common.stats.ExpertiseManager;
-import com.verdantartifice.primalmagick.common.wands.WandCap;
-import com.verdantartifice.primalmagick.common.wands.WandCore;
-import com.verdantartifice.primalmagick.common.wands.WandGem;
+import com.claviger.primalmagickextended.test.TestUtilsPMX;
+import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
+import com.verdantartifice.primalmagick.common.components.SpellContainerDataComponent;
+import com.verdantartifice.primalmagick.common.wands.IManaContainer;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
-import com.verdantartifice.primalmagick.test.TestUtils;
-import com.verdantartifice.primalmagick.test.spells.SpellPayloadTests;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -64,7 +63,13 @@ public class FindFamiliarPayloadTests extends AbstractBaseTest {
     }
 
     private static void castOnSelf(GameTestHelper helper, ServerPlayer caster) {
-        SpellPayloadTests.execute(helper, selfSpell(), new EntityHitResult(caster, caster.getEyePosition()), caster);
+        SpellPackage spell = selfSpell();
+        spell.payload().getComponent().execute(new EntityHitResult(caster, caster.getEyePosition()), null, spell, helper.getLevel(), caster, scrollSource(), null);
+    }
+
+    /** A filled spell scroll, standing in as the source of spells cast directly in these tests. */
+    private static ItemStack scrollSource() {
+        return new ItemStack(ItemsPM.SPELL_SCROLL_FILLED.get());
     }
 
     public static void find_familiar_payload_is_registered(GameTestHelper helper) {
@@ -117,17 +122,20 @@ public class FindFamiliarPayloadTests extends AbstractBaseTest {
         int expertiseBefore = ExpertiseManager.getValue(player, ResearchDisciplines.SORCERY).orElseThrow();
         Wolf wolf = FamiliarTestUtils.bindWolf(helper, player, PET_POS);
 
-        ItemStack wandStack = TestUtils.makeModularCaster(ItemsPM.MODULAR_WAND.get(), WandCore.HEARTWOOD, WandCap.IRON, WandGem.APPRENTICE);
+        ItemStack wandStack = TestUtilsPMX.basicModularWand();
         AbstractWandItem wand = assertInstanceOf(helper, wandStack.getItem(), AbstractWandItem.class, "Wand stack is not a wand");
         Sources.getAll().forEach(s -> wand.addMana(wandStack, s, wand.getMaxMana(wandStack, s)));
         player.setItemInHand(InteractionHand.MAIN_HAND, wandStack);
-        assertTrue(helper, wand.addSpell(wandStack, selfSpell()), "Spell was not added to the wand");
-        assertTrue(helper, wand.setActiveSpellIndex(wandStack, 0), "Spell was not set to active");
+        SpellPackage spell = selfSpell();
+        wandStack.update(DataComponentsPM.SPELL_CONTAINER.get(), SpellContainerDataComponent.EMPTY, container -> container.addSpell(spell));
+        SpellContainerDataComponent spellContainer = wandStack.get(DataComponentsPM.SPELL_CONTAINER.get());
+        assertTrue(helper, spellContainer != null && spellContainer.spells().contains(spell), "Spell was not added to the wand");
+        assertTrue(helper, spellContainer.activeSpell().filter(spell::equals).isPresent(), "Spell was not set to active");
 
         int maxBlood = wand.getMaxMana(wandStack, Sources.BLOOD);
         InteractionResult result = wand.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         assertTrue(helper, result.consumesAction(), "Wand use result was not a success");
-        int expectedBlood = maxBlood - wand.getModifiedCost(wandStack, player, Sources.BLOOD, 2000, helper.getLevel().registryAccess());
+        int expectedBlood = maxBlood - IManaContainer.getModifiedCost(wandStack, player, Sources.BLOOD, 2000, helper.getLevel().registryAccess());
         assertValueEqual(helper, expectedBlood, wand.getMana(wandStack, Sources.BLOOD), "Blood mana after cast");
         assertTrue(helper, wolf.isRemoved(), "Wand cast did not dismiss the familiar");
         int expertiseAfter = ExpertiseManager.getValue(player, ResearchDisciplines.SORCERY).orElseThrow();
@@ -147,7 +155,7 @@ public class FindFamiliarPayloadTests extends AbstractBaseTest {
         Vec3 minePoint = helper.absoluteVec(new Vec3(3.5D, 1.0D, 0.5D));
         helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(3.5D, 1.0D, 0.5D));
         BlockHitResult hit = new BlockHitResult(minePoint, Direction.UP, BlockPos.containing(minePoint), false);
-        SpellManager.executeSpellPayload(mineSpell, hit, helper.getLevel(), caster, SpellPayloadTests.scrollSource(), true, null);
+        SpellManager.executeSpellPayload(mineSpell, hit, helper.getLevel(), caster, scrollSource(), true, null);
         BlockPos minePos = new BlockPos(3, 1, 0);
         assertValueEqual(helper, 1, helper.getEntities(EntityTypesPM.SPELL_MINE.get(), minePos, 1.0D).size(), "Mines after cast");
         assertFalse(helper, wolf.isRemoved(), "Placing the mine toggled the familiar");

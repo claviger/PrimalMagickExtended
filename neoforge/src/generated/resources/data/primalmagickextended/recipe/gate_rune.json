@@ -29,6 +29,7 @@
       "rootKey": "primalmagickextended:gate_rune"
     }
   },
+  "researchTier": "primalmagick:supreme",
   "result": {
     "id": "primalmagickextended:gate_rune"
   }
