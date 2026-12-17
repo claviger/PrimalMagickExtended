@@ -137,23 +137,27 @@ public final class ConfigPMXNeoforge {
         builder.pop();
 
         builder.comment("When Dungeons Arise settings. Used only when When Dungeons Arise is installed and the dungeons feature is on.",
-                        "Safe-zone radii apply to newly generated chunks only.").push(CATEGORY_DUNGEONS);
+                        "Safe-zone radii apply to newly generated chunks only.",
+                        "Radius and centre changes apply to new chunks at once, but /locate and explorer maps only see them after a restart.").push(CATEGORY_DUNGEONS);
         for (int tier = DungeonTiers.MIN; tier <= DungeonTiers.MAX; tier++) {
             DUNGEON_RADII.add(builder
-                    .comment("Minimum distance in blocks from the protection centre to the start of a tier " + tier + " dungeon.")
+                    .comment("Minimum distance in blocks from the protection centre to the start of a tier " + tier + " dungeon.",
+                            "Changes apply to newly generated chunks at once, but reach /locate and explorer maps only after a restart.")
                     .translation(LANG + "dungeons.radiusTier" + tier)
                     .defineInRange("radiusTier" + tier, DungeonTiers.defaultRadius(tier), 0, 1_000_000));
         }
         DUNGEON_CENTER_ON_WORLD_SPAWN = builder
-                .comment("Measure overworld radii from the world spawn. When false they're measured from (0,0). Other dimensions always use (0,0).")
+                .comment("Measure overworld radii from the world spawn. When false they're measured from (0,0). Other dimensions always use (0,0).",
+                        "Changes apply to newly generated chunks at once, but reach /locate and explorer maps only after a restart.")
                 .translation(LANG + "dungeons.centerOnWorldSpawn")
                 .define("centerOnWorldSpawn", true);
         DUNGEON_MOB_MAGIC = builder
-                .comment("Mark mobs from dungeon spawners and give them magical affixes by dungeon tier.")
+                .comment("Mark mobs from dungeon spawners, trial spawners and structure templates, and give them magical affixes by dungeon tier.",
+                        "Turning this off also stops the on-hit effects and spell damage rules of mobs that already have affixes. Casters that are loaded right now keep casting until their chunk unloads or the world restarts.")
                 .translation(LANG + "dungeons.mobMagic")
                 .define("mobMagic", true);
         DUNGEON_SPELL_DAMAGE_SCALE = builder
-                .comment("Multiplier for the damage dungeon spells do to players.")
+                .comment("Multiplier for the damage dungeon spells do to players. Applied before the difficulty scaling (Easy: half plus 1, Hard: x1.5).")
                 .translation(LANG + "dungeons.spellDamageScale")
                 .defineInRange("spellDamageScale", 1.0D, 0.0D, 10.0D);
         DUNGEON_EXPLORATION_REWARDS = builder

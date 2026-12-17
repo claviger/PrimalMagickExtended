@@ -101,6 +101,45 @@ affinities through Primal Magick's usual recipe scan.
   `primalmagickextended/generated_affinities.md` in the game (or server) directory, and the entries in Primal Magick's
   data pack format to `generated_affinities.json` beside it, ready to copy into a data pack and adjust.
 
+### Dungeons
+Integration with When Dungeons Arise (WDA). Nothing happens unless WDA is installed.
+- **Safe zone.** Dungeons are sorted into five tiers by how hard their mobs are, and harder tiers can't start near
+  world spawn: by default tier 1 anywhere, tiers 2-3 from 1,000 blocks, tier 4 from 2,000 and tier 5 (Heavenly
+  Challenger, Aviary) from 3,000. Other dimensions measure from (0,0). Only newly generated chunks are affected, and
+  `/locate` and explorer maps agree with what generates. They remember their answers until the world restarts, so
+  after changing a radius, restart before trusting `/locate`.
+- **No blimps.** WDA's small blimp never generates.
+- **Magical loot.** WDA chests and vaults also roll Primal Magick loot for their tier: essence, notes, runes, wand
+  parts, spell scrolls, culture books and enchanted gear. Treasure chests roll it twice. Anything that needs research
+  to be useful (Forbidden essence, Hexium and primalite ingots, crystals, runes) only appears for a player who has
+  that research, and a useful substitute appears otherwise. Each rune needs its own rune research, so until you've
+  learned a few, expect unattuned runes and essence more often than named runes. The player who opens the chest is
+  the one who counts; a chest broken before anyone opens it gets the substitutes. Tier 5 chests can hold hints of
+  something Hallowed, but never anything that reveals it. Tables WDA uses mostly for barrels (Shiraz Palace's gardens,
+  for one) get nothing extra.
+- **Magical mobs.** In tier 3-5 dungeons, mobs from spawners and trial spawners, and the mobs placed with the
+  dungeon itself, can gain affixes: Rending or Lifesteal weapons, Warded armour (Magick Protection), Enderlocking
+  hits, and telegraphed Earth, Sea, Sky, Blood, Void or Sunfire spells (Sunfire only in the Nether-built Foundry and
+  Kisegi Sanctuary). Tier 3 mobs sometimes get one affix, tier 4 one or two, tier 5 two. Named mini-bosses get an
+  extra roll, and only tier 5 mini-bosses can be Spellbreakers, whose hits can inflict Mana Impedance. Spell
+  projectiles arc like arrows and can be dodged by moving; tier 5 Stormlords cast Sky bolts that can't, so break line
+  of sight while they wind up. An affixed mob is named after its first affix (for example "Voidcaller Wither
+  Skeleton"); a mini-boss keeps its own name and gets the affix in brackets. Gear an affix enchants never drops.
+- **Spell damage.** Each spell's damage to players is set for Normal difficulty and scaled like other mob damage:
+  about half on Easy, 1.5 times on Hard (a tier 5 Voidcaller does 13 on Normal and 19.5 on Hard). Void and Blood
+  spells ignore armour points, which is what Magick Protection is for. Dungeon spells don't hurt other mobs, but they
+  do hurt your tamed pets and Primal Magick companions, with Primal Magick's normal spell damage. A spell that hits a
+  mount nobody owns (a pig, a strider) does nothing, so the mount shields its rider.
+- **Drops.** When a player kills them, tier 3-5 dungeon mobs also drop relic fragments and essence. A mob riding
+  another counts as one with its mount: only the one with the most possible affixes gets affixes and drops. Spawner mobs
+  count every time, so a spawner farm in a tier 3-5 dungeon keeps giving these drops.
+- **Exploration knowledge.** Finding a tier 3 dungeon for the first time teaches 1 observation, tier 4 two, and
+  tier 5 a theory. This rides on WDA's own "find" advancements, which are earned once, so it needs First Steps done
+  first: a dungeon found before that never pays out.
+- **WDA fixes.** Six WDA loot tables that WDA's chests and barrels name but WDA doesn't ship get real loot, so those
+  containers no longer generate empty. Five WDA advancements that fail to load on 26.1 (old icon format) and two that
+  are hidden because their parent is missing are replaced with working copies.
+
 ### Commands
 Game master permission, usable from the console. `[players]` defaults to whoever runs the command, so from
 the console a player must be named. `/pmx` is an alias for `/primalmagickextended`.
@@ -119,11 +158,13 @@ applies to the whole installation (every world, and the server on a dedicated se
 	familiars = true
 	portals = true
 	generated_affinities = true
+	dungeons = true
 ```
 
 - `familiars`: the Familiar Collar ritual and the Find Familiar spell.
 - `portals`: Portal Travel, the portal catalysts and the five portal runes.
 - `generated_affinities`: affinities worked out for natural blocks that have none (see Generated Affinities).
+- `dungeons`: the When Dungeons Arise integration (see Dungeons).
 
 A disabled feature's Grimoire entries and recipes are not loaded: they do not appear in the Grimoire (not even as
 upcoming research or on other entries' pages) or in the Arcane Workbench or crafting table recipe books, even for
@@ -132,6 +173,15 @@ Changes take effect after restarting the game or server. Turning a feature off d
 world: its blocks, items and creatures stay registered, keep working, and remain available from the creative menu
 and `/give`. On a dedicated server, the server's setting applies to every player.
 Turning off `generated_affinities` stops the generation; blocks that only had a generated affinity have none again.
+
+The dungeons feature has per-world settings in the `[dungeons]` section of the server config
+(`serverconfig/primalmagickextended-server.toml` in the world folder): `radiusTier1` to `radiusTier5` (safe-zone
+radii in blocks), `centerOnWorldSpawn`, `mobMagic`, `spellDamageScale` and `explorationRewards`. Radius and centre
+changes apply to newly generated chunks at once, but `/locate` and explorer maps only see them after a restart.
+`spellDamageScale` multiplies spell damage to players before the difficulty scaling. Turning `mobMagic` off stops
+new mobs from being marked, and stops the on-hit effects and spell damage rules of mobs that already have affixes
+(their names, enchanted gear and fire resistance stay). Casters that are loaded at the time keep casting, with Primal
+Magick's normal damage and able to hit other mobs, until their chunk unloads or the world restarts.
 
 ## Credits
 
@@ -158,14 +208,17 @@ At runtime the mod needs Primal Magick and Common Networking installed alongside
 
 - `./gradlew :neoforge:runClient`, `:neoforge:runServer`: dev runs with Primal Magick loaded from its built jar.
 - `./gradlew :neoforge:runData`: regenerate `neoforge/src/generated/resources` (lang, models, recipes,
-  research entries, tags, affinities, cat variants, test instances). Commit the output.
+  research entries, tags, affinities, cat variants, loot tables, loot modifiers, dungeon affixes, test instances).
+  Commit the output.
 - `./gradlew :neoforge:runGameTestServer`: run the automated game tests (only this mod's namespace runs,
   via vanilla's `--tests primalmagickextended:*` selector).
 
 The layout, conventions and service pattern mirror Primal Magick's: `common` holds platform-neutral code,
 `neoforge` holds the loader-specific code, registry holders end in `PMX`, localization lives only in the
-generated `en_us.json`, and every data file comes from datagen. Platform code under
-`neoforge/.../platform/registries/AbstractRegistryServicePMXNeoforge.java` is adapted from Primal Magick (MIT).
+generated `en_us.json`, and every data file comes from datagen, except the seven When Dungeons Arise advancement
+fixes in `common/src/main/resources/data/dungeons_arise/advancement/`, which are hand-edited copies of WDA's own
+files. Platform code under `neoforge/.../platform/registries/AbstractRegistryServicePMXNeoforge.java` is adapted
+from Primal Magick (MIT).
 
 ## License
 
