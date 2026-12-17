@@ -161,6 +161,7 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> PLACEMENT_FILTER_APPLIES_TIER_RADII = createInstanceKey("placement_filter_applies_tier_radii");
     public static final ResourceKey<GameTestInstance> PLACEMENT_FILTER_REFUSES_DISABLED_AND_IGNORES_UNTIERED = createInstanceKey("placement_filter_refuses_disabled_and_ignores_untiered");
     public static final ResourceKey<GameTestInstance> PROTECTION_CENTER_FOLLOWS_DIMENSION = createInstanceKey("protection_center_follows_dimension");
+    public static final ResourceKey<GameTestInstance> PLACEMENT_MIXINS_ARE_APPLIED = createInstanceKey("placement_mixins_are_applied");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -317,6 +318,7 @@ public class TestInstancesPMX {
         registerFunction(context, PLACEMENT_FILTER_APPLIES_TIER_RADII, TestFunctionsPMX.PLACEMENT_FILTER_APPLIES_TIER_RADII.getKey());
         registerFunction(context, PLACEMENT_FILTER_REFUSES_DISABLED_AND_IGNORES_UNTIERED, TestFunctionsPMX.PLACEMENT_FILTER_REFUSES_DISABLED_AND_IGNORES_UNTIERED.getKey());
         registerFunction(context, PROTECTION_CENTER_FOLLOWS_DIMENSION, TestFunctionsPMX.PROTECTION_CENTER_FOLLOWS_DIMENSION.getKey());
+        registerFunction(context, PLACEMENT_MIXINS_ARE_APPLIED, TestFunctionsPMX.PLACEMENT_MIXINS_ARE_APPLIED.getKey());
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

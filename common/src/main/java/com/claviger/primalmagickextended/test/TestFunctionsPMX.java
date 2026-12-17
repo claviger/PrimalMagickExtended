@@ -4,6 +4,7 @@ import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.claviger.primalmagickextended.test.affinities.GeneratedAffinityTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonConfigTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementFilterTests;
+import com.claviger.primalmagickextended.test.dungeons.PlacementMixinTests;
 import com.claviger.primalmagickextended.test.dungeons.WdaStructureTests;
 import com.claviger.primalmagickextended.test.familiars.FamiliarCollarTests;
 import com.claviger.primalmagickextended.test.familiars.FamiliarCommandTests;
@@ -185,6 +186,7 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLACEMENT_FILTER_APPLIES_TIER_RADII = register("placement_filter_applies_tier_radii", PlacementFilterTests::placement_filter_applies_tier_radii);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLACEMENT_FILTER_REFUSES_DISABLED_AND_IGNORES_UNTIERED = register("placement_filter_refuses_disabled_and_ignores_untiered", PlacementFilterTests::placement_filter_refuses_disabled_and_ignores_untiered);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PROTECTION_CENTER_FOLLOWS_DIMENSION = register("protection_center_follows_dimension", PlacementFilterTests::protection_center_follows_dimension);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLACEMENT_MIXINS_ARE_APPLIED = register("placement_mixins_are_applied", PlacementMixinTests::placement_mixins_are_applied);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);
