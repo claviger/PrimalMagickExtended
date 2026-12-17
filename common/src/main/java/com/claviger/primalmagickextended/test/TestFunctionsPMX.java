@@ -4,6 +4,7 @@ import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.claviger.primalmagickextended.test.affinities.GeneratedAffinityTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonConfigTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonMobAttachmentTests;
+import com.claviger.primalmagickextended.test.dungeons.LootConditionTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementFilterTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementMixinTests;
 import com.claviger.primalmagickextended.test.dungeons.WdaStructureTests;
@@ -189,6 +190,10 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PROTECTION_CENTER_FOLLOWS_DIMENSION = register("protection_center_follows_dimension", PlacementFilterTests::protection_center_follows_dimension);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLACEMENT_MIXINS_ARE_APPLIED = register("placement_mixins_are_applied", PlacementMixinTests::placement_mixins_are_applied);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_MOB_ATTACHMENT_ROUND_TRIPS = register("dungeon_mob_attachment_round_trips", DungeonMobAttachmentTests::dungeon_mob_attachment_round_trips);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLAYER_KNOWS_CHECKS_THE_CHEST_OPENER = register("player_knows_checks_the_chest_opener", LootConditionTests::player_knows_checks_the_chest_opener);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLAYER_KNOWS_STARTED_ACCEPTS_PARTIAL_RESEARCH = register("player_knows_started_accepts_partial_research", LootConditionTests::player_knows_started_accepts_partial_research);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PLAYER_KNOWS_USES_THE_KILLER_FOR_MOB_LOOT = register("player_knows_uses_the_killer_for_mob_loot", LootConditionTests::player_knows_uses_the_killer_for_mob_loot);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_MOB_CONDITION_CHECKS_TIER = register("dungeon_mob_condition_checks_tier", LootConditionTests::dungeon_mob_condition_checks_tier);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

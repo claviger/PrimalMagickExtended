@@ -163,6 +163,10 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> PROTECTION_CENTER_FOLLOWS_DIMENSION = createInstanceKey("protection_center_follows_dimension");
     public static final ResourceKey<GameTestInstance> PLACEMENT_MIXINS_ARE_APPLIED = createInstanceKey("placement_mixins_are_applied");
     public static final ResourceKey<GameTestInstance> DUNGEON_MOB_ATTACHMENT_ROUND_TRIPS = createInstanceKey("dungeon_mob_attachment_round_trips");
+    public static final ResourceKey<GameTestInstance> PLAYER_KNOWS_CHECKS_THE_CHEST_OPENER = createInstanceKey("player_knows_checks_the_chest_opener");
+    public static final ResourceKey<GameTestInstance> PLAYER_KNOWS_STARTED_ACCEPTS_PARTIAL_RESEARCH = createInstanceKey("player_knows_started_accepts_partial_research");
+    public static final ResourceKey<GameTestInstance> PLAYER_KNOWS_USES_THE_KILLER_FOR_MOB_LOOT = createInstanceKey("player_knows_uses_the_killer_for_mob_loot");
+    public static final ResourceKey<GameTestInstance> DUNGEON_MOB_CONDITION_CHECKS_TIER = createInstanceKey("dungeon_mob_condition_checks_tier");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -321,6 +325,10 @@ public class TestInstancesPMX {
         registerFunction(context, PROTECTION_CENTER_FOLLOWS_DIMENSION, TestFunctionsPMX.PROTECTION_CENTER_FOLLOWS_DIMENSION.getKey());
         registerFunction(context, PLACEMENT_MIXINS_ARE_APPLIED, TestFunctionsPMX.PLACEMENT_MIXINS_ARE_APPLIED.getKey());
         registerFunction(context, DUNGEON_MOB_ATTACHMENT_ROUND_TRIPS, TestFunctionsPMX.DUNGEON_MOB_ATTACHMENT_ROUND_TRIPS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, PLAYER_KNOWS_CHECKS_THE_CHEST_OPENER, TestFunctionsPMX.PLAYER_KNOWS_CHECKS_THE_CHEST_OPENER.getKey());
+        registerFunction(context, PLAYER_KNOWS_STARTED_ACCEPTS_PARTIAL_RESEARCH, TestFunctionsPMX.PLAYER_KNOWS_STARTED_ACCEPTS_PARTIAL_RESEARCH.getKey());
+        registerFunction(context, PLAYER_KNOWS_USES_THE_KILLER_FOR_MOB_LOOT, TestFunctionsPMX.PLAYER_KNOWS_USES_THE_KILLER_FOR_MOB_LOOT.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, DUNGEON_MOB_CONDITION_CHECKS_TIER, TestFunctionsPMX.DUNGEON_MOB_CONDITION_CHECKS_TIER.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));
