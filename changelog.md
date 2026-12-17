@@ -2,8 +2,8 @@ Unreleased
 ----------
 * Now targets the official Primal Magick for Minecraft 26.1 (7.0.0-beta or later) instead of the private 26.1 port, and requires NeoForge 26.1.2.126 or later
 * Recipes now carry the research tier that official Primal Magick requires, so the collar, catalyst and rune recipes load again
-* Added When Dungeons Arise integration (dungeons feature): a tiered safe zone around world spawn, no blimps, research-aware Primal Magick loot in dungeon chests, magical affixes and spells for dungeon mobs, and knowledge for finding tier 3-5 dungeons
-* Fixed six When Dungeons Arise loot tables that were missing, so their chests and barrels no longer generate empty, and seven of its advancements that did not load or were hidden on Minecraft 26.1
+* Added When Dungeons Arise integration (dungeons feature): a tiered safe zone around world spawn (newly generated chunks only), no blimps, research-aware Primal Magick loot in dungeon chests, magical affixes and spells for dungeon mobs, and knowledge for finding tier 3-5 dungeons
+* Fixed six When Dungeons Arise loot tables that were missing, so their chests and barrels no longer generate empty, and seven of its advancements that did not load or could never show on Minecraft 26.1 (these fixes apply whenever When Dungeons Arise is installed, even with the dungeons feature off)
 
 v0.3.0
 ------

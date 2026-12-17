@@ -107,7 +107,8 @@ Integration with When Dungeons Arise (WDA). Nothing happens unless WDA is instal
   world spawn: by default tier 1 anywhere, tiers 2-3 from 1,000 blocks, tier 4 from 2,000 and tier 5 (Heavenly
   Challenger, Aviary) from 3,000. Other dimensions measure from (0,0). Only newly generated chunks are affected, and
   `/locate` and explorer maps agree with what generates. They remember their answers until the world restarts, so
-  after changing a radius, restart before trusting `/locate`.
+  after changing a radius or moving the world spawn (`/setworldspawn` moves the safe zone's centre), restart before
+  trusting `/locate`.
 - **No blimps.** WDA's small blimp never generates.
 - **Magical loot.** WDA chests and vaults also roll Primal Magick loot for their tier: essence, notes, runes, wand
   parts, spell scrolls, culture books and enchanted gear. Treasure chests roll it twice. Anything that needs research
@@ -121,10 +122,13 @@ Integration with When Dungeons Arise (WDA). Nothing happens unless WDA is instal
   dungeon itself, can gain affixes: Rending or Lifesteal weapons, Warded armour (Magick Protection), Enderlocking
   hits, and telegraphed Earth, Sea, Sky, Blood, Void or Sunfire spells (Sunfire only in the Nether-built Foundry and
   Kisegi Sanctuary). Tier 3 mobs sometimes get one affix, tier 4 one or two, tier 5 two. Named mini-bosses get an
-  extra roll, and only tier 5 mini-bosses can be Spellbreakers, whose hits can inflict Mana Impedance. Spell
-  projectiles arc like arrows and can be dodged by moving; tier 5 Stormlords cast Sky bolts that can't, so break line
-  of sight while they wind up. An affixed mob is named after its first affix (for example "Voidcaller Wither
-  Skeleton"); a mini-boss keeps its own name and gets the affix in brackets. Gear an affix enchants never drops.
+  extra roll, and only mini-bosses in tier 4-5 dungeons can be Spellbreakers, whose hits can inflict Mana Impedance.
+  Spell projectiles arc like arrows and can be dodged by moving; tier 5 Stormlords cast Sky bolts that can't, so break
+  line of sight while they wind up. An affixed mob is named after its first affix (for example "Voidcaller Wither
+  Skeleton"); a mini-boss keeps its own name and gets the affix in brackets. Mobs named "Dinnerbone" or "Grumm" (Shiraz
+  Palace's upside-down skeletons) keep their names untouched. Because every affixed mob has a name, the server log
+  gets a "Named entity ... died" line each time one dies, which a spawner farm makes noisy. Gear an affix enchants
+  never drops.
 - **Spell damage.** Each spell's damage to players is set for Normal difficulty and scaled like other mob damage:
   about half on Easy, 1.5 times on Hard (a tier 5 Voidcaller does 13 on Normal and 19.5 on Hard). Void and Blood
   spells ignore armour points, which is what Magick Protection is for. Dungeon spells don't hurt other mobs, but they
@@ -137,8 +141,10 @@ Integration with When Dungeons Arise (WDA). Nothing happens unless WDA is instal
   tier 5 a theory. This rides on WDA's own "find" advancements, which are earned once, so it needs First Steps done
   first: a dungeon found before that never pays out.
 - **WDA fixes.** Six WDA loot tables that WDA's chests and barrels name but WDA doesn't ship get real loot, so those
-  containers no longer generate empty. Five WDA advancements that fail to load on 26.1 (old icon format) and two that
-  are hidden because their parent is missing are replaced with working copies.
+  containers no longer generate empty. Seven WDA advancements are replaced with working copies: five fail to load on
+  26.1 (old icon format), Find Fishing Hut's parent doesn't exist, and Find Mechanical Nest sits under the blimp
+  advancement, which can't be earned now that blimps never generate. Those two move under WDA's root. The advancement
+  fixes only need WDA, so they apply even with the dungeons feature off.
 
 ### Commands
 Game master permission, usable from the console. `[players]` defaults to whoever runs the command, so from
@@ -177,10 +183,16 @@ Turning off `generated_affinities` stops the generation; blocks that only had a 
 The dungeons feature has per-world settings in the `[dungeons]` section of the server config
 (`serverconfig/primalmagickextended-server.toml` in the world folder): `radiusTier1` to `radiusTier5` (safe-zone
 radii in blocks), `centerOnWorldSpawn`, `mobMagic`, `spellDamageScale` and `explorationRewards`. Radius and centre
-changes apply to newly generated chunks at once, but `/locate` and explorer maps only see them after a restart.
+changes apply to newly generated chunks at once, but `/locate` and explorer maps only see them after a restart, and
+the same goes for moving the world spawn with `/setworldspawn`.
 `spellDamageScale` multiplies spell damage to players before the difficulty scaling. Turning `mobMagic` off stops
 new mobs from being marked, and at once stops the casting, on-hit effects and spell damage rules of mobs that already
-have affixes, a cast that is winding up included. Their names, enchanted gear and fire resistance stay.
+have affixes, a cast that is winding up included. Their names, enchanted gear and fire resistance stay. Turning it
+back on takes effect at once too.
+
+Dungeon tiers come from the structure tags `primalmagickextended:wda/tier_1` to `wda/tier_5`, so a data pack can move
+a structure to another tier. That moves its safe-zone radius and the tier its mobs get (their affixes and drops), but
+not its chest loot or its exploration reward, which follow the mod's built-in tier list.
 
 ## Credits
 
