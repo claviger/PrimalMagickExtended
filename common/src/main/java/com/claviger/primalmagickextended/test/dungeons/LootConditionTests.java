@@ -6,6 +6,7 @@ import com.claviger.primalmagickextended.common.loot.conditions.PlayerKnowsCondi
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.verdantartifice.primalmagick.common.research.ResearchEntries;
 import com.verdantartifice.primalmagick.common.research.ResearchManager;
+import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -44,6 +45,18 @@ public class LootConditionTests extends AbstractBaseTest {
         assertFalse(helper, started.test(chest(helper, player)), "before discovery");
         ResearchManager.forceGrantWithAllParents(player, ResearchEntries.DISCOVER_FORBIDDEN);
         assertTrue(helper, started.test(chest(helper, player)), "after discovery");
+
+        // Hexium has two stages. Granting its parents and progressing it once leaves it started but not complete,
+        // which is the case that separates started() from knows().
+        var startedHexium = PlayerKnowsCondition.started(ResearchEntries.HEXIUM).build();
+        var knowsHexium = PlayerKnowsCondition.knows(ResearchEntries.HEXIUM).build();
+        ResearchManager.forceGrantParentsOnly(player, new ResearchEntryKey(ResearchEntries.HEXIUM));
+        assertFalse(helper, startedHexium.test(chest(helper, player)), "hexium not started yet");
+        assertTrue(helper, ResearchManager.progressResearch(player, ResearchEntries.HEXIUM), "hexium progressed");
+        assertTrue(helper, ResearchManager.isResearchStarted(player, ResearchEntries.HEXIUM), "hexium started");
+        assertFalse(helper, ResearchManager.isResearchComplete(player, ResearchEntries.HEXIUM), "hexium not complete");
+        assertTrue(helper, startedHexium.test(chest(helper, player)), "started() accepts hexium in progress");
+        assertFalse(helper, knowsHexium.test(chest(helper, player)), "knows() rejects hexium in progress");
         helper.succeed();
     }
 
