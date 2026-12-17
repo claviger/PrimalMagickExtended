@@ -172,6 +172,7 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER = createInstanceKey("gated_loot_falls_back_without_a_player");
     public static final ResourceKey<GameTestInstance> GATED_LOOT_REWARDS_EXPERTS = createInstanceKey("gated_loot_rewards_experts");
     public static final ResourceKey<GameTestInstance> GATED_LOOT_SKIPS_ITEMS_THE_PLAYER_CANNOT_USE = createInstanceKey("gated_loot_skips_items_the_player_cannot_use");
+    public static final ResourceKey<GameTestInstance> WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS = createInstanceKey("wda_loot_lists_are_disjoint_and_skip_containers");
 
     // Test functions registered by the NeoForge module (TestFunctionsPMXNeoforge), which this module refers to by name
     public static final String FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION = "feature_condition_follows_config";
@@ -339,6 +340,7 @@ public class TestInstancesPMX {
         registerFunction(context, GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER, TestFunctionsPMX.GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER.getKey());
         registerFunction(context, GATED_LOOT_REWARDS_EXPERTS, TestFunctionsPMX.GATED_LOOT_REWARDS_EXPERTS.getKey());
         registerFunction(context, GATED_LOOT_SKIPS_ITEMS_THE_PLAYER_CANNOT_USE, TestFunctionsPMX.GATED_LOOT_SKIPS_ITEMS_THE_PLAYER_CANNOT_USE.getKey());
+        registerFunction(context, WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS, TestFunctionsPMX.WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS.getKey());
         registerFunction(context, FEATURE_CONDITION_FOLLOWS_CONFIG, functionKey(FEATURE_CONDITION_FOLLOWS_CONFIG_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER, functionKey(FEATURE_CONDITION_KEEPS_ENTRIES_LISTED_BY_SERVER_FUNCTION));
         registerFunction(context, FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC, functionKey(FEATURE_CONDITION_ROUND_TRIPS_THROUGH_CODEC_FUNCTION));

@@ -8,6 +8,7 @@ import com.claviger.primalmagickextended.test.dungeons.DungeonMobAttachmentTests
 import com.claviger.primalmagickextended.test.dungeons.LootConditionTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementFilterTests;
 import com.claviger.primalmagickextended.test.dungeons.PlacementMixinTests;
+import com.claviger.primalmagickextended.test.dungeons.WdaLootTableListTests;
 import com.claviger.primalmagickextended.test.dungeons.WdaStructureTests;
 import com.claviger.primalmagickextended.test.familiars.FamiliarCollarTests;
 import com.claviger.primalmagickextended.test.familiars.FamiliarCommandTests;
@@ -200,6 +201,7 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_FALLS_BACK_WITHOUT_A_PLAYER = register("gated_loot_falls_back_without_a_player", DungeonLootTests::gated_loot_falls_back_without_a_player);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_REWARDS_EXPERTS = register("gated_loot_rewards_experts", DungeonLootTests::gated_loot_rewards_experts);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_SKIPS_ITEMS_THE_PLAYER_CANNOT_USE = register("gated_loot_skips_items_the_player_cannot_use", DungeonLootTests::gated_loot_skips_items_the_player_cannot_use);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS = register("wda_loot_lists_are_disjoint_and_skip_containers", WdaLootTableListTests::wda_loot_lists_are_disjoint_and_skip_containers);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

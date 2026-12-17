@@ -3,6 +3,7 @@ package com.claviger.primalmagickextended.datagen;
 import com.claviger.primalmagickextended.ConstantsPMX;
 import com.claviger.primalmagickextended.datagen.affinities.AffinityProviderPMX;
 import com.claviger.primalmagickextended.datagen.lang.LanguageProviderEnUsPMX;
+import com.claviger.primalmagickextended.datagen.loot_modifiers.LootModifierProviderPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.loot_tables.BlockLootTablesPMX;
 import com.claviger.primalmagickextended.datagen.loot_tables.DungeonLootTablesPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.models.ModelProviderPMXNeoforge;
@@ -65,5 +66,6 @@ public class DataGeneratorsPMXNeoforge {
                 BlockLootTablesPMX.getSubProviderEntry(),
                 DungeonLootTablesPMXNeoforge.chestEntry(),
                 DungeonLootTablesPMXNeoforge.mobDropEntry()), registryLookupFuture));
+        event.addProvider(new LootModifierProviderPMXNeoforge(generator.getPackOutput(), registryLookupFuture));
     }
 }
