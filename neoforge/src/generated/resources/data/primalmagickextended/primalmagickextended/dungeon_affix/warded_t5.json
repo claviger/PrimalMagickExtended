@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "armor_enchantments": {
+    "primalmagick:magick_protection": 2
+  },
+  "entities": "#primalmagickextended:dungeon_armored",
+  "exclusive_group": "ward",
+  "name_prefix": "affix.primalmagickextended.warded",
+  "tiers": [
+    5,
+    5
+  ],
+  "weight": 8
+}

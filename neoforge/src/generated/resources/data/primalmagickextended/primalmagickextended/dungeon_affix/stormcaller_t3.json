@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_casters",
+  "exclusive_group": "spell",
+  "name_prefix": "affix.primalmagickextended.stormcaller",
+  "spell": {
+    "cooldown_ticks": 100,
+    "player_damage": 7.0,
+    "power": 2,
+    "source": "primalmagick:sky"
+  },
+  "tiers": [
+    3,
+    3
+  ],
+  "weight": 6
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_affixable",
+  "exclusive_group": "boss",
+  "name_prefix": "affix.primalmagickextended.spellbreaker",
+  "on_hit_effects": [
+    {
+      "chance": 0.5,
+      "duration": 200,
+      "id": "primalmagick:mana_impedance"
+    }
+  ],
+  "tiers": [
+    5,
+    5
+  ],
+  "weight": 10
+}

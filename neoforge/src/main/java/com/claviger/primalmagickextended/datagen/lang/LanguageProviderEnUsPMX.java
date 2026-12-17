@@ -3,6 +3,7 @@ package com.claviger.primalmagickextended.datagen.lang;
 import com.claviger.primalmagickextended.ConstantsPMX;
 import com.claviger.primalmagickextended.common.blocks.BlocksPMX;
 import com.claviger.primalmagickextended.common.dungeons.DungeonTiers;
+import com.claviger.primalmagickextended.common.dungeons.affixes.DungeonAffixesPMX;
 import com.claviger.primalmagickextended.common.items.ItemsPMX;
 import com.claviger.primalmagickextended.common.items.familiars.FamiliarCollarItem;
 import com.claviger.primalmagickextended.common.portals.PortalColor;
@@ -164,6 +165,18 @@ public class LanguageProviderEnUsPMX extends LanguageProvider {
         this.config("dungeons.mobMagic", "Magical Dungeon Mobs");
         this.config("dungeons.spellDamageScale", "Dungeon Spell Damage Multiplier");
         this.config("dungeons.explorationRewards", "Knowledge For Finding Dungeons");
+        this.add(DungeonAffixesPMX.prefixKey("rending"), "Rending");
+        this.add(DungeonAffixesPMX.prefixKey("leeching"), "Leeching");
+        this.add(DungeonAffixesPMX.prefixKey("earthcaller"), "Earthcaller");
+        this.add(DungeonAffixesPMX.prefixKey("tidecaller"), "Tidecaller");
+        this.add(DungeonAffixesPMX.prefixKey("stormcaller"), "Stormcaller");
+        this.add(DungeonAffixesPMX.prefixKey("stormlord"), "Stormlord");
+        this.add(DungeonAffixesPMX.prefixKey("bloodcaller"), "Bloodcaller");
+        this.add(DungeonAffixesPMX.prefixKey("voidcaller"), "Voidcaller");
+        this.add(DungeonAffixesPMX.prefixKey("sunfire"), "Sunfire");
+        this.add(DungeonAffixesPMX.prefixKey("warded"), "Warded");
+        this.add(DungeonAffixesPMX.prefixKey("enderlocked"), "Enderlocking");
+        this.add(DungeonAffixesPMX.prefixKey("spellbreaker"), "Spellbreaker");
     }
 
     /**

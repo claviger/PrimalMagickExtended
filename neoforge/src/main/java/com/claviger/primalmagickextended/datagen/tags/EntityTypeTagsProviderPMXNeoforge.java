@@ -28,5 +28,14 @@ public class EntityTypeTagsProviderPMXNeoforge extends EntityTypeTagsProvider {
     protected void addTags(@NotNull HolderLookup.Provider lookupProvider) {
         this.tag(EntityTypeTagsPMX.FAMILIAR_CANDIDATES).add(EntityType.WOLF, EntityType.CAT, EntityType.PARROT, EntityType.HORSE, EntityType.DONKEY,
                 EntityType.MULE, EntityType.LLAMA, EntityType.TRADER_LLAMA, EntityType.NAUTILUS, EntityType.ZOMBIE_NAUTILUS, EntityType.FOX);
+        this.tag(EntityTypeTagsPMX.DUNGEON_MELEE).add(EntityType.ZOMBIE, EntityType.HUSK, EntityType.DROWNED, EntityType.VINDICATOR,
+                EntityType.PIGLIN, EntityType.PIGLIN_BRUTE, EntityType.ZOMBIFIED_PIGLIN, EntityType.WITHER_SKELETON);
+        this.tag(EntityTypeTagsPMX.DUNGEON_CASTERS).add(EntityType.SKELETON, EntityType.STRAY, EntityType.WITHER_SKELETON, EntityType.ZOMBIE,
+                EntityType.HUSK, EntityType.PILLAGER, EntityType.EVOKER, EntityType.ILLUSIONER, EntityType.WITCH, EntityType.BLAZE);
+        this.tag(EntityTypeTagsPMX.DUNGEON_ARMORED).add(EntityType.SKELETON, EntityType.STRAY, EntityType.WITHER_SKELETON, EntityType.ZOMBIE,
+                EntityType.HUSK, EntityType.DROWNED, EntityType.PIGLIN, EntityType.PIGLIN_BRUTE, EntityType.ZOMBIFIED_PIGLIN,
+                EntityType.VINDICATOR, EntityType.PILLAGER);
+        this.tag(EntityTypeTagsPMX.DUNGEON_AFFIXABLE).addTag(EntityTypeTagsPMX.DUNGEON_MELEE).addTag(EntityTypeTagsPMX.DUNGEON_CASTERS)
+                .addTag(EntityTypeTagsPMX.DUNGEON_ARMORED).add(EntityType.SPIDER, EntityType.CAVE_SPIDER);
     }
 }

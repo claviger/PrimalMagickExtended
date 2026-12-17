@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_melee",
+  "exclusive_group": "weapon",
+  "name_prefix": "affix.primalmagickextended.rending",
+  "tiers": [
+    5,
+    5
+  ],
+  "weapon_enchantments": {
+    "primalmagick:rending": 4
+  },
+  "weight": 10
+}

@@ -2,6 +2,7 @@ package com.claviger.primalmagickextended.test;
 
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.claviger.primalmagickextended.test.affinities.GeneratedAffinityTests;
+import com.claviger.primalmagickextended.test.dungeons.DungeonAffixTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonConfigTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonLootTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonMobAttachmentTests;
@@ -202,6 +203,8 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_REWARDS_EXPERTS = register("gated_loot_rewards_experts", DungeonLootTests::gated_loot_rewards_experts);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GATED_LOOT_SKIPS_ITEMS_THE_PLAYER_CANNOT_USE = register("gated_loot_skips_items_the_player_cannot_use", DungeonLootTests::gated_loot_skips_items_the_player_cannot_use);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WDA_LOOT_LISTS_ARE_DISJOINT_AND_SKIP_CONTAINERS = register("wda_loot_lists_are_disjoint_and_skip_containers", WdaLootTableListTests::wda_loot_lists_are_disjoint_and_skip_containers);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DUNGEON_AFFIXES_LOAD_AND_RESOLVE = register("dungeon_affixes_load_and_resolve", DungeonAffixTests::dungeon_affixes_load_and_resolve);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> AFFIX_ROLLS_RESPECT_BUDGET_AND_GROUPS = register("affix_rolls_respect_budget_and_groups", DungeonAffixTests::affix_rolls_respect_budget_and_groups);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_melee",
+  "exclusive_group": "on_hit",
+  "name_prefix": "affix.primalmagickextended.enderlocked",
+  "on_hit_effects": [
+    {
+      "chance": 0.5,
+      "duration": 100,
+      "id": "primalmagick:enderlock"
+    }
+  ],
+  "tiers": [
+    4,
+    4
+  ],
+  "weight": 6
+}

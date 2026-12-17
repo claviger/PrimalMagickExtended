@@ -2,7 +2,10 @@ package com.claviger.primalmagickextended.datagen;
 
 import com.claviger.primalmagickextended.ConstantsPMX;
 import com.claviger.primalmagickextended.common.conditions.FeatureEnabledCondition;
+import com.claviger.primalmagickextended.common.dungeons.affixes.DungeonAffixesPMX;
 import com.claviger.primalmagickextended.common.entities.CatVariantsPMX;
+import com.claviger.primalmagickextended.common.features.FeaturePMX;
+import com.claviger.primalmagickextended.common.registries.RegistryKeysPMX;
 import com.claviger.primalmagickextended.common.research.ResearchEntriesPMX;
 import com.claviger.primalmagickextended.test.TestInstancesPMX;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
@@ -28,7 +31,8 @@ public class RegistryDataGeneratorPMXNeoforge extends DatapackBuiltinEntriesProv
     public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(RegistryKeysPM.RESEARCH_ENTRIES, ResearchEntriesPMX::bootstrap)
             .add(Registries.CAT_VARIANT, CatVariantsPMX::bootstrap)
-            .add(Registries.TEST_INSTANCE, TestInstancesPMX::bootstrap);
+            .add(Registries.TEST_INSTANCE, TestInstancesPMX::bootstrap)
+            .add(RegistryKeysPMX.DUNGEON_AFFIXES, DungeonAffixesPMX::bootstrap);
 
     // Use addProviders() instead
     private RegistryDataGeneratorPMXNeoforge(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
@@ -37,6 +41,7 @@ public class RegistryDataGeneratorPMXNeoforge extends DatapackBuiltinEntriesProv
 
     private static void addConditions(BiConsumer<ResourceKey<?>, ICondition> conditions) {
         ResearchEntriesPMX.FEATURES.forEach((key, feature) -> conditions.accept(key, new FeatureEnabledCondition(feature)));
+        DungeonAffixesPMX.KEYS.forEach(key -> conditions.accept(key, new FeatureEnabledCondition(FeaturePMX.DUNGEONS)));
     }
 
     public static CompletableFuture<HolderLookup.Provider> addProviders(boolean isServer, DataGenerator generator, PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {

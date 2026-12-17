@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "effects": [
+    {
+      "id": "minecraft:fire_resistance"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_casters",
+  "exclusive_group": "spell",
+  "name_prefix": "affix.primalmagickextended.sunfire",
+  "spell": {
+    "player_damage": 11.0,
+    "power": 3,
+    "range": 24,
+    "source": "primalmagick:infernal",
+    "telegraph_ticks": 15
+  },
+  "structures": "#primalmagickextended:wda/nether_themed",
+  "tiers": [
+    4,
+    4
+  ],
+  "weight": 12
+}

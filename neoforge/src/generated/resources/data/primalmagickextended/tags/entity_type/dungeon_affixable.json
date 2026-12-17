@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#primalmagickextended:dungeon_melee",
+    "#primalmagickextended:dungeon_casters",
+    "#primalmagickextended:dungeon_armored",
+    "minecraft:spider",
+    "minecraft:cave_spider"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_melee",
+  "exclusive_group": "weapon",
+  "name_prefix": "affix.primalmagickextended.leeching",
+  "tiers": [
+    3,
+    3
+  ],
+  "weapon_enchantments": {
+    "primalmagick:lifesteal": 2
+  },
+  "weight": 8
+}

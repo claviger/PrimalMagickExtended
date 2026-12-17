@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_casters",
+  "exclusive_group": "spell",
+  "name_prefix": "affix.primalmagickextended.bloodcaller",
+  "spell": {
+    "cooldown_ticks": 60,
+    "player_damage": 13.0,
+    "power": 4,
+    "range": 28,
+    "source": "primalmagick:blood",
+    "telegraph_ticks": 15
+  },
+  "tiers": [
+    5,
+    5
+  ],
+  "weight": 8
+}

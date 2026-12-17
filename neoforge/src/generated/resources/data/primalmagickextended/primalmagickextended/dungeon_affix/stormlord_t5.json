@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_casters",
+  "exclusive_group": "spell",
+  "name_prefix": "affix.primalmagickextended.stormlord",
+  "spell": {
+    "cooldown_ticks": 120,
+    "player_damage": 12.0,
+    "power": 4,
+    "range": 16,
+    "source": "primalmagick:sky",
+    "telegraph_ticks": 30,
+    "vehicle": "bolt"
+  },
+  "tiers": [
+    5,
+    5
+  ],
+  "weight": 6
+}

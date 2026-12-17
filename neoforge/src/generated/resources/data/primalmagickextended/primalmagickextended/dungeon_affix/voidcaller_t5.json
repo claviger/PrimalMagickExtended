@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "primalmagickextended:feature_enabled",
+      "feature": "dungeons"
+    }
+  ],
+  "entities": "#primalmagickextended:dungeon_casters",
+  "exclusive_group": "spell",
+  "name_prefix": "affix.primalmagickextended.voidcaller",
+  "spell": {
+    "cooldown_ticks": 60,
+    "pierce_armor": true,
+    "player_damage": 13.0,
+    "power": 4,
+    "range": 28,
+    "source": "primalmagick:void",
+    "telegraph_ticks": 15
+  },
+  "tiers": [
+    5,
+    5
+  ],
+  "weight": 8
+}
