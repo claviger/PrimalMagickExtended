@@ -138,7 +138,7 @@ public final class ConfigPMXNeoforge {
 
         builder.comment("When Dungeons Arise settings. Used only when When Dungeons Arise is installed and the dungeons feature is on.",
                         "Safe-zone radii apply to newly generated chunks only.",
-                        "Radius and centre changes apply to new chunks at once, but /locate and explorer maps only see them after a restart.").push(CATEGORY_DUNGEONS);
+                        "Radius and centre changes (including /setworldspawn) apply to new chunks at once, but /locate and explorer maps only see them after a restart.").push(CATEGORY_DUNGEONS);
         for (int tier = DungeonTiers.MIN; tier <= DungeonTiers.MAX; tier++) {
             DUNGEON_RADII.add(builder
                     .comment("Minimum distance in blocks from the protection centre to the start of a tier " + tier + " dungeon.",
@@ -153,7 +153,7 @@ public final class ConfigPMXNeoforge {
                 .define("centerOnWorldSpawn", true);
         DUNGEON_MOB_MAGIC = builder
                 .comment("Mark mobs from dungeon spawners, trial spawners and structure templates, and give them magical affixes by dungeon tier.",
-                        "Turning this off also stops casting, on-hit effects and the spell damage rules of mobs that already have affixes, at once.")
+                        "Turning this off also stops casting, on-hit effects and the spell damage rules of mobs that already have affixes, at once. Turning it back on takes effect at once too.")
                 .translation(LANG + "dungeons.mobMagic")
                 .define("mobMagic", true);
         DUNGEON_SPELL_DAMAGE_SCALE = builder

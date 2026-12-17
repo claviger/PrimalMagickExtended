@@ -192,6 +192,7 @@ public class TestInstancesPMX {
     public static final ResourceKey<GameTestInstance> MISSING_AFFIX_IDS_ARE_SKIPPED = createInstanceKey("missing_affix_ids_are_skipped");
     public static final ResourceKey<GameTestInstance> SPELL_GOAL_IS_ADDED_ONCE = createInstanceKey("spell_goal_is_added_once");
     public static final ResourceKey<GameTestInstance> AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS = createInstanceKey("affixes_enchant_name_and_lock_drops");
+    public static final ResourceKey<GameTestInstance> AFFIXES_KEEP_UPSIDE_DOWN_NAMES = createInstanceKey("affixes_keep_upside_down_names");
     public static final ResourceKey<GameTestInstance> DIFFICULTY_SCALING_MATCHES_VANILLA = createInstanceKey("difficulty_scaling_matches_vanilla");
     public static final ResourceKey<GameTestInstance> DUNGEON_SPELLS_USE_AFFIX_DAMAGE_AGAINST_PLAYERS = createInstanceKey("dungeon_spells_use_affix_damage_against_players");
     public static final ResourceKey<GameTestInstance> DUNGEON_SPELLS_DO_NOT_HURT_OTHER_MOBS = createInstanceKey("dungeon_spells_do_not_hurt_other_mobs");
@@ -394,6 +395,7 @@ public class TestInstancesPMX {
         registerFunction(context, MISSING_AFFIX_IDS_ARE_SKIPPED, TestFunctionsPMX.MISSING_AFFIX_IDS_ARE_SKIPPED.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, SPELL_GOAL_IS_ADDED_ONCE, TestFunctionsPMX.SPELL_GOAL_IS_ADDED_ONCE.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS, TestFunctionsPMX.AFFIXES_ENCHANT_NAME_AND_LOCK_DROPS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
+        registerFunction(context, AFFIXES_KEEP_UPSIDE_DOWN_NAMES, TestFunctionsPMX.AFFIXES_KEEP_UPSIDE_DOWN_NAMES.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, DIFFICULTY_SCALING_MATCHES_VANILLA, TestFunctionsPMX.DIFFICULTY_SCALING_MATCHES_VANILLA.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, DUNGEON_SPELLS_USE_AFFIX_DAMAGE_AGAINST_PLAYERS, TestFunctionsPMX.DUNGEON_SPELLS_USE_AFFIX_DAMAGE_AGAINST_PLAYERS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);
         registerFunction(context, DUNGEON_SPELLS_DO_NOT_HURT_OTHER_MOBS, TestFunctionsPMX.DUNGEON_SPELLS_DO_NOT_HURT_OTHER_MOBS.getKey(), TestUtilsPMX.FLOOR_TEMPLATE);

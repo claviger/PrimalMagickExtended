@@ -43,6 +43,8 @@ public final class DungeonMobs {
     private static final Set<EntitySpawnReason> DUNGEON_REASONS = EnumSet.of(EntitySpawnReason.SPAWNER, EntitySpawnReason.TRIAL_SPAWNER,
             EntitySpawnReason.STRUCTURE);
     private static final Deque<Entity> PENDING = new ArrayDeque<>();
+    /** The names vanilla renders upside down ({@code LivingEntityRenderer.isUpsideDownName}). */
+    private static final Set<String> UPSIDE_DOWN_NAMES = Set.of("Dinnerbone", "Grumm");
 
     private DungeonMobs() {}
 
@@ -64,15 +66,15 @@ public final class DungeonMobs {
 
     /**
      * Queues pending mobs for resolution and gives resolved casters their spell goal. Goals aren't saved, so a mob
-     * loaded from a chunk needs it again; {@link #ensureSpellGoal} adds it at most once.
+     * loaded from a chunk needs it again; {@link #ensureSpellGoal} adds it at most once. The goal is added even while mob
+     * magic is off: it checks {@link #isActive()} itself, so turning mob magic back on takes effect at once.
      */
     public static void onJoin(Entity entity) {
-        if (!isActive()) {
-            return;
-        }
         ServicesPMX.CAPABILITIES.dungeonMob(entity).ifPresent(mark -> {
             if (mark.pending()) {
-                PENDING.add(entity);
+                if (isActive()) {
+                    PENDING.add(entity);
+                }
             } else if (entity instanceof Mob mob) {
                 ensureSpellGoal(mob);
             }
@@ -186,11 +188,23 @@ public final class DungeonMobs {
         }
         if (prefix != null) {
             Component existing = mob.getCustomName();
+            if (existing != null && keepsName(existing)) {
+                return;
+            }
             MutableComponent name = existing != null
                     ? existing.copy().append(" (").append(prefix).append(")")
                     : prefix.copy().append(" ").append(mob.getType().getDescription());
             mob.setCustomName(name);
         }
+    }
+
+    /**
+     * Whether a custom name must not change. Vanilla draws a mob named exactly "Dinnerbone" or "Grumm" upside down,
+     * and WDA's Shiraz Palace uses that for its invisible levitating wither skeletons; renaming them breaks the effect.
+     */
+    public static boolean keepsName(Component name) {
+        String plain = name.getString();
+        return UPSIDE_DOWN_NAMES.contains(plain);
     }
 
     private static void enchant(RegistryAccess access, Mob mob, EquipmentSlot slot, ResourceKey<Enchantment> key, int level) {

@@ -1,6 +1,8 @@
 package com.claviger.primalmagickextended.mixin;
 
 import com.claviger.primalmagickextended.common.dungeons.StructurePlacementFilter;
+import com.claviger.primalmagickextended.common.features.FeaturePMX;
+import com.claviger.primalmagickextended.platform.ServicesPMX;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -32,6 +34,10 @@ public abstract class StructureCheckMixin {
 
     @Inject(method = "canCreateStructure", at = @At("HEAD"), cancellable = true)
     private void primalmagickextended$filterDungeonCheck(ChunkPos pos, Structure structure, CallbackInfoReturnable<Boolean> cir) {
+        // Skip the holder lookup entirely when the feature is off
+        if (!ServicesPMX.CONFIG.isFeatureEnabled(FeaturePMX.DUNGEONS)) {
+            return;
+        }
         Holder<Structure> holder = this.registryAccess.lookupOrThrow(Registries.STRUCTURE).wrapAsHolder(structure);
         if (!StructurePlacementFilter.isAllowed(holder, this.dimension, pos)) {
             cir.setReturnValue(false);

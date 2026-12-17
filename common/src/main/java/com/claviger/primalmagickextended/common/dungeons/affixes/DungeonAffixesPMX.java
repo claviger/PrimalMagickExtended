@@ -53,7 +53,7 @@ public class DungeonAffixesPMX {
     public static final ResourceKey<DungeonAffix> WARDED_T5 = key("warded_t5");
     public static final ResourceKey<DungeonAffix> ENDERLOCKED_T4 = key("enderlocked_t4");
     public static final ResourceKey<DungeonAffix> ENDERLOCKED_T5 = key("enderlocked_t5");
-    public static final ResourceKey<DungeonAffix> SPELLBREAKER_T5 = key("spellbreaker_t5");
+    public static final ResourceKey<DungeonAffix> SPELLBREAKER = key("spellbreaker");
 
     public static void bootstrap(BootstrapContext<DungeonAffix> context) {
         context.register(RENDING_T3, weapon(3, "rending", 2, "rending", 10));
@@ -74,13 +74,15 @@ public class DungeonAffixesPMX {
         context.register(BLOODCALLER_T5, caster(5, "blood", 13F, true, "bloodcaller", 8));
         context.register(VOIDCALLER_T5, caster(5, "void", 13F, true, "voidcaller", 8));
         context.register(SUNFIRE_T4, sunfire(4, 11F));
+        // Only rolls if a datapack tags a tier 5 structure as wda/nether_themed; no shipped one is
         context.register(SUNFIRE_T5, sunfire(5, 16F));
 
         context.register(WARDED_T4, warded(4, 1));
         context.register(WARDED_T5, warded(5, 2));
-        context.register(ENDERLOCKED_T4, onHit(4, "enderlock", 100, 0.5F, EntityTypeTagsPMX.DUNGEON_MELEE, Optional.of("on_hit"), "enderlocked", 6));
-        context.register(ENDERLOCKED_T5, onHit(5, "enderlock", 100, 0.5F, EntityTypeTagsPMX.DUNGEON_MELEE, Optional.of("on_hit"), "enderlocked", 6));
-        context.register(SPELLBREAKER_T5, onHit(5, "mana_impedance", 200, 0.5F, EntityTypeTagsPMX.DUNGEON_AFFIXABLE, Optional.of(DungeonAffix.BOSS_GROUP), "spellbreaker", 10));
+        context.register(ENDERLOCKED_T4, onHit(new TierRange(4, 4), "enderlock", 100, 0.5F, EntityTypeTagsPMX.DUNGEON_MELEE, Optional.of("on_hit"), "enderlocked", 6));
+        context.register(ENDERLOCKED_T5, onHit(new TierRange(5, 5), "enderlock", 100, 0.5F, EntityTypeTagsPMX.DUNGEON_MELEE, Optional.of("on_hit"), "enderlocked", 6));
+        // Every named WDA mob (the mini-bosses) is in a tier 3 or 4 dungeon, so the boss affix spans tiers 4-5
+        context.register(SPELLBREAKER, onHit(new TierRange(4, 5), "mana_impedance", 200, 0.5F, EntityTypeTagsPMX.DUNGEON_AFFIXABLE, Optional.of(DungeonAffix.BOSS_GROUP), "spellbreaker", 10));
     }
 
     private static DungeonAffix weapon(int tier, String enchantment, int level, String prefix, int weight) {
@@ -117,9 +119,9 @@ public class DungeonAffixesPMX {
                 Map.of(), Map.of(enchantment("magick_protection"), level), List.of(), List.of(), Optional.empty(), prefixKey("warded"));
     }
 
-    private static DungeonAffix onHit(int tier, String effect, int duration, float chance, TagKey<EntityType<?>> entities, Optional<String> group,
+    private static DungeonAffix onHit(TierRange tiers, String effect, int duration, float chance, TagKey<EntityType<?>> entities, Optional<String> group,
                                       String prefix, int weight) {
-        return new DungeonAffix(entities, Optional.empty(), new TierRange(tier, tier), weight, group, Map.of(), Map.of(), List.of(),
+        return new DungeonAffix(entities, Optional.empty(), tiers, weight, group, Map.of(), Map.of(), List.of(),
                 List.of(new OnHitEffect(pmEffect(effect), 0, duration, chance)), Optional.empty(), prefixKey(prefix));
     }
 

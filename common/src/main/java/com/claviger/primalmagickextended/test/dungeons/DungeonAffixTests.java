@@ -43,6 +43,10 @@ public class DungeonAffixTests extends AbstractBaseTest {
             });
             assertTrue(helper, affix.weight() > 0, name + " weight");
         });
+        // Every named WDA mob is in a tier 3 or 4 dungeon, so the boss affix must reach tier 4
+        DungeonAffix spellbreaker = registry.getValueOrThrow(DungeonAffixesPMX.SPELLBREAKER);
+        assertTrue(helper, spellbreaker.isBossOnly(), "spellbreaker is boss-only");
+        assertTrue(helper, spellbreaker.tiers().contains(4) && spellbreaker.tiers().contains(5), "spellbreaker spans tiers 4-5");
         helper.succeed();
     }
 

@@ -21,6 +21,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
@@ -168,6 +169,27 @@ public class DungeonMobTests extends AbstractBaseTest {
         assertValueEqual(helper, 3, EnchantmentHelper.getItemEnchantmentLevel(rendingEnchant, zombie.getMainHandItem()), "Rending III");
         assertValueEqual(helper, 0F, zombie.getDropChances().byEquipment(EquipmentSlot.MAINHAND), "enchanted weapon never drops");
         assertTrue(helper, zombie.hasCustomName(), "named for its affix");
+        helper.succeed();
+    }
+
+    public static void affixes_keep_upside_down_names(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        var warded = access.lookupOrThrow(RegistryKeysPMX.DUNGEON_AFFIXES).getOrThrow(DungeonAffixesPMX.WARDED_T4);
+        List<DungeonAffixes.Candidate> affixes = List.of(new DungeonAffixes.Candidate(DungeonAffixesPMX.WARDED_T4.identifier(), warded.value()));
+        for (String name : List.of("Dinnerbone", "Grumm")) {
+            var skeleton = helper.spawnWithNoFreeWill(EntityType.WITHER_SKELETON, new BlockPos(1, 2, 1));
+            skeleton.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            skeleton.setCustomName(Component.literal(name));
+            DungeonMobs.applyAffixes(skeleton, affixes);
+            assertValueEqual(helper, name, skeleton.getCustomName().getString(), name + " keeps its name");
+            assertTrue(helper, skeleton.getItemBySlot(EquipmentSlot.CHEST).isEnchanted(), name + " still gets the affix");
+        }
+        var boss = helper.spawnWithNoFreeWill(EntityType.WITHER_SKELETON, new BlockPos(1, 2, 1));
+        boss.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+        boss.setCustomName(Component.literal("Foundry Guardian"));
+        DungeonMobs.applyAffixes(boss, affixes);
+        String bossName = boss.getCustomName().getString();
+        assertTrue(helper, bossName.startsWith("Foundry Guardian (") && bossName.endsWith(")"), "other names get the affix added, got " + bossName);
         helper.succeed();
     }
 }

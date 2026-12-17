@@ -5,9 +5,12 @@ import com.claviger.primalmagickextended.common.dungeons.DungeonDamage;
 import com.claviger.primalmagickextended.common.dungeons.DungeonMobs;
 import com.claviger.primalmagickextended.common.dungeons.DungeonWorld;
 import com.claviger.primalmagickextended.common.dungeons.ExplorationRewards;
+import com.claviger.primalmagickextended.common.dungeons.WdaStructures;
 import com.claviger.primalmagickextended.platform.ServicesPMX;
+import com.verdantartifice.primalmagick.common.tags.DamageTypeTagsPM;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -24,6 +27,16 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 @EventBusSubscriber(modid = ConstantsPMX.MOD_ID)
 public class DungeonEventListeners {
+    /** Whether When Dungeons Arise is installed. The mod list is fixed once loading finishes, so it's read once. */
+    private static Boolean wdaLoaded;
+
+    private static boolean isWdaLoaded() {
+        if (wdaLoaded == null) {
+            wdaLoaded = ModList.get().isLoaded(WdaStructures.MOD_ID);
+        }
+        return wdaLoaded;
+    }
+
     /** Fires before any level is created, so worldgen can find the server during the first chunk generation. */
     @SubscribeEvent
     public static void onServerAboutToStart(ServerAboutToStartEvent event) {
@@ -36,9 +49,15 @@ public class DungeonEventListeners {
         DungeonMobs.clearPending();
     }
 
-    /** Spawners, trial spawners and structure templates. During worldgen this only touches the entity, so it's safe. */
+    /**
+     * Spawners, trial spawners and structure templates. During worldgen this only touches the entity, so it's safe.
+     * Without WDA no mob can be in a dungeon, so vanilla spawner and structure mobs aren't marked at all.
+     */
     @SubscribeEvent
     public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
+        if (!isWdaLoaded()) {
+            return;
+        }
         DungeonMobs.onFinalizeSpawn(event.getEntity(), event.getSpawnType());
     }
 
@@ -60,6 +79,10 @@ public class DungeonEventListeners {
      */
     @SubscribeEvent
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        // Cheap early exit: only Primal Magick sorcery damage can be a dungeon spell
+        if (!event.getSource().is(DamageTypeTagsPM.IS_SORCERY)) {
+            return;
+        }
         LivingEntity target = event.getEntity();
         DungeonDamage.Result result = DungeonDamage.evaluate(event.getSource(), target, event.getAmount(), target.level().getDifficulty(),
                 ServicesPMX.CONFIG.dungeonsSpellDamageScale());
