@@ -9,6 +9,7 @@ import com.claviger.primalmagickextended.datagen.particles.ParticleDescriptionPr
 import com.claviger.primalmagickextended.datagen.recipes.RecipesPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.tags.EntityTypeTagsProviderPMXNeoforge;
 import com.claviger.primalmagickextended.datagen.tags.ResearchEntryTagsProviderPMXNeoforge;
+import com.claviger.primalmagickextended.datagen.tags.StructureTagsProviderPMXNeoforge;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.loot.LootTableProvider;
@@ -56,6 +57,7 @@ public class DataGeneratorsPMXNeoforge {
         event.addProvider(new AffinityProviderPMX(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new EntityTypeTagsProviderPMXNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new ResearchEntryTagsProviderPMXNeoforge(generator.getPackOutput(), registryLookupFuture));
+        event.addProvider(new StructureTagsProviderPMXNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new LootTableProvider(generator.getPackOutput(), Collections.emptySet(), List.of(
                 BlockLootTablesPMX.getSubProviderEntry()), registryLookupFuture));
     }

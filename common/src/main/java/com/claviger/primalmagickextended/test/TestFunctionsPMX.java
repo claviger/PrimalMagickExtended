@@ -3,6 +3,7 @@ package com.claviger.primalmagickextended.test;
 import com.claviger.primalmagickextended.platform.ServicesPMX;
 import com.claviger.primalmagickextended.test.affinities.GeneratedAffinityTests;
 import com.claviger.primalmagickextended.test.dungeons.DungeonConfigTests;
+import com.claviger.primalmagickextended.test.dungeons.WdaStructureTests;
 import com.claviger.primalmagickextended.test.familiars.FamiliarCollarTests;
 import com.claviger.primalmagickextended.test.familiars.FamiliarCommandTests;
 import com.claviger.primalmagickextended.test.familiars.FamiliarDataTests;
@@ -178,6 +179,8 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ROUNDED_DOWN_CRAFTS_OF_GENERATED_ITEMS_GET_ONE_OF_EACH_SOURCE = register("rounded_down_crafts_of_generated_items_get_one_of_each_source", GeneratedAffinityTests::rounded_down_crafts_of_generated_items_get_one_of_each_source);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> LINT_STILL_LISTS_ITEMS_WITH_ONLY_A_GENERATED_AFFINITY = register("lint_still_lists_items_with_only_a_generated_affinity", GeneratedAffinityTests::lint_still_lists_items_with_only_a_generated_affinity);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CONFIG_SERVICE_REPORTS_DUNGEON_DEFAULTS = register("config_service_reports_dungeon_defaults", DungeonConfigTests::config_service_reports_dungeon_defaults);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WDA_TIER_LISTS_ARE_DISJOINT_AND_COMPLETE = register("wda_tier_lists_are_disjoint_and_complete", WdaStructureTests::wda_tier_lists_are_disjoint_and_complete);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WDA_FIND_ADVANCEMENTS_MAP_TO_TIERS = register("wda_find_advancements_map_to_tiers", WdaStructureTests::wda_find_advancements_map_to_tiers);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

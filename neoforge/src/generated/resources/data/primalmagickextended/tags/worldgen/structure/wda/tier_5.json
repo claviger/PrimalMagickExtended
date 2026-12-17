@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "dungeons_arise:heavenly_challenger",
+      "required": false
+    },
+    {
+      "id": "dungeons_arise:aviary",
+      "required": false
+    }
+  ]
+}
