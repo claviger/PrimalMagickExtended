@@ -9,10 +9,14 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,6 +25,9 @@ import java.util.Optional;
 
 /**
  * Lets a dungeon mob with a spell affix cast it: telegraph, aim, cast, cool down.
+ * <p>
+ * The goal claims no control flags, so it runs alongside the mob's own movement, look and attack goals instead of
+ * interrupting them. It sets the mob's rotation itself in the same tick as the cast, which is all Primal Magick's aim needs.
  */
 public class CastDungeonSpellGoal extends Goal {
     public static final int PRIORITY = 2;
@@ -34,6 +41,8 @@ public class CastDungeonSpellGoal extends Goal {
     private static final double MIN_PITCH = -45D;
     private static final double MAX_PITCH = 45D;
     private static final int MAX_FLIGHT_TICKS = 200;
+    /** Ticks to wait before trying again when the target can't be hit, so a blocked mob doesn't re-run the aim every tick. */
+    private static final int BLOCKED_RETRY_TICKS = 10;
 
     private final Mob mob;
     private final AffixSpell spell;
@@ -50,7 +59,7 @@ public class CastDungeonSpellGoal extends Goal {
         boolean bolt = spell.vehicle() == SpellVehicleKind.BOLT;
         this.spellPackage = source == null ? null : DungeonSpells.damageSpell(DungeonSpells.nameFor(source, bolt), source, bolt, spell.power());
         this.color = source == null ? 0xFFFFFF : source.getColor();
-        this.setFlags(EnumSet.of(Goal.Flag.LOOK));
+        this.setFlags(EnumSet.noneOf(Goal.Flag.class));
     }
 
     private boolean isBolt() {
@@ -76,6 +85,7 @@ public class CastDungeonSpellGoal extends Goal {
             return false;
         }
         if (this.aimAt(candidate).isEmpty()) {
+            this.nextCastTime = this.mob.level().getGameTime() + BLOCKED_RETRY_TICKS;
             return false;
         }
         this.target = candidate;
@@ -84,7 +94,7 @@ public class CastDungeonSpellGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return this.telegraphLeft >= 0 && this.target != null && this.target.isAlive();
+        return this.telegraphLeft >= 0 && this.target != null && this.target.isAlive() && this.mob.getTarget() == this.target;
     }
 
     @Override
@@ -105,9 +115,16 @@ public class CastDungeonSpellGoal extends Goal {
         return true;
     }
 
+    /** Game time before which this goal won't start another cast. */
+    public long getNextCastTime() {
+        return this.nextCastTime;
+    }
+
     @Override
     public void tick() {
-        if (this.target == null || this.spellPackage == null) {
+        // Mob.serverAiStep ticks running goals on alternate ticks without checking canContinueToUse, so a goal that
+        // has already cast (telegraphLeft -1) can be ticked once more before it's stopped. Without this, it casts twice.
+        if (this.telegraphLeft < 0 || this.target == null || this.spellPackage == null) {
             return;
         }
         this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
@@ -129,11 +146,18 @@ public class CastDungeonSpellGoal extends Goal {
         this.telegraphLeft = -1;
     }
 
-    /** {yaw, pitch} that sends this mob's spell into the target's centre, or empty if a projectile can't reach it. */
+    /**
+     * {yaw, pitch} that sends this mob's spell into the target's centre, or empty if a projectile can't reach it or its
+     * arc would hit a block on the way. Bolts are a raycast, so the caller's straight line-of-sight check covers them.
+     */
     private Optional<float[]> aimAt(LivingEntity target) {
         Vec3 eyes = this.mob.getEyePosition();
         Vec3 centre = target.getBoundingBox().getCenter();
-        return this.isBolt() ? Optional.of(aimAngles(eyes, centre)) : projectileAim(eyes.subtract(0D, LAUNCH_DROP, 0D), centre);
+        if (this.isBolt()) {
+            return Optional.of(aimAngles(eyes, centre));
+        }
+        Vec3 launch = eyes.subtract(0D, LAUNCH_DROP, 0D);
+        return projectileAim(launch, centre).filter(aim -> trajectoryClear(this.mob.level(), this.mob, launch, aim, centre));
     }
 
     /** Primal Magick aims along the caster's view vector, which uses head yaw and pitch at partial tick 1. */
@@ -214,6 +238,41 @@ public class CastDungeonSpellGoal extends Goal {
             vy = vy * DRAG - GRAVITY;
         }
         return Double.NaN;
+    }
+
+    /**
+     * Whether a spell projectile launched from {@code launch} at {@code aim} ({yaw, pitch}) reaches {@code target}'s
+     * horizontal distance without hitting a block. Steps the same per-tick motion as {@code AbstractArrow.tick} and clips
+     * each step against block collision shapes, the way the real projectile does; the last step stops at the target.
+     */
+    public static boolean trajectoryClear(Level level, Entity shooter, Vec3 launch, float[] aim, Vec3 target) {
+        double distance = horizontalDistance(launch, target);
+        Vec3 position = launch;
+        Vec3 velocity = Vec3.directionFromRotation(aim[1], aim[0]).scale(PROJECTILE_SPEED);
+        for (int tick = 0; tick < MAX_FLIGHT_TICKS; tick++) {
+            Vec3 next = position.add(velocity);
+            double travelled = horizontalDistance(launch, position);
+            double nextTravelled = horizontalDistance(launch, next);
+            boolean last = nextTravelled >= distance;
+            Vec3 end = last && nextTravelled > travelled
+                    ? position.add(velocity.scale((distance - travelled) / (nextTravelled - travelled)))
+                    : next;
+            if (level.clip(new ClipContext(position, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, shooter)).getType() != HitResult.Type.MISS) {
+                return false;
+            }
+            if (last) {
+                return true;
+            }
+            position = next;
+            velocity = velocity.scale(DRAG).subtract(0D, GRAVITY, 0D);
+        }
+        return false;
+    }
+
+    private static double horizontalDistance(Vec3 from, Vec3 to) {
+        double dx = to.x - from.x;
+        double dz = to.z - from.z;
+        return Math.sqrt(dx * dx + dz * dz);
     }
 
     /** {horizontal distance, height} relative to launch after {@code ticks} ticks of flight, following {@code AbstractArrow.tick}. */

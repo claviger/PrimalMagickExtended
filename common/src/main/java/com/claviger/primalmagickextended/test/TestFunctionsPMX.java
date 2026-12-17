@@ -210,6 +210,9 @@ public class TestFunctionsPMX {
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_AIMS_AT_THE_TARGET = register("spell_goal_aims_at_the_target", CastDungeonSpellGoalTests::spell_goal_aims_at_the_target);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PROJECTILE_AIM_COMPENSATES_FOR_DROP = register("projectile_aim_compensates_for_drop", CastDungeonSpellGoalTests::projectile_aim_compensates_for_drop);
     public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PROJECTILE_MODEL_MATCHES_REAL_FLIGHT = register("projectile_model_matches_real_flight", CastDungeonSpellGoalTests::projectile_model_matches_real_flight);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_CASTS_ONCE_PER_TELEGRAPH = register("spell_goal_casts_once_per_telegraph", CastDungeonSpellGoalTests::spell_goal_casts_once_per_telegraph);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_FIZZLES_WITHOUT_LINE_OF_SIGHT = register("spell_goal_fizzles_without_line_of_sight", CastDungeonSpellGoalTests::spell_goal_fizzles_without_line_of_sight);
+    public static final IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SPELL_GOAL_HOLDS_FIRE_WHEN_ARC_IS_BLOCKED = register("spell_goal_holds_fire_when_arc_is_blocked", CastDungeonSpellGoalTests::spell_goal_holds_fire_when_arc_is_blocked);
 
     private static IRegistryItem<Consumer<GameTestHelper>, Consumer<GameTestHelper>> register(String name, Consumer<GameTestHelper> function) {
         return ServicesPMX.TEST_FUNCTIONS_REGISTRY.register(name, () -> function);

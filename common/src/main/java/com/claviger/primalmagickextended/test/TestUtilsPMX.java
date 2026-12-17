@@ -17,6 +17,8 @@ public class TestUtilsPMX {
     public static final Identifier FLOOR_TEMPLATE = ResourceUtils.loc("test/floor5x5x5");
     /** 7x10x7 floored template shipped with this mod (official Primal Magick has none this large); room for two portal frames side by side. */
     public static final Identifier LARGE_FLOOR_TEMPLATE = ResourceUtilsPMX.loc("test/floor7x10x7");
+    /** 27x6x9 floored template shipped with this mod: two 27-block lanes for long-range spell tests, low enough to build ceilings in. */
+    public static final Identifier LANE_TEMPLATE = ResourceUtilsPMX.loc("test/floor27x6x9");
 
     /** A modular wand with a heartwood core, iron caps and an apprentice gem, built the way Primal Magick's own tests build one. */
     public static ItemStack basicModularWand() {
